@@ -7,22 +7,22 @@ from tests.conftest import CAPITULO_DE_PRUEBA, escribir_capitulo
 
 
 def test_carga_las_escenas_y_el_inicio(historia):
-    assert historia.inicio == "t_01"
-    assert set(historia.escenas) == {"t_01", "t_02", "t_03", "t_fin"}
+    assert historia.inicio == "p_01"
+    assert set(historia.escenas) == {"p_01", "p_02", "p_03", "p_fin"}
     assert historia.capitulos == {"prologo": "Capítulo de prueba"}
 
 
 def test_una_escena_con_dos_o_mas_opciones_es_decision(historia):
-    assert historia.escena("t_02").es_decision
-    assert not historia.escena("t_01").es_decision
-    assert not historia.escena("t_fin").es_decision
+    assert historia.escena("p_02").es_decision
+    assert not historia.escena("p_01").es_decision
+    assert not historia.escena("p_fin").es_decision
 
 
 def test_lee_requisitos_efectos_y_marca(historia):
-    opcion = historia.escena("t_02").opciones[0]
+    opcion = historia.escena("p_02").opciones[0]
     assert opcion.efectos == {"humanidad": 10, "lealtad": -5}
     assert opcion.marca == "lo_escucho"
-    guardar = historia.escena("t_03").opciones[1]
+    guardar = historia.escena("p_03").opciones[1]
     assert guardar.requiere.marcas == ("lo_escucho",)
     assert guardar.requiere.maximos == {"lealtad": 50}
 

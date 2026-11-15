@@ -70,12 +70,22 @@ class Historia:
     escenas: dict        # id de escena -> Escena
     inicio: str          # id de la primera escena del juego
     capitulos: dict      # nombre de capítulo -> título
+    inicios: dict = field(default_factory=dict)   # nombre de capítulo -> id de su primera escena
 
     def escena(self, id_escena):
         try:
             return self.escenas[id_escena]
         except KeyError:
             raise ErrorDeHistoria(f"No existe la escena '{id_escena}'.") from None
+
+    def resolver(self, destino):
+        """Convierte un 'ir_a' en el id de la escena a la que lleva.
+
+        Un 'ir_a' puede nombrar una escena ("p_05") o un capítulo entero
+        ("capitulo_1"); en ese caso lleva a la primera escena del capítulo.
+        Si el capítulo todavía no está escrito, devuelve el nombre tal cual.
+        """
+        return self.inicios.get(destino, destino)
 
 
 def cargar_historia(carpeta=None, orden=None):
@@ -85,6 +95,7 @@ def cargar_historia(carpeta=None, orden=None):
 
     escenas = {}
     capitulos = {}
+    inicios = {}
     inicio = None
     for nombre in orden:
         ruta = carpeta / f"{nombre}.json"
@@ -92,6 +103,7 @@ def cargar_historia(carpeta=None, orden=None):
             continue
         titulo, inicio_capitulo, escenas_capitulo = cargar_capitulo(ruta)
         capitulos[nombre] = titulo
+        inicios[nombre] = inicio_capitulo
         if inicio is None:
             inicio = inicio_capitulo
         for escena in escenas_capitulo:
@@ -104,7 +116,7 @@ def cargar_historia(carpeta=None, orden=None):
 
     if inicio is None:
         raise ErrorDeHistoria(f"No hay ningún capítulo en {carpeta}.")
-    return Historia(escenas=escenas, inicio=inicio, capitulos=capitulos)
+    return Historia(escenas=escenas, inicio=inicio, capitulos=capitulos, inicios=inicios)
 
 
 def cargar_capitulo(ruta):

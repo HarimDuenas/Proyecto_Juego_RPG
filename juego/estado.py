@@ -20,8 +20,24 @@ class EstadoPartida:
         return self.historia.escena(self.escena_id)
 
     @property
+    def capitulo_pendiente(self):
+        """El capítulo al que toca pasar pero que todavía no está escrito.
+
+        Devuelve su nombre ("capitulo_1") o None si la partida puede seguir.
+        Mientras falten capítulos, la pantalla usa esto para mostrar
+        "Continuará" en vez de tronar.
+        """
+        if self.escena_id in self.historia.escenas:
+            return None
+        if self.escena_id in config.ORDEN_CAPITULOS:
+            return self.escena_id
+        return None
+
+    @property
     def terminado(self):
         """True cuando la escena actual es un final."""
+        if self.capitulo_pendiente:
+            return False
         return self.escena_actual.final is not None
 
     def cumple(self, requisito):
@@ -53,14 +69,14 @@ class EstadoPartida:
             self._sumar(nombre, cambio)
         if opcion.marca:
             self.marcas.add(opcion.marca)
-        self.escena_id = opcion.ir_a
+        self.escena_id = self.historia.resolver(opcion.ir_a)
 
     def avanzar(self):
         """Pasa a la siguiente escena cuando la actual no tiene opciones."""
         siguiente = self.escena_actual.ir_a
         if siguiente is None:
             raise ValueError("Esta escena no avanza sola: tiene opciones o es un final.")
-        self.escena_id = siguiente
+        self.escena_id = self.historia.resolver(siguiente)
 
     def _sumar(self, nombre, cambio):
         # Las estadísticas nunca se salen del rango de 0 a 100.
