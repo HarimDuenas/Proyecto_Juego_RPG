@@ -46,6 +46,39 @@ ORDEN_CAPITULOS = [
     "capitulo_7",
 ]
 
+# Con qué empieza el id de las escenas de cada capítulo. Así los ids de un
+# capítulo nunca chocan con los de otro, aunque los escriban dos personas.
+PREFIJOS = {
+    "prologo": "p_",
+    "capitulo_1": "c1_",
+    "capitulo_2": "c2_",
+    "capitulo_3": "c3_",
+    "capitulo_4": "c4_",
+    "capitulo_5": "c5_",
+    "capitulo_6": "c6_",
+    "capitulo_7": "c7_",
+}
+
+# Decisiones planeadas por capítulo (ver docs/01-historia.md). El validador
+# las usa para decir cuánto falta. El profesor pide 300 como mínimo en total.
+DECISIONES_PLANEADAS = {
+    "prologo": 10,
+    "capitulo_1": 40,
+    "capitulo_2": 50,
+    "capitulo_3": 50,
+    "capitulo_4": 50,
+    "capitulo_5": 30,
+    "capitulo_6": 50,
+    "capitulo_7": 55,
+}
+MINIMO_DE_DECISIONES = 300
+
+# Cuántas letras caben en pantalla. Un texto de escena más largo se sale de la
+# caja de texto (son unos 4 renglones) y una opción más larga no cabe en su
+# botón (son 2 renglones). El validador lo revisa.
+MAX_LETRAS_TEXTO = 380
+MAX_LETRAS_OPCION = 110
+
 # Colores base de la interfaz, en RGB.
 COLOR_FONDO = (15, 26, 33)
 COLOR_TEXTO = (221, 231, 234)
