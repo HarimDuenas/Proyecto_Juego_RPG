@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.idea/
+.vscode/
+
+# partidas y progreso de cada jugador
+guardado/
+
+# entregables con datos personales
+*.pdf
+*.docx
