@@ -8,7 +8,7 @@ Si cada decisión abriera dos caminos que nunca se juntan, con 20 decisiones ya 
 - En medio hay ramas cortas que se abren y se vuelven a juntar.
 - Lo que el jugador hizo no se pierde al juntarse las ramas. Queda guardado en **estadísticas** y **banderas**, y con eso se decide qué opciones aparecen después y qué final se abre.
 
-Así también se respeta la película: los hechos grandes pasan siempre (el hueso, el orfanato, Las Vegas, el muro), y lo que cambia es cómo llega K a ellos.
+Así también se respeta la película: los hechos grandes pasan siempre (el hueso, el orfanato, Las Vegas, el muro), y lo que cambia es cómo llega L a ellos.
 
 Hay dos tipos de decisión:
 
@@ -25,13 +25,13 @@ Van de 0 a 100. Cada decisión las mueve poco, entre 2 y 10 puntos.
 
 | Estadística | Qué mide | Empieza en |
 |---|---|---|
-| `humanidad` | Qué tanto K se ve a sí mismo y a los demás replicantes como personas | 50 |
+| `humanidad` | Qué tanto L se ve a sí mismo y a los demás replicantes como personas | 50 |
 | `lealtad` | Qué tanto obedece a Joshi y a la policía | 50 |
 | `desviacion` | Qué tan lejos está de su línea base. Si sube mucho, la policía lo nota | 0 |
 | `pistas` | Cuánto ha averiguado sobre el hijo de la replicante | 0 |
-| `rastro` | Cuánto sabe Wallace de lo que K va encontrando. Sube cuando K coopera con Luv o no se cuida | 0 |
+| `rastro` | Cuánto sabe Wallace de lo que L va encontrando. Sube cuando L coopera con Luv o no se cuida | 0 |
 
-`rastro` es la que decide qué tan preparada llega Luv al final. Con `rastro` bajo K tiene más opciones en el muro.
+`rastro` es la que decide qué tan preparada llega Luv al final. Con `rastro` bajo L tiene más opciones en el muro.
 
 ## Banderas
 
@@ -39,7 +39,7 @@ Una bandera es un sí o un no que queda marcado después de una decisión clave.
 
 | Bandera | Se marca en | Qué significa |
 |---|---|---|
-| `guardo_evidencia` | Cap. 1 | K se quedó con una prueba del parto en vez de borrarlo todo |
+| `guardo_evidencia` | Cap. 1 | L se quedó con una prueba del parto en vez de borrarlo todo |
 | `coopero_con_luv` | Cap. 2 | Le contó a Luv lo que buscaba |
 | `oculto_a_luv` | Cap. 2 | Le ocultó a Luv lo que buscaba |
 | `reporto_recuerdo` | Cap. 3 | Le dijo a Joshi que el caballo de su recuerdo existe |
@@ -59,7 +59,7 @@ Hay dos banderas que no salen de una decisión, sino de cómo va la partida:
 | Bandera | Cuándo se marca |
 |---|---|
 | `joshi_viva` | En el capítulo 6, si tiene `joshi_sabe` y `rastro` menor de 50. Joshi alcanza a esconderse antes de que Luv la encuentre. Si no, Joshi muere como en la película |
-| `sabe_quien_es` | En el capítulo 6, si `pistas` es de 60 o más. K deduce quién es la hija |
+| `sabe_quien_es` | En el capítulo 6, si `pistas` es de 60 o más. L deduce quién es la hija |
 
 ## Árbol general
 
@@ -146,7 +146,7 @@ flowchart LR
     C7["Inicio del capítulo 7"] -->|"Irse de la ciudad"| F8(["La granja"])
     C7 --> D8{"Decisión final, en el muro"}
     D8 -->|"Llevarlo con su hija"| F1(["La nieve"])
-    D8 -->|"Pedirle ayuda a Joshi"| F2(["Joe"])
+    D8 -->|"Pedirle ayuda a Joshi"| F2(["Louis"])
     D8 -->|"Entrar con él"| F3(["La cúpula"])
     D8 -->|"Hacerlo público"| F4(["El milagro"])
     D8 -->|"Cambiarse por Deckard"| F5(["El niño que no fue"])
