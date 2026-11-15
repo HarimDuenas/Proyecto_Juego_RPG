@@ -24,7 +24,7 @@ Los personajes no tienen que parecerse a los actores. Conviene que tengan diseñ
 | `morgue` | Laboratorio forense de la policía | Cap. 1 |
 | `comisaria_oficina` | Oficina de Joshi | Cap. 1, 3, 4 |
 | `comisaria_linea_base` | Cuarto blanco de la prueba de línea base | Cap. 1, 4 |
-| `departamento_l` | Departamento de L | Cap. 1, 4 |
+| `departamento_l` | Departamento de L, chico, con una máquina arcade vieja y cartuchos en una repisa | Cap. 1, 4 |
 | `wallace_archivos` | Archivos de Wallace Corporation | Cap. 2 |
 | `wallace_sala` | Sala de Wallace, con agua y luz dorada | Cap. 6, 7 |
 | `basurero` | Basurero de las afueras | Cap. 3 |

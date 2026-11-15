@@ -22,7 +22,48 @@ El profesor pide que el juego sea parte de la película y deja cambiarla para te
 
 - Su número de serie es **LS4-7.2**. En la policía le dicen «L», porque a los replicantes se les llama por su serie.
 - **Louis** es el nombre de persona que le pone Joi. Que L lo acepte como suyo o no es parte de la historia, y uno de los finales lleva ese nombre.
-- Lo demás de su vida (cómo es, qué le gusta, cómo habla) está **por definir**. Es donde va el toque propio del juego, y lo decide Enrique antes de escribir el capítulo 1.
+
+### Cómo se ve
+
+- Mide 1.80 m y es de piel blanca.
+- **Propuesta:** cabello oscuro y corto, y una chamarra oscura de cuello alto que casi nunca se quita. Se puede cambiar; solo hay que fijarlo antes de generar la cinemática y las imágenes de los finales, que es donde L aparece.
+
+### Qué le gusta
+
+Le gustan los videojuegos, y sobre todo los viejos.
+
+- Colecciona cartuchos y máquinas de antes del Apagón de 2022, el día en que se borraron casi todos los registros digitales del mundo. Lo que sobrevivió fue lo que estaba en algo físico, y por eso le importan: son de las pocas cosas que nadie pudo borrar.
+- En su departamento tiene una máquina arcade que rescató de un basurero y reparó él mismo. Juega un rato después de cada turno.
+- Carga una consola portátil vieja en la chamarra. La usa en los traslados largos.
+- Prefiere los juegos de estrategia y de rol, los que se pueden pensar con calma. No le interesan los de puro reflejo.
+- Los compró con su sueldo. Son lo único que tiene que no le dio la policía ni la empresa que lo fabricó.
+
+### Cómo es
+
+- **Observador y paciente.** Antes de actuar mira cómo se comporta lo que tiene enfrente, igual que se aprende el patrón de un enemigo antes de atacarlo. Por eso es bueno en su trabajo.
+- **Metódico.** Guarda todo en orden, anota lo que encuentra y no deja un caso a medias.
+- **Reservado, pero no frío.** Habla poco con sus compañeros, que además lo evitan por ser replicante. Con quien le da confianza sí se abre.
+- **Competitivo solo consigo mismo.** No le importa ganarle a nadie; le molesta fallar algo que sabe que podía hacer bien.
+- **Humor seco.** De vez en cuando suelta un comentario corto y sin sonreír.
+- **No le gusta mentir.** Sabe callar, que no es lo mismo. Por eso las decisiones de mentirle a Joshi o a Luv le pesan.
+- **Lo que le duele:** en un juego se puede volver al último guardado y probar otra cosa. En su trabajo no. Cada retiro es definitivo, y eso es lo que empieza a no dejarlo en paz después de la granja.
+
+### Cómo habla
+
+Tono normal y neutral.
+
+- Frases cortas y claras. Dice las cosas como son.
+- No grita, no dice groserías y no se pone poético.
+- No usa lenguaje de policía de película ni frases hechas.
+- Muy de vez en cuando compara algo con un juego. Una o dos veces por capítulo como máximo, para que no se vuelva un chiste.
+
+Ejemplo, cuando Joshi le pregunta si le molesta la orden: «No. Solo quiero saber qué estoy borrando antes de borrarlo.»
+
+### Cómo se usa esto al escribir
+
+- En las escenas del departamento (capítulos 1 y 4) hay decisiones menores alrededor de la máquina y los cartuchos. Sirven para mostrar cómo está L según su `desviacion`: tranquilo, distraído o sin poder concentrarse.
+- El recuerdo del caballo de madera se lo implantaron; la colección la armó él. Esa diferencia entre lo que le pusieron y lo que eligió es el fondo del personaje, y los finales la retoman.
+- Las opciones del jugador se escriben con su voz: cortas y neutrales. Ninguna opción lo hace hablar como alguien que no es.
 
 ## Personajes
 
