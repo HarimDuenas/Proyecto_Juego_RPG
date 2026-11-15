@@ -1,0 +1,203 @@
+"""Lee los archivos JSON de historia/ y los convierte en escenas.
+
+Este archivo no usa Pygame a propósito: así la historia se puede cargar y
+probar sin abrir una ventana. El formato de los JSON está explicado en
+docs/06-plan-y-reparto.md.
+"""
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from juego import config
+
+
+class ErrorDeHistoria(Exception):
+    """Un archivo de historia está mal escrito. El mensaje dice dónde."""
+
+
+@dataclass(frozen=True)
+class Requisito:
+    """Lo que el jugador necesita para que una opción aparezca en pantalla."""
+
+    minimos: dict = field(default_factory=dict)   # {"humanidad": 60} = 60 o más
+    maximos: dict = field(default_factory=dict)   # {"rastro": 40} = 40 o menos
+    marcas: tuple = ()                            # banderas que debe tener
+    sin_marcas: tuple = ()                        # banderas que NO debe tener
+
+
+@dataclass(frozen=True)
+class Opcion:
+    """Una de las respuestas que el jugador puede elegir en una escena."""
+
+    texto: str
+    ir_a: str
+    efectos: dict = field(default_factory=dict)   # {"lealtad": 5, "rastro": -3}
+    requiere: Requisito = field(default_factory=Requisito)
+    marca: str | None = None                      # bandera que deja marcada
+
+
+@dataclass(frozen=True)
+class Escena:
+    """Un momento de la historia: un texto y la forma en que continúa.
+
+    Una escena continúa de una sola de estas tres formas:
+    - opciones: el jugador elige.
+    - ir_a: solo avanza a la siguiente escena.
+    - final: la partida termina con ese final.
+    """
+
+    id: str
+    texto: str
+    capitulo: str
+    fondo: str | None = None
+    personaje: str | None = None
+    habla: str | None = None
+    opciones: tuple = ()
+    ir_a: str | None = None
+    final: str | None = None
+
+    @property
+    def es_decision(self):
+        """Cuenta como decisión si el jugador puede elegir entre dos o más."""
+        return len(self.opciones) >= 2
+
+
+@dataclass
+class Historia:
+    """Todas las escenas del juego, ya cargadas."""
+
+    escenas: dict        # id de escena -> Escena
+    inicio: str          # id de la primera escena del juego
+    capitulos: dict      # nombre de capítulo -> título
+
+    def escena(self, id_escena):
+        try:
+            return self.escenas[id_escena]
+        except KeyError:
+            raise ErrorDeHistoria(f"No existe la escena '{id_escena}'.") from None
+
+
+def cargar_historia(carpeta=None, orden=None):
+    """Carga todos los capítulos que existan en la carpeta, en orden."""
+    carpeta = Path(carpeta) if carpeta else config.CARPETA_HISTORIA
+    orden = orden or config.ORDEN_CAPITULOS
+
+    escenas = {}
+    capitulos = {}
+    inicio = None
+    for nombre in orden:
+        ruta = carpeta / f"{nombre}.json"
+        if not ruta.exists():
+            continue
+        titulo, inicio_capitulo, escenas_capitulo = cargar_capitulo(ruta)
+        capitulos[nombre] = titulo
+        if inicio is None:
+            inicio = inicio_capitulo
+        for escena in escenas_capitulo:
+            if escena.id in escenas:
+                raise ErrorDeHistoria(
+                    f"{ruta.name}: la escena '{escena.id}' está repetida "
+                    f"(ya existe en el capítulo '{escenas[escena.id].capitulo}')."
+                )
+            escenas[escena.id] = escena
+
+    if inicio is None:
+        raise ErrorDeHistoria(f"No hay ningún capítulo en {carpeta}.")
+    return Historia(escenas=escenas, inicio=inicio, capitulos=capitulos)
+
+
+def cargar_capitulo(ruta):
+    """Lee un archivo de capítulo. Devuelve (título, id de inicio, escenas)."""
+    ruta = Path(ruta)
+    try:
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ErrorDeHistoria(
+            f"{ruta.name}: el JSON está mal escrito en la línea {error.lineno} ({error.msg})."
+        ) from None
+
+    nombre = ruta.stem
+    for campo in ("titulo", "inicio", "escenas"):
+        if campo not in datos:
+            raise ErrorDeHistoria(f"{ruta.name}: falta el campo '{campo}'.")
+
+    escenas = [_leer_escena(d, nombre, ruta.name) for d in datos["escenas"]]
+    if datos["inicio"] not in {e.id for e in escenas}:
+        raise ErrorDeHistoria(
+            f"{ruta.name}: el inicio '{datos['inicio']}' no es una escena de este archivo."
+        )
+    return datos["titulo"], datos["inicio"], escenas
+
+
+def _leer_escena(datos, capitulo, archivo):
+    if "id" not in datos:
+        raise ErrorDeHistoria(f"{archivo}: hay una escena sin 'id'.")
+    donde = f"{archivo}, escena '{datos['id']}'"
+    if not datos.get("texto"):
+        raise ErrorDeHistoria(f"{donde}: falta el 'texto'.")
+
+    # Debe continuar de una sola forma: opciones, ir_a o final.
+    formas = [c for c in ("opciones", "ir_a", "final") if datos.get(c)]
+    if len(formas) != 1:
+        raise ErrorDeHistoria(
+            f"{donde}: debe tener exactamente uno de 'opciones', 'ir_a' o 'final' "
+            f"(tiene: {', '.join(formas) or 'ninguno'})."
+        )
+
+    opciones = tuple(_leer_opcion(o, donde) for o in datos.get("opciones", []))
+    return Escena(
+        id=datos["id"],
+        texto=datos["texto"],
+        capitulo=capitulo,
+        fondo=datos.get("fondo"),
+        personaje=datos.get("personaje"),
+        habla=datos.get("habla"),
+        opciones=opciones,
+        ir_a=datos.get("ir_a"),
+        final=datos.get("final"),
+    )
+
+
+def _leer_opcion(datos, donde):
+    for campo in ("texto", "ir_a"):
+        if not datos.get(campo):
+            raise ErrorDeHistoria(f"{donde}: hay una opción sin '{campo}'.")
+
+    efectos = datos.get("efectos", {})
+    _revisar_estadisticas(efectos, f"{donde}, efectos")
+
+    requiere = datos.get("requiere", {})
+    desconocidos = set(requiere) - {"min", "max", "marcas", "sin_marcas"}
+    if desconocidos:
+        raise ErrorDeHistoria(
+            f"{donde}: 'requiere' solo acepta min, max, marcas y sin_marcas "
+            f"(sobra: {', '.join(sorted(desconocidos))})."
+        )
+    _revisar_estadisticas(requiere.get("min", {}), f"{donde}, requiere.min")
+    _revisar_estadisticas(requiere.get("max", {}), f"{donde}, requiere.max")
+
+    return Opcion(
+        texto=datos["texto"],
+        ir_a=datos["ir_a"],
+        efectos=dict(efectos),
+        requiere=Requisito(
+            minimos=dict(requiere.get("min", {})),
+            maximos=dict(requiere.get("max", {})),
+            marcas=tuple(requiere.get("marcas", [])),
+            sin_marcas=tuple(requiere.get("sin_marcas", [])),
+        ),
+        marca=datos.get("marca"),
+    )
+
+
+def _revisar_estadisticas(valores, donde):
+    """Avisa si se escribió mal el nombre de una estadística."""
+    for nombre, valor in valores.items():
+        if nombre not in config.ESTADISTICAS:
+            raise ErrorDeHistoria(
+                f"{donde}: no existe la estadística '{nombre}'. "
+                f"Las que hay son: {', '.join(config.ESTADISTICAS)}."
+            )
+        if not isinstance(valor, int) or isinstance(valor, bool):
+            raise ErrorDeHistoria(f"{donde}: '{nombre}' debe ser un número entero.")

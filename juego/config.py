@@ -21,6 +21,31 @@ CARPETA_HISTORIA = RAIZ / "historia"
 CARPETA_ASSETS = RAIZ / "assets"
 CARPETA_GUARDADO = RAIZ / "guardado"
 
+# Estadísticas de la partida y el valor con el que empiezan. Todas van de
+# ESTADISTICA_MIN a ESTADISTICA_MAX (ver docs/02-arbol-de-decisiones.md).
+ESTADISTICAS = {
+    "humanidad": 50,
+    "lealtad": 50,
+    "desviacion": 0,
+    "pistas": 0,
+    "rastro": 0,
+}
+ESTADISTICA_MIN = 0
+ESTADISTICA_MAX = 100
+
+# Archivos de historia en el orden en que se juegan. Los que todavía no
+# existen se saltan, así se puede jugar aunque falten capítulos.
+ORDEN_CAPITULOS = [
+    "prologo",
+    "capitulo_1",
+    "capitulo_2",
+    "capitulo_3",
+    "capitulo_4",
+    "capitulo_5",
+    "capitulo_6",
+    "capitulo_7",
+]
+
 # Colores base de la interfaz, en RGB.
 COLOR_FONDO = (15, 26, 33)
 COLOR_TEXTO = (221, 231, 234)
