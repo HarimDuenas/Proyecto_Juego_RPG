@@ -1,0 +1,407 @@
+{
+  "titulo": "Prólogo. La granja",
+  "inicio": "p_01",
+  "escenas": [
+    {
+      "id": "p_01",
+      "fondo": "granja_exterior",
+      "texto": "California, 2049. El vehículo baja sobre un valle de invernaderos de plástico, todos iguales, bajo un cielo gris. El vuelo fue largo y lo aprovechaste para avanzar en una partida vieja. Guardas la consola en la chamarra.",
+      "ir_a": "p_02"
+    },
+    {
+      "id": "p_02",
+      "fondo": "granja_exterior",
+      "texto": "La orden de hoy cabe en una línea: retirar a Sapper Morton, modelo Nexus 8. Fue médico militar y desertó hace casi treinta años. Desde entonces cría gusanos de proteína aquí, solo. A los Nexus 8 no les pusieron fecha de caducidad. Por eso existe tu trabajo.",
+      "ir_a": "p_03"
+    },
+    {
+      "id": "p_03",
+      "fondo": "granja_exterior",
+      "texto": "No hay nadie a la vista. La casa está a unos pasos, con la puerta entreabierta, y de la chimenea sale humo. ¿Por dónde empiezas?",
+      "opciones": [
+        {
+          "texto": "Rodear la granja antes de entrar",
+          "efectos": { "pistas": 2 },
+          "ir_a": "p_04"
+        },
+        {
+          "texto": "Entrar y esperarlo en la cocina",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "p_05"
+        }
+      ]
+    },
+    {
+      "id": "p_04",
+      "fondo": "arbol_seco",
+      "texto": "Detrás de la casa hay un árbol, lo único en todo el valle que no es de plástico. Lleva años seco, pero alguien lo sostiene con cables para que no se caiga. Lo anotas. Nadie cuida algo que no le importa.",
+      "ir_a": "p_05"
+    },
+    {
+      "id": "p_05",
+      "fondo": "granja_interior",
+      "texto": "La cocina es chica y está en orden. Hay una olla en la estufa y huele a ajo de verdad, no al de sobre. Te quedas de pie junto a la mesa.",
+      "ir_a": "p_06"
+    },
+    {
+      "id": "p_06",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "texto": "Sapper Morton entra por la puerta de atrás con el traje de trabajo todavía puesto. Es más alto que tú y tiene el doble de espalda. Te ve, ve la puerta por la que entraste, y va al fregadero a lavarse las manos.",
+      "ir_a": "p_07"
+    },
+    {
+      "id": "p_07",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "Sapper Morton",
+      "texto": "Vi bajar el vehículo. Policía, supongo.",
+      "opciones": [
+        {
+          "texto": "Decirle tu número de serie y a qué vienes",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "p_08a"
+        },
+        {
+          "texto": "Pedirle primero que se siente",
+          "efectos": { "humanidad": 3 },
+          "ir_a": "p_08b"
+        },
+        {
+          "texto": "Dejar la placa en la mesa sin decir nada",
+          "efectos": { "lealtad": 2, "humanidad": -2 },
+          "ir_a": "p_08c"
+        }
+      ]
+    },
+    {
+      "id": "p_08a",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "L",
+      "texto": "LS4-7.2, policía de Los Ángeles. Vengo por usted, Morton.",
+      "ir_a": "p_09"
+    },
+    {
+      "id": "p_08b",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "L",
+      "texto": "Siéntese, por favor. Soy de la policía de Los Ángeles y esto va a tardar un poco.",
+      "ir_a": "p_09"
+    },
+    {
+      "id": "p_08c",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "texto": "Sacas la placa y la dejas sobre la mesa. Él la mira un segundo y sigue secándose las manos.",
+      "ir_a": "p_09"
+    },
+    {
+      "id": "p_09",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "Sapper Morton",
+      "texto": "Sabía que un día iba a venir alguien. No pensé que mandaran a uno de los nuestros. ¿Quiere comer? Hay para dos.",
+      "opciones": [
+        {
+          "texto": "Preguntarle por el ajo",
+          "efectos": { "humanidad": 3 },
+          "ir_a": "p_10a"
+        },
+        {
+          "texto": "Decirle que no viniste a comer",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "p_10b"
+        }
+      ]
+    },
+    {
+      "id": "p_10a",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "Sapper Morton",
+      "texto": "Lo siembro para mí. Los gusanos son para vender; el ajo es para que la comida sepa a algo. Tarda meses en salir. Hay que tenerle paciencia.",
+      "ir_a": "p_11"
+    },
+    {
+      "id": "p_10b",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "Sapper Morton",
+      "texto": "Ya sé a qué vino. De todos modos la olla ya estaba puesta.",
+      "ir_a": "p_11"
+    },
+    {
+      "id": "p_11",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "Sapper Morton",
+      "texto": "Dígame una cosa. ¿Qué se siente cazar a los suyos?",
+      "opciones": [
+        {
+          "texto": "«Los de mi modelo no desertamos.»",
+          "efectos": { "lealtad": 4, "humanidad": -2 },
+          "ir_a": "p_12a"
+        },
+        {
+          "texto": "«Es mi trabajo. No lo escogí yo.»",
+          "efectos": { "humanidad": 3 },
+          "ir_a": "p_12b"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "p_12c"
+        }
+      ]
+    },
+    {
+      "id": "p_12a",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "Sapper Morton",
+      "texto": "No. Ustedes obedecen. Y a eso le dicen ser mejores.",
+      "ir_a": "p_13"
+    },
+    {
+      "id": "p_12b",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "Sapper Morton",
+      "texto": "Nadie escogió el suyo. Yo tampoco escogí la guerra. La diferencia es que yo me fui.",
+      "ir_a": "p_13"
+    },
+    {
+      "id": "p_12c",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "texto": "No contestas. La pregunta se queda en la cocina, junto con el olor del ajo. Morton asiente, como si eso también fuera una respuesta.",
+      "ir_a": "p_13"
+    },
+    {
+      "id": "p_13",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "texto": "El protocolo pide confirmar la serie antes de un retiro. Los Nexus 8 la llevan grabada en el ojo derecho. Sacas el escáner.",
+      "opciones": [
+        {
+          "texto": "Pedirle que te acompañe al vehículo por las buenas",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "p_14a"
+        },
+        {
+          "texto": "Ordenarle que mire hacia la luz",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "p_14b"
+        }
+      ]
+    },
+    {
+      "id": "p_14a",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "L",
+      "texto": "Acompáñeme al vehículo. Si coopera, esto es más fácil para los dos.",
+      "ir_a": "p_15"
+    },
+    {
+      "id": "p_14b",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "L",
+      "texto": "Mire hacia la luz y no se mueva.",
+      "ir_a": "p_15"
+    },
+    {
+      "id": "p_15",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "Sapper Morton",
+      "texto": "No voy a ir a ningún lado. Y usted ya lo sabía cuando entró.",
+      "ir_a": "p_16"
+    },
+    {
+      "id": "p_16",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "Sapper Morton",
+      "texto": "Ustedes, los modelos nuevos, pueden hacer este trabajo tranquilos por una sola razón: nunca han visto lo que yo vi.",
+      "opciones": [
+        {
+          "texto": "Preguntarle qué fue lo que vio",
+          "efectos": { "humanidad": 8, "pistas": 3 },
+          "ir_a": "p_17a"
+        },
+        {
+          "texto": "Hacer tu trabajo",
+          "efectos": { "lealtad": 8 },
+          "ir_a": "p_17b"
+        }
+      ]
+    },
+    {
+      "id": "p_17a",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "habla": "Sapper Morton",
+      "texto": "Vi nacer algo que nadie fabricó. Yo estaba ahí. Desde ese día sé que no somos menos que ellos, y no hay orden que me lo quite. Tampoco la suya.",
+      "ir_a": "p_18"
+    },
+    {
+      "id": "p_17b",
+      "fondo": "granja_interior",
+      "personaje": "sapper_neutral",
+      "texto": "Guardas el escáner. Morton espera a que preguntes algo y no preguntas. Deja el trapo en la mesa, despacio, y los dos entienden que ya se acabó la plática.",
+      "ir_a": "p_18"
+    },
+    {
+      "id": "p_18",
+      "fondo": "granja_interior",
+      "texto": "Morton se te viene encima. Fue soldado y todavía se mueve como soldado. Lo que sigue dura menos de un minuto.",
+      "ir_a": "p_19"
+    },
+    {
+      "id": "p_19",
+      "fondo": "granja_interior",
+      "texto": "Cuando termina, la cocina vuelve a estar en silencio. Morton está en el piso y ya no se mueve. La olla sigue en la estufa.",
+      "opciones": [
+        {
+          "texto": "Apagar la estufa",
+          "efectos": { "humanidad": 3 },
+          "ir_a": "p_20"
+        },
+        {
+          "texto": "Registrar el retiro en el escáner",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "p_20"
+        },
+        {
+          "texto": "Quedarte un momento sin hacer nada",
+          "efectos": { "desviacion": 3 },
+          "ir_a": "p_20"
+        }
+      ]
+    },
+    {
+      "id": "p_20",
+      "fondo": "granja_interior",
+      "texto": "En un juego, aquí cargarías la última partida guardada para probar otra forma de entrar a esa cocina. En tu trabajo no hay partidas guardadas. Un retiro se hace una vez y así se queda.",
+      "ir_a": "p_21"
+    },
+    {
+      "id": "p_21",
+      "fondo": "granja_exterior",
+      "texto": "Sales al aire gris y abres el canal con la comisaría. Contesta la teniente Joshi: «¿Ya está?»",
+      "opciones": [
+        {
+          "texto": "«Retirado. Sin novedad.»",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "p_22a"
+        },
+        {
+          "texto": "«Retirado. Antes de eso dijo que había visto algo.»",
+          "efectos": { "lealtad": 1, "pistas": 2 },
+          "ir_a": "p_22b"
+        },
+        {
+          "texto": "«Era médico. Sembraba ajo.»",
+          "requiere": { "min": { "humanidad": 58 } },
+          "efectos": { "humanidad": 2, "desviacion": 3 },
+          "ir_a": "p_22c"
+        }
+      ]
+    },
+    {
+      "id": "p_22a",
+      "fondo": "granja_exterior",
+      "habla": "Joshi",
+      "texto": "Bien. Sube el registro y regresa. Tienes prueba de línea base a las seis.",
+      "ir_a": "p_23"
+    },
+    {
+      "id": "p_22b",
+      "fondo": "granja_exterior",
+      "habla": "Joshi",
+      "texto": "Los Nexus 8 siempre tienen algo que decir al final. Ponlo en el reporte y regresa. Tienes prueba de línea base a las seis.",
+      "ir_a": "p_23"
+    },
+    {
+      "id": "p_22c",
+      "fondo": "granja_exterior",
+      "habla": "Joshi",
+      "texto": "No te pregunté quién era. Te pregunté si ya está. Regresa, tienes prueba de línea base a las seis. Y llega con la cabeza en su lugar.",
+      "ir_a": "p_23"
+    },
+    {
+      "id": "p_23",
+      "fondo": "arbol_seco",
+      "texto": "Antes de subir al vehículo algo te hace voltear. Al pie del árbol seco hay una flor amarilla, recién cortada, detenida con una piedra. En este valle no crece ninguna flor. Alguien la trajo de lejos.",
+      "opciones": [
+        {
+          "texto": "Agacharte a ver la flor",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "p_24a"
+        },
+        {
+          "texto": "Escanear el suelo junto al árbol",
+          "efectos": { "pistas": 3 },
+          "ir_a": "p_24b"
+        }
+      ]
+    },
+    {
+      "id": "p_24a",
+      "fondo": "arbol_seco",
+      "texto": "No tiene más de dos días. Las flores se les dejan a los muertos. Enciendes el escáner y lo apuntas a la tierra.",
+      "ir_a": "p_25"
+    },
+    {
+      "id": "p_24b",
+      "fondo": "arbol_seco",
+      "texto": "No tocas la flor. Enciendes el escáner y recorres la tierra entre las raíces, un metro a la vez.",
+      "ir_a": "p_25"
+    },
+    {
+      "id": "p_25",
+      "fondo": "arbol_seco",
+      "texto": "El escáner marca algo a metro y medio de profundidad, entre las raíces: una caja de metal, larga. Alguien la enterró aquí y después amarró el árbol para que nadie lo moviera de encima.",
+      "opciones": [
+        {
+          "texto": "Avisarle a Joshi y esperar al equipo forense",
+          "efectos": { "lealtad": 4 },
+          "ir_a": "p_26a"
+        },
+        {
+          "texto": "Empezar a escarbar tú mismo",
+          "efectos": { "desviacion": 3, "pistas": 3 },
+          "ir_a": "p_26b"
+        }
+      ]
+    },
+    {
+      "id": "p_26a",
+      "fondo": "arbol_seco",
+      "texto": "Reportas el hallazgo y te sientas en el escalón del vehículo. El equipo tarda dos horas en llegar. Sacas la consola, pero no la prendes.",
+      "ir_a": "p_27"
+    },
+    {
+      "id": "p_26b",
+      "fondo": "arbol_seco",
+      "texto": "Encuentras una pala en el invernadero. Cuando llega el equipo forense ya tienes las manos llenas de tierra y la tapa de la caja a la vista. Nadie te dice nada, pero lo anotan.",
+      "ir_a": "p_27"
+    },
+    {
+      "id": "p_27",
+      "fondo": "arbol_seco",
+      "texto": "Es un baúl militar, soldado por fuera. Lo suben con cuerdas y lo abren ahí mismo, bajo el árbol. No trae armas ni papeles. Trae huesos, acomodados con cuidado.",
+      "ir_a": "p_28"
+    },
+    {
+      "id": "p_28",
+      "fondo": "arbol_seco",
+      "texto": "Viniste a cerrar un caso y te vas con otro abierto. El baúl viaja contigo a la morgue de la comisaría.",
+      "ir_a": "capitulo_1"
+    }
+  ]
+}
