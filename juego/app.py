@@ -2,11 +2,18 @@
 
 import pygame
 
-from juego import config
+from juego import config, recursos
+from juego.historia import ErrorDeHistoria, cargar_historia
+from juego.pantallas.juego import PantallaJuego
+from juego.ui.texto import partir_en_lineas
 
 
 class Aplicacion:
-    """Abre la ventana y repite el ciclo: leer eventos, actualizar y dibujar."""
+    """Abre la ventana y repite el ciclo: leer eventos, actualizar y dibujar.
+
+    Lo que se ve lo pone la pantalla activa. Por ahora solo existe la de juego;
+    el menú y las demás llegan en la fase 2 (ver docs/04-pantallas.md).
+    """
 
     def __init__(self):
         pygame.init()
@@ -14,8 +21,15 @@ class Aplicacion:
         self.ventana = pygame.display.set_mode((config.ANCHO, config.ALTO))
         self.reloj = pygame.time.Clock()
         self.corriendo = True
-        self.fuente_titulo = pygame.font.Font(None, 64)
-        self.fuente_texto = pygame.font.Font(None, 28)
+
+        # Si la historia tiene un error, en vez de cerrarse el juego lo muestra
+        # en la ventana para que se pueda corregir.
+        self.pantalla = None
+        self.aviso = None
+        try:
+            self.pantalla = PantallaJuego(cargar_historia())
+        except ErrorDeHistoria as error:
+            self.aviso = str(error)
 
     def ejecutar(self, max_cuadros=None):
         """Corre el juego hasta que se cierra la ventana.
@@ -44,17 +58,32 @@ class Aplicacion:
                 self.corriendo = False
             elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
                 self.corriendo = False
+            elif self.pantalla:
+                self.pantalla.manejar_evento(evento)
 
     def _actualizar(self, dt):
-        # Todavía no hay nada que se mueva. Aquí se actualizará la pantalla activa.
-        pass
+        if self.pantalla:
+            self.pantalla.actualizar(dt)
 
     def _dibujar(self):
+        if self.pantalla:
+            self.pantalla.dibujar(self.ventana)
+        else:
+            self._dibujar_aviso()
+
+    def _dibujar_aviso(self):
+        """Lo que se ve cuando no se pudo cargar la historia."""
         self.ventana.fill(config.COLOR_FONDO)
         centro_x = config.ANCHO // 2
 
-        titulo = self.fuente_titulo.render(config.TITULO, True, config.COLOR_ACENTO)
-        self.ventana.blit(titulo, titulo.get_rect(center=(centro_x, config.ALTO // 2 - 30)))
+        titulo = recursos.fuente(44, negrita=True).render(config.TITULO, True, config.COLOR_ACENTO)
+        self.ventana.blit(titulo, titulo.get_rect(center=(centro_x, 240)))
 
-        aviso = self.fuente_texto.render("Esc para salir", True, config.COLOR_TEXTO_SUAVE)
-        self.ventana.blit(aviso, aviso.get_rect(center=(centro_x, config.ALTO // 2 + 30)))
+        fuente = recursos.fuente(22)
+        renglones = partir_en_lineas(self.aviso, fuente, config.ANCHO - 200)
+        renglones.append("Esc para salir")
+        y = 330
+        for renglon in renglones:
+            texto = fuente.render(renglon, True, config.COLOR_TEXTO_SUAVE)
+            self.ventana.blit(texto, texto.get_rect(center=(centro_x, y)))
+            y += 34
