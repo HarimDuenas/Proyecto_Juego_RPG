@@ -1,0 +1,102 @@
+# 06 · Plan y reparto
+
+## Con qué se hace
+
+- **Python 3.14**
+- **pygame-ce.** Es la versión de Pygame que sigue recibiendo actualizaciones. Se usa igual, con `import pygame`. El Pygame de siempre no tiene instalador para Python 3.14.
+- **pytest** para las pruebas.
+
+Cuando exista el código, todo se instala con `py -m pip install -r requirements.txt`.
+
+## Cómo está organizado el repo
+
+```
+docs/         esta documentación
+juego/        el código: motor y pantallas
+historia/     la historia, un archivo JSON por capítulo
+assets/       fondos, personajes, interfaz y audio
+tests/        pruebas
+main.py       con esto se abre el juego
+```
+
+La historia va separada del código. El motor lee los archivos de `historia/` y los muestra, así que para escribir un capítulo no se toca el código y cada quien trabaja en sus archivos sin pisar los del otro.
+
+## Cómo se escribe una escena
+
+Cada escena es un bloque como este dentro del JSON de su capítulo. El formato es **borrador**: se fija al terminar el prólogo y desde ahí ya no se cambia.
+
+```json
+{
+  "id": "c1_oficina_03",
+  "fondo": "comisaria_oficina",
+  "personaje": "joshi_neutral",
+  "habla": "Joshi",
+  "texto": "Esto no pasó. Borra todo lo que encontraste en esa granja.",
+  "opciones": [
+    {
+      "texto": "Borrar todo, como ordena",
+      "efectos": { "lealtad": 5 },
+      "ir_a": "c1_oficina_04"
+    },
+    {
+      "texto": "Guardar una prueba sin decirle",
+      "requiere": { "humanidad": 40 },
+      "efectos": { "desviacion": 5, "pistas": 3 },
+      "marca": "guardo_evidencia",
+      "ir_a": "c1_oficina_05"
+    }
+  ]
+}
+```
+
+- `id` empieza con el capítulo: `p_` para el prólogo y `c1_` a `c7_` para los capítulos.
+- `efectos` suma o resta a las estadísticas.
+- `requiere` hace que la opción solo aparezca si el jugador llega a ese número.
+- `marca` deja una bandera. Solo la usan las decisiones clave.
+- `ir_a` dice a qué escena se pasa.
+
+Va a haber un validador que se corre con las pruebas. Revisa que ningún `ir_a` apunte a una escena que no existe, que no queden escenas sueltas, que todos los finales se puedan alcanzar y cuántas decisiones lleva cada capítulo.
+
+## Fases
+
+La entrega es el **lunes 30 de noviembre de 2026**. Las fechas son **propuesta** y están apretadas: son 15 días.
+
+| Fase | Fechas | Qué se hace | Cuándo se da por terminada |
+|---|---|---|---|
+| 0 | 15 y 16 nov | Documentación y repo | Los dos leyeron `docs/` y están de acuerdo |
+| 1 | 16 a 18 nov | Motor mínimo y prólogo | El prólogo se juega de principio a fin, aunque sea con recuadros grises |
+| 2 | 19 a 22 nov | Menú, ranuras, pausa, cargar partida, finales y cinemática | Se puede guardar, cerrar, abrir y seguir donde se quedó |
+| 3 | 19 a 25 nov | Capítulos 1 a 6 | El validador cuenta las decisiones y no marca errores |
+| 4 | 26 y 27 nov | Capítulo 7 y todos los finales | Cada final se alcanza al menos por un camino |
+| 5 | 28 y 29 nov | Assets definitivos, audio y pulido | Se juega completo en las dos computadoras |
+
+Las fases 2 y 3 van al mismo tiempo. El 30 no se programa nada: queda de colchón.
+
+Lo que más tiempo se lleva es escribir los capítulos: del 19 al 25 hay que escribir unas 40 decisiones por día entre los dos. Si el 22 de noviembre vamos atrasados, se recortan decisiones menores de los capítulos 5 y 6, sin bajar de las 300 que pide el profesor.
+
+## Reparto
+
+**Propuesta**, falta que Edson diga si le acomoda.
+
+| | Enrique | Edson |
+|---|---|---|
+| Código | Motor: leer la historia, estadísticas, banderas, guardado y validador. Menú, ranuras, pausa y cinemática | Pantalla de finales desbloqueados y pantalla del final |
+| Historia | Prólogo y capítulos 1 a 3. Son 150 decisiones | Capítulos 4 a 6. Son 130 decisiones |
+| Juntos | Capítulo 7 y todos los finales | |
+| Assets | Los genera todos | Avisa si a sus capítulos les falta alguno |
+| Pruebas | Corre el validador antes de cada Pull Request | Juega cada capítulo terminado y anota lo que no se entiende o se rompe |
+| GitHub | Revisa y mergea los Pull Request | Trabaja en sus ramas y abre Pull Request |
+
+El motor va primero porque sin él no se puede probar nada de lo demás. Por eso la fase 1 la hace una sola persona y es corta.
+
+Enrique trabaja con Claude y Edson no, así que el código quedó cargado del lado de Enrique. A Edson le tocan dos pantallas, que son código corto y separado del resto, y sus capítulos, que se escriben en JSON sin tocar el motor. Si a Edson le sobra tiempo, toma también la pausa.
+
+## Cómo usamos GitHub
+
+1. Nadie trabaja directo en `main`. `main` solo recibe cambios por Pull Request.
+2. Cada tarea va en su rama, con nombre `tipo/area/descripcion`. Por ejemplo `feat/historia/capitulo-4` o `fix/menu/boton-cargar`.
+3. Los commits llevan el formato `tipo(area): descripción`. Por ejemplo `feat(historia): add chapter 4 confrontation branch`.
+4. Al terminar se sube la rama y se abre el Pull Request. El otro lo revisa antes de mergear.
+5. Antes de empezar una tarea nueva: `git checkout main` y `git pull`.
+
+Los tipos que usamos: `feat` para algo nuevo, `fix` para un arreglo, `docs` para documentación, `test` para pruebas y `chore` para configuración.

@@ -1,0 +1,167 @@
+# 02 · Árbol de decisiones
+
+## Cómo está armado
+
+Si cada decisión abriera dos caminos que nunca se juntan, con 20 decisiones ya habría más de un millón de escenas. Por eso el árbol tiene forma de embudo:
+
+- Cada capítulo empieza en un solo punto y termina en un solo punto.
+- En medio hay ramas cortas que se abren y se vuelven a juntar.
+- Lo que el jugador hizo no se pierde al juntarse las ramas. Queda guardado en **estadísticas** y **banderas**, y con eso se decide qué opciones aparecen después y qué final se abre.
+
+Así también se respeta la película: los hechos grandes pasan siempre (el hueso, el orfanato, Las Vegas, el muro), y lo que cambia es cómo llega K a ellos.
+
+Hay dos tipos de decisión:
+
+| Tipo | Qué hace | Cuántas |
+|---|---|---|
+| **Menor** | Sube o baja una o dos estadísticas. Cambia el diálogo que sigue | Casi todas |
+| **Clave** | Deja una bandera marcada y abre una rama distinta | 8 en todo el juego |
+
+Una partida no pasa por las 335 decisiones. Calculamos que pasa por unas 200, porque en cada rama se queda fuera lo de las otras. Ese número es una estimación y se mide cuando estén escritos los capítulos.
+
+## Estadísticas
+
+Van de 0 a 100. Cada decisión las mueve poco, entre 2 y 10 puntos.
+
+| Estadística | Qué mide | Empieza en |
+|---|---|---|
+| `humanidad` | Qué tanto K se ve a sí mismo y a los demás replicantes como personas | 50 |
+| `lealtad` | Qué tanto obedece a Joshi y a la policía | 50 |
+| `desviacion` | Qué tan lejos está de su línea base. Si sube mucho, la policía lo nota | 0 |
+| `pistas` | Cuánto ha averiguado sobre el hijo de la replicante | 0 |
+| `rastro` | Cuánto sabe Wallace de lo que K va encontrando. Sube cuando K coopera con Luv o no se cuida | 0 |
+
+`rastro` es la que decide qué tan preparada llega Luv al final. Con `rastro` bajo K tiene más opciones en el muro.
+
+## Banderas
+
+Una bandera es un sí o un no que queda marcado después de una decisión clave.
+
+| Bandera | Se marca en | Qué significa |
+|---|---|---|
+| `guardo_evidencia` | Cap. 1 | K se quedó con una prueba del parto en vez de borrarlo todo |
+| `coopero_con_luv` | Cap. 2 | Le contó a Luv lo que buscaba |
+| `oculto_a_luv` | Cap. 2 | Le ocultó a Luv lo que buscaba |
+| `reporto_recuerdo` | Cap. 3 | Le dijo a Joshi que el caballo de su recuerdo existe |
+| `callo_recuerdo` | Cap. 3 | Se lo guardó |
+| `mintio_a_joshi` | Cap. 4 | Le dijo a Joshi que ya había retirado al hijo. Es lo que pasa en la película |
+| `joshi_sabe` | Cap. 4 | Le dijo la verdad a Joshi |
+| `profugo` | Cap. 4 | No se presentó y huyó |
+| `joi_viaja` | Cap. 4 | Se llevó a Joi a Las Vegas |
+| `joi_en_casa` | Cap. 4 | La dejó en el departamento |
+| `deckard_confia` | Cap. 5 | Se ganó la confianza de Deckard |
+| `deckard_desconfia` | Cap. 5 | Deckard no le cree |
+| `con_freysa` | Cap. 6 | Aceptó lo que le pidió Freysa |
+| `contra_freysa` | Cap. 6 | Se negó |
+
+Hay dos banderas que no salen de una decisión, sino de cómo va la partida:
+
+| Bandera | Cuándo se marca |
+|---|---|
+| `joshi_viva` | En el capítulo 6, si tiene `joshi_sabe` y `rastro` menor de 50. Joshi alcanza a esconderse antes de que Luv la encuentre. Si no, Joshi muere como en la película |
+| `sabe_quien_es` | En el capítulo 6, si `pistas` es de 60 o más. K deduce quién es la hija |
+
+## Árbol general
+
+Los rombos son las decisiones clave. Las flechas llevan la opción que eligió el jugador.
+
+```mermaid
+flowchart TD
+    INI(["Cinemática inicial"]) --> P["Prólogo · La granja"]
+    P --> D0{"¿Cómo retira a Sapper Morton?"}
+    D0 -->|"Sin dudar"| C1
+    D0 -->|"Lo escucha antes"| C1
+
+    C1["Cap. 1 · El hueso"] --> D1{"¿Cumple la orden de borrar todo?"}
+    D1 -->|"Borra todo"| C2
+    D1 -->|"Guarda una prueba"| C2
+
+    C2["Cap. 2 · Los archivos"] --> D2{"¿Qué le cuenta a Luv?"}
+    D2 -->|"Lo que busca"| C3
+    D2 -->|"Nada"| C3
+
+    C3["Cap. 3 · El caballo de madera"] --> D3{"¿Le dice a Joshi lo del recuerdo?"}
+    D3 -->|"Lo reporta"| C4
+    D3 -->|"Se lo guarda"| C4
+
+    C4["Cap. 4 · El recuerdo"] --> D4{"¿Qué le dice a Joshi al fallar la prueba?"}
+    D4 -->|"Que ya lo retiró"| D5
+    D4 -->|"La verdad"| D5
+    D4 -->|"No se presenta"| D5
+    D5{"¿Se lleva a Joi?"}
+    D5 -->|"Sí"| C5
+    D5 -->|"La deja en casa"| C5
+
+    C5["Cap. 5 · Las Vegas"] --> D6{"¿Cómo se presenta con Deckard?"}
+    D6 -->|"Le dice quién cree ser"| C6
+    D6 -->|"Como policía"| C6
+
+    C6["Cap. 6 · El movimiento"] --> D7{"¿Qué le responde a Freysa?"}
+    D7 -->|"Acepta"| C7
+    D7 -->|"Se niega"| C7
+
+    C7["Cap. 7 · El muro del mar"] --> D8{"Decisión final"}
+    D8 --> FIN(["Uno de los 12 finales"])
+```
+
+## Decisiones clave por capítulo
+
+| Capítulo | Decisión clave | Opciones | Qué deja marcado |
+|---|---|---|---|
+| Prólogo | Cómo retira a Sapper Morton. Es de práctica y no cuenta entre las 8 | Sin dudar · Lo escucha antes | Sube `lealtad` o sube `humanidad`. No hay bandera |
+| 1 | Cumple la orden de borrar todo | Borra todo · Guarda una prueba | `guardo_evidencia`. Borrar sube `lealtad`; guardar sube `desviacion` |
+| 2 | Qué le cuenta a Luv | Lo que busca · Nada | `coopero_con_luv` u `oculto_a_luv`. Cooperar da `pistas` y sube mucho `rastro` |
+| 3 | Le dice a Joshi lo del recuerdo | Lo reporta · Se lo guarda | `reporto_recuerdo` o `callo_recuerdo` |
+| 4 | Qué le dice a Joshi al fallar la prueba | Que ya lo retiró · La verdad · No se presenta | `mintio_a_joshi`, `joshi_sabe` o `profugo`. Para decir la verdad hace falta `lealtad` de 50 o más |
+| 4 | Se lleva a Joi | Sí · La deja en casa | `joi_viaja` o `joi_en_casa`. Si se queda, Luv revisa el departamento y sube `rastro` |
+| 5 | Cómo se presenta con Deckard | Le dice quién cree ser · Como policía | `deckard_confia` o `deckard_desconfia`. También cuenta la `humanidad` |
+| 6 | Qué le responde a Freysa | Acepta · Se niega | `con_freysa` o `contra_freysa` |
+| 7 | Decisión final | Hasta siete opciones | Lleva al final. Ver abajo |
+
+## Cómo se ve un capítulo por dentro
+
+Todos los capítulos siguen la misma forma. Este es el capítulo 4 como ejemplo:
+
+```mermaid
+flowchart TD
+    A["Inicio del capítulo"] --> B["8 a 10 decisiones menores en el tronco: la visita a Ana Stelline"]
+    B --> K{"Decisión clave: ¿qué le dice a Joshi?"}
+    K -->|"Que ya lo retiró"| R1["Rama de la mentira · 10 decisiones"]
+    K -->|"La verdad"| R2["Rama de la verdad · 10 decisiones"]
+    K -->|"No se presenta"| R3["Rama del prófugo · 10 decisiones"]
+    R1 --> J["Las ramas se juntan en el departamento"]
+    R2 --> J
+    R3 --> J
+    J --> Z["8 a 10 decisiones menores, la decisión de Joi y cierre del capítulo"]
+```
+
+Con ese reparto el capítulo tiene 50 decisiones escritas y una partida pasa por unas 30.
+
+## Capítulo 7: de la decisión final a los finales
+
+En la decisión final solo aparecen las opciones que el jugador se ganó. Si una opción pide una bandera o un mínimo de estadística que no tiene, no sale en pantalla.
+
+```mermaid
+flowchart LR
+    C7["Inicio del capítulo 7"] -->|"Irse de la ciudad"| F8(["La granja"])
+    C7 --> D8{"Decisión final, en el muro"}
+    D8 -->|"Llevarlo con su hija"| F1(["La nieve"])
+    D8 -->|"Pedirle ayuda a Joshi"| F2(["Joe"])
+    D8 -->|"Entrar con él"| F3(["La cúpula"])
+    D8 -->|"Hacerlo público"| F4(["El milagro"])
+    D8 -->|"Cambiarse por Deckard"| F5(["El niño que no fue"])
+    D8 -->|"Cumplir lo que prometió"| F6(["La orden de Freysa"])
+    D8 -->|"Ir primero por Luv"| F7(["El caballo de madera"])
+    D8 -->|"Dejar que Deckard decida"| F9(["Lejos de ella"])
+    D8 -->|"Cumplir la orden de Joshi"| F10(["Constante"])
+    D8 -->|"Entregarla a Wallace"| F11(["El ángel"])
+    D8 -->|"No alcanza ninguna otra"| F12(["Fuera del mundo"])
+```
+
+La granja es el único final que no sale de la decisión final: se elige al empezar el capítulo, antes de ir al muro.
+
+Las condiciones exactas de cada final están en [03-finales.md](03-finales.md).
+
+## Lo que falta de este árbol
+
+Aquí están las 8 decisiones clave y la forma de cada capítulo. Las decisiones menores, que son más de 300, se escriben capítulo por capítulo en los archivos de `historia/`. Cuando un capítulo quede escrito se agrega aquí su diagrama completo.

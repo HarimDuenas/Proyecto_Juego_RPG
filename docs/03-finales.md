@@ -1,0 +1,47 @@
+# 03 · Finales
+
+Este archivo cuenta cómo termina todo. Si quieres jugarlo sin saber, no lo leas.
+
+Son 12 finales. Uno es el de la película y once son nuestros. La lista y las condiciones son **propuesta**: los números se ajustan cuando los capítulos estén escritos y se pueda jugar.
+
+Las estadísticas y las banderas que se mencionan están explicadas en [02-arbol-de-decisiones.md](02-arbol-de-decisiones.md).
+
+## K salva a Deckard
+
+| # | Final | Qué pasa | Cómo se llega |
+|---|---|---|---|
+| 1 | **La nieve** | El final de la película. K lleva a Deckard con su hija y se queda afuera, en la escalinata, mientras nieva | `sabe_quien_es` y `humanidad` de 60 o más. Elige llevarlo con ella |
+| 2 | **Joe** | Joshi llega al muro, saca a K y firma un reporte donde K fue retirado. Para la policía ya no existe. Deckard conoce a su hija y K empieza otra vida con el nombre que eligió | `joshi_viva`, `sabe_quien_es` y `lealtad` de 50 o más. Elige pedirle ayuda a Joshi |
+| 3 | **La cúpula** | K entra con Deckard. Ana reconoce en él su propio recuerdo y le explica que se lo dio a propósito, para que alguien más lo tuviera. K no era el hijo, pero no sale con las manos vacías | `sabe_quien_es`, `deckard_confia`, `humanidad` de 70 o más y `rastro` de 40 o menos. Elige entrar con él |
+| 4 | **El milagro** | K publica la prueba de que una replicante dio a luz, sin decir quién es la hija. La ciudad ya no puede decir que los replicantes son objetos | `guardo_evidencia`, `pistas` de 70 o más y `rastro` de 40 o menos. Elige hacerlo público |
+
+## K paga un precio
+
+| # | Final | Qué pasa | Cómo se llega |
+|---|---|---|---|
+| 5 | **El niño que no fue** | K se entrega a Wallace haciéndose pasar por el hijo. Su recuerdo es real, así que le creen. Se lo llevan fuera del planeta y dejan de buscar; Deckard y Ana quedan libres | `callo_recuerdo`, `pistas` de 50 o más y `rastro` de 60 o más. Elige cambiarse por Deckard |
+| 6 | **La orden de Freysa** | K hace lo que le pidió el movimiento: Deckard muere en el muro y el secreto queda a salvo. La niña nunca sabrá quién era su padre | `con_freysa`. Elige cumplir lo que prometió |
+| 7 | **El caballo de madera** | K va tras Luv y Deckard se hunde con el vehículo. K le lleva el caballo a Ana sin decirle de quién era | `deckard_desconfia`. Elige ir primero por Luv |
+| 8 | **La granja** | K no va al muro. Se sale de la ciudad y termina cultivando solo, igual que el replicante que retiró en el prólogo | `profugo` y `contra_freysa`. Elige irse antes de llegar al muro |
+| 9 | **Lejos de ella** | K salva a Deckard, pero Deckard decide no acercarse a su hija para no llevarle a Wallace hasta la puerta. Los dos la ven de lejos y se van | `deckard_confia` y `rastro` de 60 o más. Elige dejar que Deckard decida |
+
+## K pierde
+
+| # | Final | Qué pasa | Cómo se llega |
+|---|---|---|---|
+| 10 | **Constante** | K cumple la orden de Joshi y retira a la hija. Vuelve a pasar la prueba de línea base sin una sola desviación | `sabe_quien_es`, `lealtad` de 70 o más y `humanidad` de 30 o menos. Elige cumplir la orden |
+| 11 | **El ángel** | K le entrega la hija a Wallace a cambio de la promesa de ser «el primero que nació». Wallace no cumple | `coopero_con_luv`, `sabe_quien_es`, `rastro` de 70 o más y `humanidad` de 40 o menos. Elige entregarla |
+| 12 | **Fuera del mundo** | Luv gana. Se llevan a Deckard fuera del planeta y Wallace sigue buscando | Es el final por descarte: sale cuando no se cumple ningún otro |
+
+## Qué cambió contra la propuesta anterior
+
+- La historia ya no es la de Nico y Lena. Ahora sigue la película y el protagonista es K, así que todos los finales son nuevos.
+- Siguen siendo 12. La primera propuesta tenía 9.
+- Ya no se reparten por «cuántos terminan bien». Lo que se busca es que cada uno esté bien hecho y sea distinto a los demás.
+
+## Reglas para programarlos
+
+- Si el jugador cumple las condiciones de varios finales, se queda con el que eligió en la decisión final. Las condiciones solo deciden qué opciones le aparecen.
+- Fuera del mundo siempre está disponible, así nadie se queda sin final.
+- La granja es el único que se elige antes de la decisión final, al empezar el capítulo 7.
+- Cada final desbloqueado se guarda aparte de la partida. Empezar una partida nueva no borra los finales que ya se vieron. Ver [04-pantallas.md](04-pantallas.md).

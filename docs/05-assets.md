@@ -1,0 +1,97 @@
+# 05 · Assets
+
+Los genera Enrique. Esta es la lista de lo que hace falta, con el nombre exacto que va a buscar el juego.
+
+## Reglas
+
+- La ventana mide **1280 × 720**.
+- Los nombres van en minúsculas, sin acentos ni espacios, con guion bajo.
+- Los personajes y las piezas de interfaz van en **PNG con fondo transparente**. Los fondos pueden ir en PNG o JPG.
+- Todo se guarda en `assets/`, en la subcarpeta que dice cada tabla.
+- **Si falta una imagen el juego no se cae.** Dibuja un recuadro gris con el nombre del archivo que esperaba. Así se puede programar y probar sin esperar los assets, y se ve de un vistazo cuáles faltan.
+
+Para que todo se vea del mismo juego conviene generar todas las imágenes con la misma descripción de estilo y la misma paleta. La película usa tres: gris y blanco en las granjas y la nieve, neón rosa y azul con lluvia en la ciudad, y naranja con polvo en Las Vegas.
+
+Los personajes no tienen que parecerse a los actores. Conviene que tengan diseño propio y que se reconozcan por la ropa y el papel.
+
+## Fondos · `assets/fondos/` · 1280 × 720
+
+| Archivo | Lugar | Dónde se usa |
+|---|---|---|
+| `granja_exterior` | Granja de invernaderos, cielo gris | Prólogo, cap. 2 |
+| `granja_interior` | Cocina de Sapper Morton | Prólogo |
+| `arbol_seco` | Árbol seco junto a la granja | Prólogo, cap. 2 |
+| `morgue` | Laboratorio forense de la policía | Cap. 1 |
+| `comisaria_oficina` | Oficina de Joshi | Cap. 1, 3, 4 |
+| `comisaria_linea_base` | Cuarto blanco de la prueba de línea base | Cap. 1, 4 |
+| `departamento_k` | Departamento de K | Cap. 1, 4 |
+| `wallace_archivos` | Archivos de Wallace Corporation | Cap. 2 |
+| `wallace_sala` | Sala de Wallace, con agua y luz dorada | Cap. 6, 7 |
+| `basurero` | Basurero de las afueras | Cap. 3 |
+| `orfanato_interior` | Nave del orfanato, con los niños trabajando | Cap. 3 |
+| `orfanato_horno` | Los hornos viejos, donde está el caballo | Cap. 3 |
+| `cupula_stelline` | La cúpula donde trabaja Ana Stelline | Cap. 4, 7 |
+| `vegas_desierto` | Las Vegas en ruinas, con polvo naranja | Cap. 5 |
+| `vegas_hotel` | Bar del hotel abandonado | Cap. 5, 6 |
+| `guarida_movimiento` | Escondite del movimiento de replicantes | Cap. 6 |
+| `calle_anuncios` | Avenida con los anuncios gigantes, de noche y con lluvia | Cap. 1, 6 |
+| `muro_del_mar` | El muro del mar, de noche, con oleaje | Cap. 7 |
+| `escalinata_nieve` | Escalinata de la cúpula, nevando | Cap. 7 |
+
+## Personajes · `assets/personajes/` · 600 × 900, fondo transparente
+
+De la cintura para arriba y de frente. Todas las expresiones de un personaje con el mismo encuadre, para que no brinque al cambiar.
+
+| Personaje | Archivos |
+|---|---|
+| Joshi | `joshi_neutral`, `joshi_enojada` |
+| Joi | `joi_neutral`, `joi_sonrie`. Se ve como holograma, translúcida |
+| Sapper Morton | `sapper_neutral` |
+| Luv | `luv_neutral`, `luv_enojada` |
+| Wallace | `wallace_neutral` |
+| Deckard | `deckard_neutral`, `deckard_enojado` |
+| Ana Stelline | `ana_neutral`, `ana_llora` |
+| Freysa | `freysa_neutral` |
+| Mariette | `mariette_neutral` |
+| Mister Cotton | `cotton_neutral` |
+
+K no lleva retrato durante el juego porque la historia se ve desde sus ojos. Solo sale en la cinemática y en las imágenes de los finales.
+
+## Cinemática inicial · `assets/cinematica/` · 1280 × 720
+
+Seis imágenes: `intro_01` a `intro_06`. El guion de qué muestra cada una se escribe junto con el prólogo.
+
+## Finales · `assets/finales/` · 1280 × 720
+
+Una imagen por final, más la de bloqueado:
+
+`final_01_la_nieve`, `final_02_joe`, `final_03_la_cupula`, `final_04_el_milagro`, `final_05_el_nino_que_no_fue`, `final_06_la_orden_de_freysa`, `final_07_el_caballo_de_madera`, `final_08_la_granja`, `final_09_lejos_de_ella`, `final_10_constante`, `final_11_el_angel`, `final_12_fuera_del_mundo` y `final_bloqueado`.
+
+La misma imagen se usa en la pantalla del final y, reducida, en la tarjeta de la pantalla de finales.
+
+## Interfaz · `assets/ui/`
+
+| Archivo | Tamaño | Qué es |
+|---|---|---|
+| `menu_fondo` | 1280 × 720 | Fondo del menú principal |
+| `logo` | 800 × 300 | Título del juego, fondo transparente. Esperar a que se confirme el título |
+| `caja_texto` | 1200 × 220 | Caja donde sale el diálogo |
+| `boton` y `boton_activo` | 500 × 60 | Botón normal y con el cursor encima |
+| `icono_humanidad`, `icono_lealtad`, `icono_desviacion`, `icono_pistas`, `icono_rastro` | 48 × 48 | Un ícono por estadística |
+
+## Audio · `assets/audio/` · opcional
+
+No está pedido. Si hay tiempo: música para el menú, lluvia de ambiente y un sonido al elegir opción. En formato OGG.
+
+## Cuenta
+
+| Tipo | Cuántos |
+|---|---|
+| Fondos | 19 |
+| Personajes | 15 |
+| Cinemática | 6 |
+| Finales | 13 |
+| Interfaz | 10 |
+| **Total** | **63** |
+
+Para el prólogo jugable solo hacen falta `granja_exterior`, `granja_interior`, `arbol_seco`, `sapper_neutral` y la interfaz. Lo demás puede ir llegando por capítulo.
