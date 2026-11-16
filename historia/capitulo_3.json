@@ -1124,12 +1124,380 @@
       "id": "c3_o25a",
       "fondo": "orfanato_interior",
       "texto": "La luz alcanza diez escalones. Abajo hay más.",
-      "ir_a": "capitulo_4"
+      "ir_a": "c3_h01"
     },
     {
       "id": "c3_o25b",
       "fondo": "orfanato_interior",
       "texto": "Diecinueve escalones. No los cuentas: ya sabías que eran diecinueve.",
+      "ir_a": "c3_h01"
+    },
+    {
+      "id": "c3_h01",
+      "fondo": "orfanato_horno",
+      "texto": "Abajo están los hornos: una fila de bocas de fierro, apagadas hace décadas, a los dos lados de un pasillo. Es el pasillo por el que corres en tu recuerdo.",
+      "ir_a": "c3_h02"
+    },
+    {
+      "id": "c3_h02",
+      "fondo": "orfanato_horno",
+      "texto": "Todo es más chico de lo que recordabas. O tú eras más chico.",
+      "opciones": [
+        {
+          "texto": "Caminar despacio, contando los hornos",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h03a"
+        },
+        {
+          "texto": "Cerrar los ojos y dejar que el recuerdo te lleve",
+          "efectos": { "humanidad": 1, "desviacion": 1 },
+          "marca": "siguio_el_recuerdo",
+          "ir_a": "c3_h03b"
+        }
+      ]
+    },
+    {
+      "id": "c3_h03a",
+      "fondo": "orfanato_horno",
+      "texto": "Uno, dos, tres. En el séptimo se te olvida seguir contando.",
+      "ir_a": "c3_h04"
+    },
+    {
+      "id": "c3_h03b",
+      "fondo": "orfanato_horno",
+      "texto": "Con los ojos cerrados el pasillo se alarga y se llena de pasos.",
+      "ir_a": "c3_h04"
+    },
+    {
+      "id": "c3_h04",
+      "fondo": "orfanato_horno",
+      "texto": "En el recuerdo vienen detrás de ti. Cuatro, cinco niños más grandes. Los oyes.",
+      "opciones": [
+        {
+          "texto": "Voltear",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_h05a"
+        },
+        {
+          "texto": "No voltear",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_h05b"
+        }
+      ]
+    },
+    {
+      "id": "c3_h05a",
+      "fondo": "orfanato_horno",
+      "texto": "No hay nadie. Solo el pasillo y tu respiración.",
+      "ir_a": "c3_h06"
+    },
+    {
+      "id": "c3_h05b",
+      "fondo": "orfanato_horno",
+      "texto": "Sabes que no hay nadie. Lo sabes y aun así te cuesta.",
+      "ir_a": "c3_h06"
+    },
+    {
+      "id": "c3_h06",
+      "fondo": "orfanato_horno",
+      "texto": "Das vuelta a la derecha sin pensarlo. En el recuerdo también das vuelta a la derecha.",
+      "opciones": [
+        {
+          "texto": "Seguir",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h08"
+        },
+        {
+          "texto": "Detenerte y recitar tu línea base",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_h07"
+        }
+      ]
+    },
+    {
+      "id": "c3_h07",
+      "fondo": "orfanato_horno",
+      "habla": "L",
+      "texto": "Una línea recta sobre una hoja en blanco. Un punto sobre la línea. El punto no se mueve.",
+      "ir_a": "c3_h08"
+    },
+    {
+      "id": "c3_h08",
+      "fondo": "orfanato_horno",
+      "texto": "Hay un horno más bajo que los otros, con la compuerta floja.",
+      "opciones": [
+        {
+          "texto": "Ir directo a ese",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h10"
+        },
+        {
+          "texto": "Revisar primero los de junto, para estar seguro",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_h09"
+        }
+      ]
+    },
+    {
+      "id": "c3_h09",
+      "fondo": "orfanato_horno",
+      "texto": "Vacíos. Ceniza y nada. Ya lo sabías.",
+      "ir_a": "c3_h10"
+    },
+    {
+      "id": "c3_h10",
+      "fondo": "orfanato_horno",
+      "texto": "La compuerta rechina igual que entonces.",
+      "opciones": [
+        {
+          "texto": "Meter la mano",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c3_h11a"
+        },
+        {
+          "texto": "Alumbrar primero",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h11b"
+        }
+      ]
+    },
+    {
+      "id": "c3_h11a",
+      "fondo": "orfanato_horno",
+      "texto": "Ceniza fría hasta la muñeca.",
+      "ir_a": "c3_h12"
+    },
+    {
+      "id": "c3_h11b",
+      "fondo": "orfanato_horno",
+      "texto": "La luz muestra ceniza y, al fondo, a la izquierda, un bulto que no es ceniza.",
+      "ir_a": "c3_h12"
+    },
+    {
+      "id": "c3_h12",
+      "fondo": "orfanato_horno",
+      "texto": "Tu mano busca al fondo, a la izquierda, donde la pared hace una orilla. Ahí.",
+      "opciones": [
+        {
+          "texto": "Sacarlo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h13"
+        },
+        {
+          "texto": "Dejar la mano ahí un momento, sin sacarlo",
+          "efectos": { "humanidad": 1, "desviacion": 1 },
+          "ir_a": "c3_h13"
+        }
+      ]
+    },
+    {
+      "id": "c3_h13",
+      "fondo": "orfanato_horno",
+      "texto": "Es un bulto envuelto en trapo. Pesa lo que pesa un juguete.",
+      "ir_a": "c3_h14"
+    },
+    {
+      "id": "c3_h14",
+      "fondo": "orfanato_horno",
+      "texto": "Hay que desenvolverlo.",
+      "opciones": [
+        {
+          "texto": "Despacio",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c3_h15"
+        },
+        {
+          "texto": "De un jalón",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_h15"
+        }
+      ]
+    },
+    {
+      "id": "c3_h15",
+      "fondo": "orfanato_horno",
+      "texto": "Un caballo de madera, chico, tallado a mano. Le falta un pedazo de oreja. Es el tuyo.",
+      "ir_a": "c3_h16"
+    },
+    {
+      "id": "c3_h16",
+      "fondo": "orfanato_horno",
+      "texto": "Queda voltearlo.",
+      "opciones": [
+        {
+          "texto": "Leer lo que tiene debajo",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c3_h17"
+        },
+        {
+          "texto": "No voltearlo todavía",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_h16b"
+        }
+      ]
+    },
+    {
+      "id": "c3_h16b",
+      "fondo": "orfanato_horno",
+      "texto": "Lo sostienes de pie en la palma. Aguantas un minuto. Luego lo volteas.",
+      "ir_a": "c3_h17"
+    },
+    {
+      "id": "c3_h17",
+      "fondo": "orfanato_horno",
+      "texto": "Tallado con navaja, debajo de la panza: 14 · 3 · 21.",
+      "ir_a": "c3_h18"
+    },
+    {
+      "id": "c3_h18",
+      "fondo": "orfanato_horno",
+      "texto": "No es un recuerdo inventado. Pasó. Alguien corrió por este pasillo y escondió esto, y tú lo tienes en la cabeza como si hubieras sido tú.",
+      "opciones": [
+        {
+          "texto": "«Entonces el niño soy yo.»",
+          "efectos": { "humanidad": 2, "lealtad": -2, "desviacion": 2 },
+          "ir_a": "c3_h19a"
+        },
+        {
+          "texto": "«Entonces alguien lo vivió y me lo pusieron a mí.»",
+          "efectos": { "humanidad": -2, "lealtad": 2 },
+          "ir_a": "c3_h19b"
+        },
+        {
+          "texto": "No decir nada",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_h19c"
+        }
+      ]
+    },
+    {
+      "id": "c3_h19a",
+      "fondo": "orfanato_horno",
+      "texto": "Lo dices en voz alta, entre los hornos. Nadie te corrige.",
+      "ir_a": "c3_h20"
+    },
+    {
+      "id": "c3_h19b",
+      "fondo": "orfanato_horno",
+      "texto": "Es la explicación que cabe en el reglamento. Te la repites. No termina de cerrar.",
+      "ir_a": "c3_h20"
+    },
+    {
+      "id": "c3_h19c",
+      "fondo": "orfanato_horno",
+      "texto": "Hay cosas que si no se dicen todavía no son.",
+      "ir_a": "c3_h20"
+    },
+    {
+      "id": "c3_h20",
+      "fondo": "orfanato_horno",
+      "texto": "Tienes el caballo en la mano. No puede quedarse aquí.",
+      "opciones": [
+        {
+          "texto": "Guardarlo en la chamarra",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c3_h21a"
+        },
+        {
+          "texto": "Registrarlo como evidencia",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_h21b"
+        },
+        {
+          "texto": "Enseñárselo a Cotton",
+          "requiere": { "marcas": ["pidio_ayuda_cotton"] },
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h21c"
+        }
+      ]
+    },
+    {
+      "id": "c3_h21a",
+      "fondo": "orfanato_horno",
+      "texto": "Junto a la consola. Es lo segundo que traes que es tuyo.",
+      "ir_a": "c3_h22"
+    },
+    {
+      "id": "c3_h21b",
+      "fondo": "orfanato_horno",
+      "texto": "Bolsa, etiqueta, número. Te tiembla un poco la letra.",
+      "ir_a": "c3_h22"
+    },
+    {
+      "id": "c3_h21c",
+      "fondo": "orfanato_horno",
+      "personaje": "cotton_neutral",
+      "texto": "¿Eso? Madera. Madera de la de antes. Con eso se compra un caballo de verdad. Démelo. No se lo das.",
+      "ir_a": "c3_h22"
+    },
+    {
+      "id": "c3_h22",
+      "fondo": "orfanato_horno",
+      "texto": "Te sientas en el piso del pasillo, con la espalda en un horno.",
+      "opciones": [
+        {
+          "texto": "Quedarte un rato",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_h23a"
+        },
+        {
+          "texto": "Levantarte: hay que reportar",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_h23b"
+        }
+      ]
+    },
+    {
+      "id": "c3_h23a",
+      "fondo": "orfanato_horno",
+      "texto": "Diez minutos. Es la primera vez que te sientas en un lugar donde ya habías estado.",
+      "ir_a": "c3_h24"
+    },
+    {
+      "id": "c3_h23b",
+      "fondo": "orfanato_horno",
+      "texto": "Te levantas y te sacudes la ceniza. El reporte no se escribe solo.",
+      "ir_a": "c3_h24"
+    },
+    {
+      "id": "c3_h24",
+      "fondo": "orfanato_interior",
+      "texto": "Arriba los niños siguen trabajando. La niña del alambre ya no te mira.",
+      "opciones": [
+        {
+          "texto": "Dejarle tu ración junto a su lugar",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_h25a"
+        },
+        {
+          "texto": "Salir sin detenerte",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_h25b"
+        },
+        {
+          "texto": "Decirle a Cotton que vas a mandar una inspección",
+          "efectos": { "humanidad": 1, "lealtad": 1 },
+          "ir_a": "c3_h25c"
+        }
+      ]
+    },
+    {
+      "id": "c3_h25a",
+      "fondo": "orfanato_interior",
+      "texto": "No la toca mientras estás ahí. Cuando llegas a la puerta ya no está en el piso.",
+      "ir_a": "capitulo_4"
+    },
+    {
+      "id": "c3_h25b",
+      "fondo": "orfanato_interior",
+      "texto": "La puerta pesa menos de salida.",
+      "ir_a": "capitulo_4"
+    },
+    {
+      "id": "c3_h25c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Cotton se ríe con toda la boca. «Mande. Llevan veinte años sin venir.»",
       "ir_a": "capitulo_4"
     }
   ]
