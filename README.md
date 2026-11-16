@@ -7,7 +7,19 @@ El jugador es L, un blade runner replicante creado para este juego, y vive el ca
 
 ## Estado
 
-Todavía no hay código. Por ahora el repo trae la documentación de lo que se va a hacer, en la carpeta [docs/](docs/). El profesor no la pide: es para que los dos sepamos qué se va a hacer y cómo.
+Ya se puede jugar el prólogo, con recuadros grises donde todavía faltan imágenes. Faltan el menú, el guardado, los capítulos 1 a 7 y los finales.
+
+Para instalar lo necesario y abrir el juego:
+
+```
+py -m pip install -r requirements.txt
+```
+
+```
+py main.py
+```
+
+La carpeta [docs/](docs/) trae la documentación de lo que se va a hacer. El profesor no la pide: es para que los dos sepamos qué se va a hacer y cómo.
 
 ## Qué leer y en qué orden
 
@@ -18,7 +30,8 @@ Todavía no hay código. Por ahora el repo trae la documentación de lo que se v
 | [03-finales.md](docs/03-finales.md) | Los 12 finales y la condición de cada uno. Tiene spoilers de todo |
 | [04-pantallas.md](docs/04-pantallas.md) | Menú, ranuras, cargar partida, pantalla de finales y cinemática inicial |
 | [05-assets.md](docs/05-assets.md) | Lista de imágenes que hay que generar, con nombre y tamaño |
-| [06-plan-y-reparto.md](docs/06-plan-y-reparto.md) | Fases con fechas, quién hace qué, cómo usamos GitHub y cómo se escribe un capítulo |
+| [06-plan-y-reparto.md](docs/06-plan-y-reparto.md) | Fases con fechas, quién hace qué y cómo se escribe un capítulo |
+| [07-como-trabajamos-en-github.md](docs/07-como-trabajamos-en-github.md) | Ramas, commits y Pull Request paso a paso, y qué hacer cuando algo sale mal |
 
 ## Qué ya está decidido
 
