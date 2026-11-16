@@ -151,3 +151,45 @@ class AppDePrueba:
 @pytest.fixture
 def app_de_prueba(historia):
     return AppDePrueba(historia)
+
+
+# Una historia con una escena de 'si', para probar los saltos automáticos.
+CAPITULO_CON_SALTOS = {
+    "titulo": "Capítulo con saltos",
+    "inicio": "p_01",
+    "escenas": [
+        {
+            "id": "p_01",
+            "texto": "Joshi te pregunta qué encontraste.",
+            "opciones": [
+                {"texto": "Decirle la verdad", "marca": "joshi_sabe", "ir_a": "p_02"},
+                {"texto": "Mentirle", "efectos": {"rastro": 60}, "marca": "joshi_sabe", "ir_a": "p_02"},
+                {"texto": "No presentarte", "ir_a": "p_02"},
+            ],
+        },
+        {
+            "id": "p_02",
+            "texto": "Se oyen pasos en el pasillo.",
+            "si": [
+                {
+                    "requiere": {"marcas": ["joshi_sabe"], "max": {"rastro": 49}},
+                    "marca": "joshi_viva",
+                    "ir_a": "p_03a",
+                },
+                {"requiere": {"marcas": ["joshi_sabe"]}, "ir_a": "p_03b"},
+                {"ir_a": "p_03c"},
+            ],
+        },
+        {"id": "p_03a", "texto": "Joshi alcanza a esconderse.", "final": "final_de_prueba"},
+        {"id": "p_03b", "texto": "Luv llega primero.", "final": "final_de_prueba"},
+        {"id": "p_03c", "texto": "No hay nadie en la oficina.", "final": "final_de_prueba"},
+    ],
+}
+
+
+@pytest.fixture
+def historia_con_saltos(tmp_path):
+    carpeta = tmp_path / "con_saltos"
+    carpeta.mkdir()
+    escribir_capitulo(carpeta, "prologo", CAPITULO_CON_SALTOS)
+    return cargar_historia(carpeta)

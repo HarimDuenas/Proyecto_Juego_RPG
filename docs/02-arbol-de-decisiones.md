@@ -75,7 +75,7 @@ Además de las de esta tabla hay banderas chicas que solo sirven para los logros
 | `con_freysa` | Cap. 6 | Aceptó lo que le pidió Freysa |
 | `contra_freysa` | Cap. 6 | Se negó |
 
-Hay dos banderas que no salen de una decisión, sino de cómo va la partida:
+Hay dos banderas que no salen de una decisión, sino de cómo va la partida. En el JSON se marcan con una escena de `si`, que está explicada en [06-plan-y-reparto.md](06-plan-y-reparto.md), en «Cuando el camino lo escoge el juego»:
 
 | Bandera | Cuándo se marca |
 |---|---|

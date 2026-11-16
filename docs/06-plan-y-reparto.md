@@ -52,7 +52,7 @@ Cada escena es un bloque como este dentro del JSON de su capítulo. El formato e
 - `id` empieza con el capítulo: `p_` para el prólogo y `c1_` a `c7_` para los capítulos.
 - `efectos` suma o resta a las estadísticas. Los números son chicos: casi siempre 1, y lo que sube `lealtad` le baja lo mismo a `humanidad` cuando la decisión es entre obedecer y no obedecer. La tabla está en [02-arbol-de-decisiones.md](02-arbol-de-decisiones.md), en «Cuánto mueve cada decisión».
 - `requiere` hace que la opción solo aparezca si el jugador cumple lo que pide. Acepta cuatro cosas, todas opcionales: `min` (estadística de ese número o más), `max` (de ese número o menos), `marcas` (banderas que debe tener) y `sin_marcas` (banderas que no debe tener). Por ejemplo: `{ "min": { "humanidad": 60 }, "max": { "rastro": 40 }, "marcas": ["deckard_confia"] }`.
-- Una escena continúa de una sola forma: con `opciones`, con `ir_a` si solo avanza, o con `final` si ahí termina la partida.
+- Una escena continúa de una sola forma: con `opciones`, con `ir_a` si solo avanza, con `si` cuando el juego escoge el camino, o con `final` si ahí termina la partida. El `si` se explica abajo, en «Cuando el camino lo escoge el juego».
 - Cada archivo de capítulo lleva arriba su `titulo`, el `inicio` (el `id` de su primera escena) y la lista de `escenas`.
 - `marca` deja una bandera. La usan las decisiones clave y también las opciones que cuentan para un logro. Ver [08-logros.md](08-logros.md).
 - `ir_a` dice a qué escena se pasa.
@@ -60,6 +60,36 @@ Cada escena es un bloque como este dentro del JSON de su capítulo. El formato e
 - En una escena con opciones, al menos una va sin `requiere`. Si todas piden algo, el jugador podría quedarse sin ninguna.
 - El `texto` de una escena lleva **300 letras como máximo**, que es lo que cabe en los 3 renglones de la caja. Las pruebas (`py -m pytest`) revisan además que cada texto de verdad quepa. Si hace falta más, se parte en dos escenas unidas con `ir_a`. El texto de una opción lleva 110 como máximo.
 - `fondo` y `personaje` llevan el nombre del archivo sin extensión, como viene en [05-assets.md](05-assets.md). Los dos son opcionales. `habla` es el nombre que sale arriba del texto; si no se pone, el texto se lee como narración.
+
+## Cuando el camino lo escoge el juego
+
+A veces lo que sigue no depende de lo que el jugador elige en ese momento, sino de cómo viene la partida. Para eso está `si`: la escena se lee como cualquier otra y, al avanzar, el juego revisa una lista de caminos y se va por el primero que se cumpla.
+
+```json
+{
+  "id": "c6_oficina_05",
+  "fondo": "comisaria_oficina",
+  "texto": "Luv ya viene subiendo por el elevador.",
+  "si": [
+    {
+      "requiere": { "marcas": ["joshi_sabe"], "max": { "rastro": 49 } },
+      "marca": "joshi_viva",
+      "ir_a": "c6_oficina_06a"
+    },
+    { "ir_a": "c6_oficina_06b" }
+  ]
+}
+```
+
+Ese ejemplo es la bandera `joshi_viva`: si L le dijo la verdad a Joshi y trae `rastro` menor de 50, ella alcanza a esconderse y queda marcada; si no, la historia sigue por el otro lado.
+
+- Cada camino lleva `ir_a`. Puede llevar `requiere`, con el mismo formato que en las opciones, y `marca` si quieres dejar una bandera al pasar por ahí.
+- **Se revisan en orden** y se toma el primero que se cumple. Si dos se cumplen, gana el que está más arriba.
+- **El último va sin `requiere`.** Es el «si no», por donde se va quien no cumplió ninguno. Así la escena nunca se queda sin salida.
+- Todos los demás sí llevan `requiere`; uno sin requisito a la mitad haría que nunca se llegara a los de abajo.
+- No cuenta como decisión, porque el jugador no elige.
+
+Sirve para las dos banderas que se marcan solas (`joshi_viva` y `sabe_quien_es`, ver [02-arbol-de-decisiones.md](02-arbol-de-decisiones.md)) y para cualquier escena que cambie según lo que pasó antes, sin tener que disfrazarla de decisión.
 
 ## El validador
 
