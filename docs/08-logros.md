@@ -30,6 +30,17 @@ Los dos del prólogo ya funcionan. Los demás están **pendientes**: tienen nomb
 
 El logro 8 se llama «Dime Louis» y no «Louis» porque ya hay un final con ese nombre.
 
+### Marcas que ya dejan los capítulos escritos
+
+Varios logros pendientes se completan entre dos o tres capítulos. Estas son las marcas que ya existen, para que el capítulo que siga use el mismo patrón de nombre:
+
+| Logro | Marca | Dónde se deja |
+|---|---|---|
+| Última ficha | `jugo_arcade_cap1` | Capítulo 1, en el departamento: al jugar solo o al jugar con Joi |
+| Dime Louis | `acepto_louis_cap1` | Capítulo 1, en el departamento: al aceptar el nombre que propone Joi |
+
+Las que faltan llevarían el mismo nombre con su capítulo: `jugo_arcade_cap4`, `acepto_louis_cap4` y `acepto_louis_cap6`. Cuando existan las tres de «Dime Louis» y las dos de «Última ficha», se cambia el `pendiente` de cada logro por su `requiere`.
+
 ## La ficha
 
 Cuando el jugador gana un logro, el juego se detiene y al centro aparece una ficha de expediente de la policía: el número de serie de L, el número de registro (cuántos lleva de 22), el nombre del logro, su frase y un sello de «DESBLOQUEADO» que cae encima.
