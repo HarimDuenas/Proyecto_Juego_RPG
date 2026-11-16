@@ -645,6 +645,491 @@
       "id": "c3_b20",
       "fondo": "basurero",
       "texto": "Empujas la puerta. Pesa como la de un barco.",
+      "ir_a": "c3_o01"
+    },
+    {
+      "id": "c3_o01",
+      "fondo": "orfanato_interior",
+      "texto": "Adentro hay cientos de niños sentados en el piso, en filas, desarmando aparatos viejos con las manos. Nadie levanta la cabeza. El ruido es de uñas contra metal.",
+      "ir_a": "c3_o02"
+    },
+    {
+      "id": "c3_o02",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Un hombre flaco baja de una plataforma, apurado, limpiándose las manos en el pantalón. «¡Bienvenido! ¿Viene a comprar? Tengo de todas las edades.»",
+      "opciones": [
+        {
+          "texto": "«Policía. Vengo por un registro.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_o03a"
+        },
+        {
+          "texto": "«No se compran niños.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_o03b"
+        },
+        {
+          "texto": "Mirar a los niños antes de contestarle",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c3_o03c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o03a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Ah. Policía. Entonces viene a quitar, no a comprar.",
+      "ir_a": "c3_o04"
+    },
+    {
+      "id": "c3_o03b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Aquí se compra lo que hay. Y lo que hay son niños.",
+      "ir_a": "c3_o04"
+    },
+    {
+      "id": "c3_o03c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Ninguno pasa de doce años. Ninguno te mira. Aprendieron que mirar sale caro.",
+      "ir_a": "c3_o04"
+    },
+    {
+      "id": "c3_o04",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Son huérfanos. Yo les doy techo y trabajo. Sacan el níquel de las tarjetas viejas, y con eso se hacen las naves que se van a las colonias. Sin ellos no se va nadie.",
+      "opciones": [
+        {
+          "texto": "«¿Y ellos cuándo se van?»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_o05a"
+        },
+        {
+          "texto": "«No vine a revisar su negocio.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_o05b"
+        },
+        {
+          "texto": "Contar cuántos hay",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_o05c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o05a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Ellos no se van. Para eso están.",
+      "ir_a": "c3_o06"
+    },
+    {
+      "id": "c3_o05b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Qué alivio. Los que vienen a revisar siempre quieren su parte.",
+      "ir_a": "c3_o06"
+    },
+    {
+      "id": "c3_o05c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Dejas de contar en doscientos.",
+      "ir_a": "c3_o06"
+    },
+    {
+      "id": "c3_o06",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Le dices que buscas a un niño que estuvo aquí hace treinta años. «¿Treinta años? No guardo nada de tanto tiempo.»",
+      "opciones": [
+        {
+          "texto": "«Sí guarda. Enséñemelo.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_o07a"
+        },
+        {
+          "texto": "«Nadie tiene por qué saber que hablamos.»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_o07b"
+        },
+        {
+          "texto": "Agarrarlo de la ropa y repetir la pregunta",
+          "efectos": { "humanidad": -2, "desviacion": 1 },
+          "ir_a": "c3_o07c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o07a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Bueno... hay unos libros. Viejos. Sígame.",
+      "ir_a": "c3_o08"
+    },
+    {
+      "id": "c3_o07b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Eso suena mejor. Hay unos libros. Sígame.",
+      "ir_a": "c3_o08"
+    },
+    {
+      "id": "c3_o07c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "¡Está bien, está bien! Los libros. Tengo libros. Suélteme.",
+      "ir_a": "c3_o08"
+    },
+    {
+      "id": "c3_o08",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Te lleva a un cuarto con libros de registro del tamaño de una mesa. «Aquí está todo. Cada niño que entró, con su fecha.»",
+      "opciones": [
+        {
+          "texto": "Buscar tú mismo el año",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_o09a"
+        },
+        {
+          "texto": "Pedirle que lo busque él",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_o09b"
+        }
+      ]
+    },
+    {
+      "id": "c3_o09a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Pasas las hojas con cuidado. El papel se deshace en las orillas.",
+      "ir_a": "c3_o10"
+    },
+    {
+      "id": "c3_o09b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Cotton pasa las hojas mojándose el dedo. Se detiene. Se le va el color.",
+      "ir_a": "c3_o10"
+    },
+    {
+      "id": "c3_o10",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "El libro de ese año está. Las hojas de esos meses, no. Las arrancaron: quedan las orillas pegadas al lomo.",
+      "opciones": [
+        {
+          "texto": "Preguntarle quién las arrancó",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_o11a"
+        },
+        {
+          "texto": "Revisar las orillas que quedaron",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c3_o11b"
+        },
+        {
+          "texto": "Cerrar el libro",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_o11c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o11a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "¡Yo no! Así estaban cuando compré el lugar. Alguien no quería que se supiera quién pasó por aquí.",
+      "ir_a": "c3_o12"
+    },
+    {
+      "id": "c3_o11b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "En una orilla quedó media palabra a lápiz y un número de cama: 21.",
+      "ir_a": "c3_o12"
+    },
+    {
+      "id": "c3_o11c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Lo cierras despacio. Otro rastro borrado a mano, igual que el de Rachael.",
+      "ir_a": "c3_o12"
+    },
+    {
+      "id": "c3_o12",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "¿Qué hizo ese niño? ¿Por qué lo busca la policía después de tanto tiempo?",
+      "opciones": [
+        {
+          "texto": "«No hizo nada.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_o13a"
+        },
+        {
+          "texto": "«Eso no le importa.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_o13b"
+        },
+        {
+          "texto": "«Nació.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c3_o13c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o13a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Entonces es peor. A los que no hacen nada los buscan más.",
+      "ir_a": "c3_o14"
+    },
+    {
+      "id": "c3_o13b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "No, no, claro. Yo nada más pregunto.",
+      "ir_a": "c3_o14"
+    },
+    {
+      "id": "c3_o13c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Todos nacieron. Mire cuántos.",
+      "ir_a": "c3_o14"
+    },
+    {
+      "id": "c3_o14",
+      "fondo": "orfanato_interior",
+      "texto": "De regreso en la nave, una niña de las filas te está viendo. Tiene en la mano un juguete hecho de alambre.",
+      "opciones": [
+        {
+          "texto": "Acercarte a verla",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_o15a"
+        },
+        {
+          "texto": "Seguir con Cotton",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_o15b"
+        }
+      ]
+    },
+    {
+      "id": "c3_o15a",
+      "fondo": "orfanato_interior",
+      "texto": "Esconde el juguete detrás de ella. Aquí lo que es de uno se esconde. Eso lo sabes.",
+      "ir_a": "c3_o16"
+    },
+    {
+      "id": "c3_o15b",
+      "fondo": "orfanato_interior",
+      "texto": "Sigues caminando. Sientes que te ve hasta que das la vuelta.",
+      "ir_a": "c3_o16"
+    },
+    {
+      "id": "c3_o16",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Algo de este lugar te resulta conocido. La forma del techo. El eco.",
+      "opciones": [
+        {
+          "texto": "Preguntarle a Cotton qué había antes aquí",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_o17a"
+        },
+        {
+          "texto": "Quedarte callado, mirando el techo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_o17b"
+        }
+      ]
+    },
+    {
+      "id": "c3_o17a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Una fundición. Los hornos siguen abajo. Ya no sirven, pero los niños no bajan: les dan miedo.",
+      "ir_a": "c3_o18"
+    },
+    {
+      "id": "c3_o17b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Las vigas. Las has visto así, desde abajo, corriendo. «Era una fundición», dice Cotton sin que le preguntes. «Los hornos siguen abajo.»",
+      "ir_a": "c3_o18"
+    },
+    {
+      "id": "c3_o18",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Hornos. La palabra te baja por la espalda.",
+      "opciones": [
+        {
+          "texto": "Pedirle a Cotton que te lleve",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "marca": "pidio_ayuda_cotton",
+          "ir_a": "c3_o19a"
+        },
+        {
+          "texto": "Decirle que te espere aquí y buscar tú el camino",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c3_o19b"
+        },
+        {
+          "texto": "Preguntarle por dónde se baja",
+          "efectos": { "pistas": 1 },
+          "marca": "pidio_ayuda_cotton",
+          "ir_a": "c3_o19c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o19a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "¿A los hornos? Sígame. Pero ahí abajo no hay nada.",
+      "ir_a": "c3_o20"
+    },
+    {
+      "id": "c3_o19b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "No necesitas que te lleve. Tus pies ya saben.",
+      "ir_a": "c3_o20"
+    },
+    {
+      "id": "c3_o19c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Por la escalera del fondo, a la izquierda. Cuidado con el piso.",
+      "ir_a": "c3_o20"
+    },
+    {
+      "id": "c3_o20",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Cotton te detiene del brazo. «Si encuentra algo que valga, es mío. Lo que hay en mi orfanato es mío.»",
+      "opciones": [
+        {
+          "texto": "Quitarte su mano de encima",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_o21a"
+        },
+        {
+          "texto": "«Lo que busco no vale nada.»",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c3_o21b"
+        },
+        {
+          "texto": "Empujarlo contra la pared",
+          "efectos": { "humanidad": -2, "desviacion": 1 },
+          "ir_a": "c3_o21c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o21a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Te suelta antes de que termines el movimiento.",
+      "ir_a": "c3_o22"
+    },
+    {
+      "id": "c3_o21b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Eso dicen todos los que encuentran algo.",
+      "ir_a": "c3_o22"
+    },
+    {
+      "id": "c3_o21c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Pega contra la lámina y se queda ahí, con las manos arriba. Los niños ni voltean. Lo han visto antes.",
+      "ir_a": "c3_o22"
+    },
+    {
+      "id": "c3_o22",
+      "fondo": "orfanato_interior",
+      "texto": "Cruzas la nave hacia el fondo. Los niños voltean cuando pasas. Es la primera vez que levantan la cabeza.",
+      "opciones": [
+        {
+          "texto": "Devolverles la mirada",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_o23a"
+        },
+        {
+          "texto": "Mirar al frente",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_o23b"
+        }
+      ]
+    },
+    {
+      "id": "c3_o23a",
+      "fondo": "orfanato_interior",
+      "texto": "Uno te sonríe con los dientes que tiene. No sabes qué hacer con eso.",
+      "ir_a": "c3_o24"
+    },
+    {
+      "id": "c3_o23b",
+      "fondo": "orfanato_interior",
+      "texto": "No vienes por ellos. Te lo repites hasta la escalera.",
+      "ir_a": "c3_o24"
+    },
+    {
+      "id": "c3_o24",
+      "fondo": "orfanato_interior",
+      "texto": "La escalera baja a oscuras.",
+      "opciones": [
+        {
+          "texto": "Encender la luz del escáner",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_o25a"
+        },
+        {
+          "texto": "Bajar a oscuras: te sabes el camino",
+          "efectos": { "desviacion": 2 },
+          "marca": "bajo_a_oscuras",
+          "ir_a": "c3_o25b"
+        }
+      ]
+    },
+    {
+      "id": "c3_o25a",
+      "fondo": "orfanato_interior",
+      "texto": "La luz alcanza diez escalones. Abajo hay más.",
+      "ir_a": "capitulo_4"
+    },
+    {
+      "id": "c3_o25b",
+      "fondo": "orfanato_interior",
+      "texto": "Diecinueve escalones. No los cuentas: ya sabías que eran diecinueve.",
       "ir_a": "capitulo_4"
     }
   ]
