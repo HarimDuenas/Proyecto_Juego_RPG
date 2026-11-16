@@ -3,11 +3,11 @@
 Juego de decisiones hecho en Python con Pygame para la materia Programación en Python.
 Equipo: Enrique Dueñas y Edson Sánchez.
 
-El jugador es L, un blade runner replicante creado para este juego, y vive el caso de la película *Blade Runner 2049*. Sus decisiones lo llevan a uno de 12 finales.
+El jugador es L, un blade runner replicante creado para este juego, y vive el caso de la película *Blade Runner 2049*. Sus decisiones lo llevan a uno de 12 finales y desbloquean logros.
 
 ## Estado
 
-Ya se puede jugar el prólogo, con recuadros grises donde todavía faltan imágenes. Faltan el menú, el guardado, los capítulos 1 a 7 y los finales.
+Ya funcionan el menú, las 3 ranuras de guardado, la pausa, los logros y el prólogo, con recuadros grises donde todavía faltan imágenes. Faltan la cinemática, la pantalla de Logros, los capítulos 1 a 7 y los finales.
 
 Para instalar lo necesario y abrir el juego:
 
@@ -28,10 +28,11 @@ La carpeta [docs/](docs/) trae la documentación de lo que se va a hacer. El pro
 | [01-historia.md](docs/01-historia.md) | De qué trata el juego, los personajes y los capítulos |
 | [02-arbol-de-decisiones.md](docs/02-arbol-de-decisiones.md) | El árbol: decisiones clave, estadísticas y cómo se llega a cada final |
 | [03-finales.md](docs/03-finales.md) | Los 12 finales y la condición de cada uno. Tiene spoilers de todo |
-| [04-pantallas.md](docs/04-pantallas.md) | Menú, ranuras, cargar partida, pantalla de finales y cinemática inicial |
+| [04-pantallas.md](docs/04-pantallas.md) | Menú, ranuras, cargar partida, pantalla de Logros y cinemática inicial |
 | [05-assets.md](docs/05-assets.md) | Lista de imágenes que hay que generar, con nombre y tamaño |
 | [06-plan-y-reparto.md](docs/06-plan-y-reparto.md) | Fases con fechas, quién hace qué y cómo se escribe un capítulo |
 | [07-como-trabajamos-en-github.md](docs/07-como-trabajamos-en-github.md) | Ramas, commits y Pull Request paso a paso, y qué hacer cuando algo sale mal |
+| [08-logros.md](docs/08-logros.md) | Los 22 logros, cómo se gana cada uno y cómo se escriben. Tiene spoilers |
 
 ## Qué ya está decidido
 
@@ -39,7 +40,8 @@ La carpeta [docs/](docs/) trae la documentación de lo que se va a hacer. El pro
 - Son 300 decisiones como mínimo en todo el juego, no por partida. Vamos por unas 335.
 - Se hace con Pygame y todo se maneja por GitHub.
 - Los assets los genera Enrique.
-- El menú lleva Jugar, Cargar partida, Finales y Salir.
+- El menú lleva Jugar, Cargar partida, Logros y Salir.
+- Hay 22 logros: los 12 finales y 10 más. El jugador no ve los que le faltan.
 - Hay 3 ranuras de guardado. La cinemática inicial sale después de elegir ranura y solo la primera vez que se juega.
 - La entrega es el lunes 30 de noviembre de 2026.
 

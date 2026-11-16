@@ -1,10 +1,10 @@
-"""El menú principal: Jugar, Cargar partida, Finales y Salir."""
+"""El menú principal: Jugar, Cargar partida, Logros y Salir."""
 
 from juego import config, guardado, recursos
 from juego.ui.opciones import ListaOpciones
 
-JUGAR, CARGAR, FINALES, SALIR = range(4)
-TEXTOS = ["Jugar", "Cargar partida", "Finales", "Salir"]
+JUGAR, CARGAR, LOGROS, SALIR = range(4)
+TEXTOS = ["Jugar", "Cargar partida", "Logros", "Salir"]
 
 
 class PantallaMenu:
@@ -14,7 +14,7 @@ class PantallaMenu:
         self.fuente_chica = recursos.fuente(18)
         self.opciones = ListaOpciones((0, 260, config.ANCHO, 380), ancho=420, numerar=False)
 
-        apagadas = {FINALES}    # la pantalla de finales todavía no existe
+        apagadas = {LOGROS}    # la pantalla de logros todavía no existe
         if not guardado.hay_partidas():
             apagadas.add(CARGAR)
         self.opciones.poner(TEXTOS, apagadas)

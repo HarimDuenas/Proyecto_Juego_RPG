@@ -132,6 +132,10 @@ class AppDePrueba:
         self.pantalla_completa = False
         self.partida = None
         self.ranura = 1
+        self.revisiones = []    # una entrada por cada vez que se revisaron los logros
+
+    def revisar_logros(self, estado, al_terminar=False):
+        self.revisiones.append("al terminar" if al_terminar else estado.escena_id)
 
     def cambiar_pantalla_completa(self):
         self.pantalla_completa = not self.pantalla_completa

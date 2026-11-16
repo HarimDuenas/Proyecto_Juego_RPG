@@ -37,6 +37,8 @@ Van de 0 a 100. Cada decisión las mueve poco, entre 2 y 10 puntos.
 
 Una bandera es un sí o un no que queda marcado después de una decisión clave.
 
+Además de las de esta tabla hay banderas chicas que solo sirven para los logros, como `apago_estufa` en el prólogo. No abren ni cierran ramas. Están en [08-logros.md](08-logros.md).
+
 | Bandera | Se marca en | Qué significa |
 |---|---|---|
 | `guardo_evidencia` | Cap. 1 | L se quedó con una prueba del parto en vez de borrarlo todo |

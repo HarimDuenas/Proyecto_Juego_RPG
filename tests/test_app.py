@@ -132,3 +132,82 @@ def test_si_la_historia_tiene_un_error_se_muestra_en_vez_de_tronar(_pygame, tmp_
     app._dibujar()
     _presionar(app, pygame.K_ESCAPE)
     assert not app.corriendo
+
+
+# --- Logros ---------------------------------------------------------------
+
+
+@pytest.fixture
+def app_con_logros(_pygame, tmp_path, monkeypatch):
+    """La aplicación con la historia de prueba y sus logros."""
+    from tests.conftest import CAPITULO_DE_PRUEBA, escribir_capitulo
+    from tests.test_logros import LOGROS_DE_PRUEBA, escribir_logros
+
+    carpeta = tmp_path / "historia"
+    carpeta.mkdir()
+    escribir_capitulo(carpeta, "prologo", CAPITULO_DE_PRUEBA)
+    escribir_logros(carpeta, LOGROS_DE_PRUEBA)
+    monkeypatch.setattr(config, "CARPETA_HISTORIA", carpeta)
+    aplicacion = Aplicacion()
+    pygame.event.clear()
+    return aplicacion
+
+
+def test_al_ganar_un_logro_sale_la_ficha_y_el_juego_espera(app_con_logros):
+    app = app_con_logros
+    app.empezar_partida(1)
+    _presionar(app, pygame.K_RETURN, pygame.K_RETURN, pygame.K_RETURN)   # llega a la decisión
+    assert app.fichas == []
+    _presionar(app, pygame.K_1)                       # Escucharlo: gana el logro
+    assert [f.logro.id for f in app.fichas] == ["escucho_y_guardo"]
+    assert app.logros_desbloqueados == {"escucho_y_guardo"}
+    app._dibujar()
+
+    # Mientras está la ficha, el texto de la escena no avanza ni se puede elegir.
+    app._actualizar(0.3)
+    assert app.partida.caja._letras == 0
+    _presionar(app, pygame.K_RETURN)
+    assert app.partida.estado.escena_id == "p_03"
+    assert len(app.fichas) == 1
+
+    # Pasado un momento, Enter la cierra y el juego sigue.
+    app._actualizar(1.0)
+    _presionar(app, pygame.K_RETURN)
+    app._actualizar(0.1)
+    assert app.fichas == []
+    app._actualizar(0.3)
+    assert app.partida.caja._letras > 0
+
+
+def test_los_logros_se_quedan_aunque_se_empiece_otra_partida(app_con_logros, _pygame):
+    app = app_con_logros
+    app.empezar_partida(1)
+    _presionar(app, pygame.K_RETURN, pygame.K_RETURN, pygame.K_RETURN, pygame.K_1)
+    assert app.logros_desbloqueados == {"escucho_y_guardo"}
+
+    otra = Aplicacion()
+    assert otra.logros_desbloqueados == {"escucho_y_guardo"}
+    otra.empezar_partida(2)
+    pygame.event.clear()
+    _presionar(otra, pygame.K_RETURN, pygame.K_RETURN, pygame.K_RETURN, pygame.K_1)
+    # Ya lo tenía: no vuelve a salir la ficha.
+    assert otra.fichas == []
+
+
+def test_dos_logros_seguidos_salen_uno_despues_del_otro(app_con_logros):
+    app = app_con_logros
+    app.empezar_partida(1)
+    _presionar(app, pygame.K_RETURN, pygame.K_RETURN, pygame.K_RETURN, pygame.K_2)   # Cumplir la orden
+    assert [f.logro.id for f in app.fichas] == ["obediente"]
+    app._actualizar(5)
+    assert app.fichas == []
+
+    _presionar(app, pygame.K_RETURN, pygame.K_2)      # termina el texto y elige: llega al final
+    _presionar(app, pygame.K_RETURN, pygame.K_RETURN) # lee el final y sale el letrero
+    assert [f.logro.id for f in app.fichas] == ["final_de_prueba", "todos"]
+    primera = app.fichas[0]
+    app._actualizar(5)
+    assert app.fichas[0] is not primera
+    app._actualizar(5)
+    assert app.fichas == []
+    assert app.logros_desbloqueados == {"obediente", "final_de_prueba", "todos"}

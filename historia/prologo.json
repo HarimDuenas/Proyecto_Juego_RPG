@@ -107,6 +107,7 @@
         {
           "texto": "Preguntarle por el ajo",
           "efectos": { "humanidad": 3 },
+          "marca": "pregunto_ajo",
           "ir_a": "p_10a"
         },
         {
@@ -231,6 +232,7 @@
         {
           "texto": "Preguntarle qué fue lo que vio",
           "efectos": { "humanidad": 8, "pistas": 3 },
+          "marca": "escucho_a_sapper",
           "ir_a": "p_17a"
         },
         {
@@ -269,6 +271,7 @@
         {
           "texto": "Apagar la estufa",
           "efectos": { "humanidad": 3 },
+          "marca": "apago_estufa",
           "ir_a": "p_20"
         },
         {
