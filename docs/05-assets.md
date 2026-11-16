@@ -24,7 +24,7 @@ Los personajes no tienen que parecerse a los actores. Conviene que tengan diseñ
 | `morgue` | Laboratorio forense de la policía | Cap. 1 |
 | `comisaria_oficina` | Oficina de Joshi | Cap. 1, 3, 4 |
 | `comisaria_linea_base` | Cuarto blanco de la prueba de línea base | Cap. 1, 4 |
-| `departamento_k` | Departamento de K | Cap. 1, 4 |
+| `departamento_l` | Departamento de L, chico, con una máquina arcade vieja y cartuchos en una repisa | Cap. 1, 4 |
 | `wallace_archivos` | Archivos de Wallace Corporation | Cap. 2 |
 | `wallace_sala` | Sala de Wallace, con agua y luz dorada | Cap. 6, 7 |
 | `basurero` | Basurero de las afueras | Cap. 3 |
@@ -55,7 +55,7 @@ De la cintura para arriba y de frente. Todas las expresiones de un personaje con
 | Mariette | `mariette_neutral` |
 | Mister Cotton | `cotton_neutral` |
 
-K no lleva retrato durante el juego porque la historia se ve desde sus ojos. Solo sale en la cinemática y en las imágenes de los finales.
+L no lleva retrato durante el juego porque la historia se ve desde sus ojos. Solo sale en la cinemática y en las imágenes de los finales.
 
 ## Cinemática inicial · `assets/cinematica/` · 1280 × 720
 
@@ -65,7 +65,7 @@ Seis imágenes: `intro_01` a `intro_06`. El guion de qué muestra cada una se es
 
 Una imagen por final, más la de bloqueado:
 
-`final_01_la_nieve`, `final_02_joe`, `final_03_la_cupula`, `final_04_el_milagro`, `final_05_el_nino_que_no_fue`, `final_06_la_orden_de_freysa`, `final_07_el_caballo_de_madera`, `final_08_la_granja`, `final_09_lejos_de_ella`, `final_10_constante`, `final_11_el_angel`, `final_12_fuera_del_mundo` y `final_bloqueado`.
+`final_01_la_nieve`, `final_02_louis`, `final_03_la_cupula`, `final_04_el_milagro`, `final_05_el_nino_que_no_fue`, `final_06_la_orden_de_freysa`, `final_07_el_caballo_de_madera`, `final_08_la_granja`, `final_09_lejos_de_ella`, `final_10_constante`, `final_11_el_angel`, `final_12_fuera_del_mundo` y `final_bloqueado`.
 
 La misma imagen se usa en la pantalla del final y, reducida, en la tarjeta de la pantalla de finales.
 

@@ -40,7 +40,7 @@ Cada escena es un bloque como este dentro del JSON de su capítulo. El formato e
     },
     {
       "texto": "Guardar una prueba sin decirle",
-      "requiere": { "humanidad": 40 },
+      "requiere": { "min": { "humanidad": 40 } },
       "efectos": { "desviacion": 5, "pistas": 3 },
       "marca": "guardo_evidencia",
       "ir_a": "c1_oficina_05"
@@ -51,11 +51,30 @@ Cada escena es un bloque como este dentro del JSON de su capítulo. El formato e
 
 - `id` empieza con el capítulo: `p_` para el prólogo y `c1_` a `c7_` para los capítulos.
 - `efectos` suma o resta a las estadísticas.
-- `requiere` hace que la opción solo aparezca si el jugador llega a ese número.
+- `requiere` hace que la opción solo aparezca si el jugador cumple lo que pide. Acepta cuatro cosas, todas opcionales: `min` (estadística de ese número o más), `max` (de ese número o menos), `marcas` (banderas que debe tener) y `sin_marcas` (banderas que no debe tener). Por ejemplo: `{ "min": { "humanidad": 60 }, "max": { "rastro": 40 }, "marcas": ["deckard_confia"] }`.
+- Una escena continúa de una sola forma: con `opciones`, con `ir_a` si solo avanza, o con `final` si ahí termina la partida.
+- Cada archivo de capítulo lleva arriba su `titulo`, el `inicio` (el `id` de su primera escena) y la lista de `escenas`.
 - `marca` deja una bandera. Solo la usan las decisiones clave.
 - `ir_a` dice a qué escena se pasa.
+- Para pasar al siguiente capítulo, el `ir_a` lleva el nombre del capítulo: `"ir_a": "capitulo_1"`. El juego entra por la escena que ese capítulo tenga como `inicio`. Así nadie necesita saber los `id` del archivo del otro. Si el capítulo todavía no está escrito, el juego muestra «Continuará».
+- En una escena con opciones, al menos una va sin `requiere`. Si todas piden algo, el jugador podría quedarse sin ninguna.
+- El `texto` de una escena lleva **380 letras como máximo**, que es lo que cabe en la caja. Si hace falta más, se parte en dos escenas unidas con `ir_a`. El texto de una opción lleva 110 como máximo.
+- `fondo` y `personaje` llevan el nombre del archivo sin extensión, como viene en [05-assets.md](05-assets.md). Los dos son opcionales. `habla` es el nombre que sale arriba del texto; si no se pone, el texto se lee como narración.
 
-Va a haber un validador que se corre con las pruebas. Revisa que ningún `ir_a` apunte a una escena que no existe, que no queden escenas sueltas, que todos los finales se puedan alcanzar y cuántas decisiones lleva cada capítulo.
+## El validador
+
+Revisa la historia completa antes de jugarla. Se corre desde la carpeta del proyecto:
+
+```
+py -m juego.validador
+```
+
+También se corre solo con las pruebas (`py -m pytest`). Dice cuántas decisiones lleva cada capítulo y cuántas faltan para las 300, y separa lo que encuentra en dos:
+
+- **Errores**, que hay que arreglar: un `ir_a` que lleva a una escena que no existe, una escena a la que nadie llega, una escena donde todas las opciones tienen `requiere`, un texto que no cabe en pantalla, o un `id` que no empieza con el prefijo de su capítulo.
+- **Avisos**, que son normales mientras falten capítulos: un `ir_a` a un capítulo sin escribir, o un capítulo al que todavía no llega ningún otro.
+
+Lo que no revisa: si un jugador de verdad junta las estadísticas para llegar a cada final. Eso se prueba jugando, en la fase 4.
 
 ## Fases
 

@@ -3,7 +3,7 @@
 Juego de decisiones hecho en Python con Pygame para la materia Programación en Python.
 Equipo: Enrique Dueñas y Edson Sánchez.
 
-El jugador es K y vive la historia de la película *Blade Runner 2049*. Sus decisiones lo llevan a uno de 12 finales.
+El jugador es L, un blade runner replicante creado para este juego, y vive el caso de la película *Blade Runner 2049*. Sus decisiones lo llevan a uno de 12 finales.
 
 ## Estado
 
@@ -22,7 +22,7 @@ Todavía no hay código. Por ahora el repo trae la documentación de lo que se v
 
 ## Qué ya está decidido
 
-- El juego sigue la historia de la película *Blade Runner 2049* y el jugador es K. El profesor aceptó usar una obra con derechos y cambiarla para tener varios finales.
+- El juego sigue el caso de la película *Blade Runner 2049*, pero el protagonista es nuestro: L (Louis), que ocupa el lugar de K. El profesor aceptó usar una obra con derechos y cambiarla para tener varios finales.
 - Son 300 decisiones como mínimo en todo el juego, no por partida. Vamos por unas 335.
 - Se hace con Pygame y todo se maneja por GitHub.
 - Los assets los genera Enrique.
