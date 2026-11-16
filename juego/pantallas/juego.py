@@ -7,7 +7,6 @@ opciones aparecen y cómo cambian las estadísticas lo decide EstadoPartida.
 import pygame
 
 from juego import config, recursos
-from juego.estado import EstadoPartida
 from juego.ui.barra_estadisticas import ALTO as ALTO_BARRA
 from juego.ui.barra_estadisticas import BarraEstadisticas
 from juego.ui.caja_texto import CajaTexto
@@ -19,8 +18,10 @@ TAMANO_PERSONAJE = (420, 630)
 
 
 class PantallaJuego:
-    def __init__(self, historia):
-        self.historia = historia
+    def __init__(self, app, estado):
+        """estado es la partida: una nueva o una que se cargó de una ranura."""
+        self.app = app
+        self.estado = estado
         self.caja = CajaTexto()
         self.barra = BarraEstadisticas()
         # Los botones se centran entre la barra de arriba y la caja de texto.
@@ -29,13 +30,10 @@ class PantallaJuego:
         )
         self.fuente_cierre = recursos.fuente(48, negrita=True)
         self.fuente_chica = recursos.fuente(22)
-        self.empezar()
 
-    def empezar(self):
-        """Empieza una partida nueva desde la primera escena."""
-        self.estado = EstadoPartida(self.historia)
         self.cierre = None        # título del letrero de cierre, o None si se sigue jugando
         self._disponibles = []
+        self._capitulo = estado.capitulo_actual
         self._entrar_a_escena()
 
     def _entrar_a_escena(self):
@@ -43,17 +41,32 @@ class PantallaJuego:
         self.opciones.quitar()
         self._disponibles = []
         if self.estado.capitulo_pendiente:
+            # Se guarda aquí para que, cuando el capítulo exista, la partida
+            # siga desde su primera escena.
             self.cierre = "Continuará"
+            self.app.guardar_partida(self.estado)
             return
+
         escena = self.estado.escena_actual
+        if escena.capitulo != self._capitulo:
+            # Guardado automático al empezar cada capítulo.
+            self._capitulo = escena.capitulo
+            self.app.guardar_partida(self.estado)
         self.caja.mostrar(escena.texto, escena.habla)
 
     # --- Teclado y ratón -------------------------------------------------
 
     def manejar_evento(self, evento):
+        if evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
+            if self.cierre:
+                self.app.mostrar_menu()
+            else:
+                self.app.pausar()
+            return
+
         if self.cierre:
             if evento.type == pygame.KEYDOWN and evento.key in TECLAS_ACEPTAR:
-                self.empezar()
+                self.app.mostrar_menu()
             return
 
         if self.opciones.visible:
@@ -124,7 +137,7 @@ class PantallaJuego:
         self.opciones.dibujar(superficie)
 
     def _dibujar_cierre(self, superficie):
-        """El letrero de 'Fin' o 'Continuará'. En la fase 2 lo reemplaza la pantalla del final."""
+        """El letrero de 'Fin' o 'Continuará'. Después lo reemplaza la pantalla del final."""
         velo = pygame.Surface((config.ANCHO, config.ALTO), pygame.SRCALPHA)
         velo.fill((*config.COLOR_FONDO, 225))
         superficie.blit(velo, (0, 0))
@@ -132,10 +145,10 @@ class PantallaJuego:
 
         renglones = [f"Decisiones tomadas: {self.estado.decisiones_tomadas}"]
         if self.cierre == "Continuará":
-            renglones.insert(0, "Hasta aquí llega lo que está escrito.")
+            renglones.insert(0, "Hasta aquí llega lo que está escrito. Tu partida quedó guardada.")
         else:
             renglones.insert(0, f"Final: {self.estado.escena_actual.final}")
-        renglones.append("Enter para volver a empezar  ·  Esc para salir")
+        renglones.append("Enter para volver al menú")
 
         titulo = self.fuente_cierre.render(self.cierre, True, config.COLOR_ACENTO)
         superficie.blit(titulo, titulo.get_rect(center=(centro_x, config.ALTO // 2 - 80)))

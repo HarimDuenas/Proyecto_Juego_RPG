@@ -1,36 +1,57 @@
-"""La ventana y el bucle principal del juego."""
+"""La ventana, el bucle principal y el paso de una pantalla a otra."""
 
 import pygame
 
-from juego import config, recursos
+from juego import ajustes, config, guardado, recursos
+from juego.estado import EstadoPartida
+from juego.guardado import ErrorDeGuardado
 from juego.historia import ErrorDeHistoria, cargar_historia
+from juego.pantallas import ranuras
 from juego.pantallas.juego import PantallaJuego
+from juego.pantallas.menu import PantallaMenu
+from juego.pantallas.pausa import PantallaPausa
+from juego.pantallas.ranuras import PantallaRanuras
 from juego.ui.texto import partir_en_lineas
 
 
 class Aplicacion:
     """Abre la ventana y repite el ciclo: leer eventos, actualizar y dibujar.
 
-    Lo que se ve lo pone la pantalla activa. Por ahora solo existe la de juego;
-    el menú y las demás llegan en la fase 2 (ver docs/04-pantallas.md).
+    Lo que se ve lo pone la pantalla activa (self.pantalla). Las pantallas no
+    se conocen entre sí: cuando una quiere pasar a otra se lo pide a la
+    aplicación con mostrar_menu(), empezar_partida(), pausar() y los demás
+    métodos de la sección «Paso entre pantallas». El mapa está en
+    docs/04-pantallas.md.
+
+    Una pantalla es cualquier clase que tenga manejar_evento(evento),
+    actualizar(dt) y dibujar(superficie).
     """
 
     def __init__(self):
         pygame.init()
         pygame.display.set_caption(config.TITULO)
-        self.pantalla_completa = False
+        self.ajustes = ajustes.leer()
+        self.pantalla_completa = self.ajustes["pantalla_completa"]
         self.ventana = self._abrir_ventana()
         self.reloj = pygame.time.Clock()
         self.corriendo = True
 
+        self.pantalla = None   # la pantalla que se ve en este momento
+        self.partida = None    # la PantallaJuego en curso; se conserva durante la pausa
+        self.ranura = None     # ranura donde se guarda la partida en curso
+
         # Si la historia tiene un error, en vez de cerrarse el juego lo muestra
         # en la ventana para que se pueda corregir.
-        self.pantalla = None
+        self.historia = None
         self.aviso = None
         try:
-            self.pantalla = PantallaJuego(cargar_historia())
+            self.historia = cargar_historia()
         except ErrorDeHistoria as error:
             self.aviso = str(error)
+        else:
+            self.mostrar_menu()
+
+    # --- Ventana -----------------------------------------------------------
 
     def _abrir_ventana(self):
         """Abre la ventana en el modo que toca: ventana o pantalla completa.
@@ -46,9 +67,61 @@ class Aplicacion:
         return pygame.display.set_mode((config.ANCHO, config.ALTO), banderas)
 
     def cambiar_pantalla_completa(self):
-        """Pasa de ventana a pantalla completa, o de regreso."""
+        """Pasa de ventana a pantalla completa, o de regreso, y lo recuerda."""
         self.pantalla_completa = not self.pantalla_completa
         self.ventana = self._abrir_ventana()
+        self.ajustes["pantalla_completa"] = self.pantalla_completa
+        ajustes.guardar(self.ajustes)
+
+    # --- Paso entre pantallas ----------------------------------------------
+
+    def mostrar_menu(self):
+        self.partida = None
+        self.ranura = None
+        self.pantalla = PantallaMenu(self)
+
+    def mostrar_ranuras(self):
+        """Elegir en qué ranura se guarda una partida nueva."""
+        self.pantalla = PantallaRanuras(self, ranuras.NUEVA)
+
+    def mostrar_cargar(self):
+        """Elegir qué partida guardada se quiere seguir."""
+        self.pantalla = PantallaRanuras(self, ranuras.CARGAR)
+
+    def empezar_partida(self, ranura):
+        """Empieza una partida nueva y la deja guardada en su ranura desde ya."""
+        self._jugar(ranura, EstadoPartida(self.historia))
+        self.guardar_partida()
+
+    def cargar_partida(self, ranura):
+        try:
+            estado = guardado.cargar(ranura, self.historia)
+        except ErrorDeGuardado:
+            # La ranura no se pudo leer: se queda en la pantalla de cargar.
+            self.mostrar_cargar()
+            return
+        self._jugar(ranura, estado)
+
+    def _jugar(self, ranura, estado):
+        self.ranura = ranura
+        self.partida = PantallaJuego(self, estado)
+        self.pantalla = self.partida
+
+    def pausar(self):
+        self.pantalla = PantallaPausa(self)
+
+    def continuar(self):
+        """Cierra la pausa y vuelve a la partida donde se quedó."""
+        self.pantalla = self.partida
+
+    def guardar_partida(self, estado=None):
+        """Guarda la partida en curso en su ranura."""
+        guardado.guardar(self.ranura, estado or self.partida.estado)
+
+    def salir(self):
+        self.corriendo = False
+
+    # --- Bucle principal ---------------------------------------------------
 
     def ejecutar(self, max_cuadros=None):
         """Corre el juego hasta que se cierra la ventana.
@@ -74,13 +147,14 @@ class Aplicacion:
     def _manejar_eventos(self):
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
-                self.corriendo = False
-            elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
-                self.corriendo = False
+                self.salir()
             elif self._pide_pantalla_completa(evento):
                 self.cambiar_pantalla_completa()
             elif self.pantalla:
                 self.pantalla.manejar_evento(evento)
+            elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
+                # Solo pasa en la pantalla de aviso, donde no hay menú para salir.
+                self.salir()
 
     def _pide_pantalla_completa(self, evento):
         """F11 o Alt + Enter, que es lo que usan casi todos los juegos."""
