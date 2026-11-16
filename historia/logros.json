@@ -30,7 +30,15 @@
       "id": "donde_lo_recordaba",
       "nombre": "Donde lo recordaba",
       "descripcion": "Encontraste el caballo de madera sin que nadie te dijera dónde buscar.",
-      "pendiente": true
+      "en": "c3_h15",
+      "requiere": { "marcas": ["bajo_a_oscuras", "siguio_el_recuerdo"], "sin_marcas": ["pidio_ayuda_cotton"] }
+    },
+    {
+      "id": "sin_un_disparo",
+      "nombre": "Sin un disparo",
+      "descripcion": "Cruzaste el basurero sin lastimar a nadie y sin que nadie lo hiciera por ti.",
+      "en": "c3_b20",
+      "requiere": { "sin_marcas": ["violencia_basurero", "luv_despejo_camino"] }
     },
     {
       "id": "cuarenta_y_ocho_horas",
