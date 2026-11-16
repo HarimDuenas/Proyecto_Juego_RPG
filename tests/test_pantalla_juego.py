@@ -163,3 +163,21 @@ def test_se_dibuja_aunque_falten_las_imagenes(ventana, tmp_path):
     pantalla.dibujar(ventana)
     _llegar_a_la_primera_decision(pantalla)
     pantalla.dibujar(ventana)
+
+
+def test_los_logros_se_revisan_despues_de_cada_paso(pantalla):
+    assert pantalla.app.revisiones == []
+    pantalla.manejar_evento(ENTER)                   # solo completa el texto
+    assert pantalla.app.revisiones == []
+    pantalla.manejar_evento(ENTER)                   # avanza a p_02
+    pantalla.manejar_evento(ENTER)
+    pantalla.manejar_evento(_tecla(pygame.K_1))      # elige y llega a p_03
+    assert pantalla.app.revisiones == ["p_02", "p_03"]
+
+
+def test_el_logro_del_final_se_revisa_al_salir_el_letrero_de_fin(pantalla):
+    _llegar_a_la_ultima_escena(pantalla)
+    assert "al terminar" not in pantalla.app.revisiones
+    pantalla.manejar_evento(ENTER)
+    assert pantalla.cierre == "Fin"
+    assert pantalla.app.revisiones[-1] == "al terminar"

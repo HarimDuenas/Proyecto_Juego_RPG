@@ -74,6 +74,8 @@ class PantallaJuego:
             if elegida is not None:
                 self.estado.elegir(self._disponibles[elegida])
                 self._entrar_a_escena()
+                # Se revisa aquí para que el aviso salga justo al ganarlo.
+                self.app.revisar_logros(self.estado)
             return
 
         if not self._pide_seguir(evento):
@@ -84,9 +86,11 @@ class PantallaJuego:
             self._al_terminar_el_texto()
         elif self.estado.terminado:
             self.cierre = "Fin"
+            self.app.revisar_logros(self.estado, al_terminar=True)
         else:
             self.estado.avanzar()
             self._entrar_a_escena()
+            self.app.revisar_logros(self.estado)
 
     def _pide_seguir(self, evento):
         if evento.type == pygame.KEYDOWN:

@@ -2,7 +2,7 @@
 
 import pygame
 
-from juego import ajustes, config, guardado, recursos
+from juego import ajustes, config, guardado, logros, progreso, recursos
 from juego.estado import EstadoPartida
 from juego.guardado import ErrorDeGuardado
 from juego.historia import ErrorDeHistoria, cargar_historia
@@ -11,6 +11,7 @@ from juego.pantallas.juego import PantallaJuego
 from juego.pantallas.menu import PantallaMenu
 from juego.pantallas.pausa import PantallaPausa
 from juego.pantallas.ranuras import PantallaRanuras
+from juego.ui.ficha_logro import FichaLogro
 from juego.ui.texto import partir_en_lineas
 
 
@@ -40,12 +41,18 @@ class Aplicacion:
         self.partida = None    # la PantallaJuego en curso; se conserva durante la pausa
         self.ranura = None     # ranura donde se guarda la partida en curso
 
+        # Los logros son del jugador, no de la partida: viven en progreso.json.
+        self.logros = []                  # todos los que existen, en orden
+        self.progreso = progreso.leer()   # los que ya desbloqueó
+        self.fichas = []                  # avisos de logro que faltan por mostrar
+
         # Si la historia tiene un error, en vez de cerrarse el juego lo muestra
         # en la ventana para que se pueda corregir.
         self.historia = None
         self.aviso = None
         try:
             self.historia = cargar_historia()
+            self.logros = logros.cargar_logros()
         except ErrorDeHistoria as error:
             self.aviso = str(error)
         else:
@@ -121,6 +128,26 @@ class Aplicacion:
     def salir(self):
         self.corriendo = False
 
+    # --- Logros ------------------------------------------------------------
+
+    @property
+    def logros_desbloqueados(self):
+        """Los ids de los logros que el jugador ya tiene."""
+        return set(self.progreso["logros"])
+
+    def revisar_logros(self, estado, al_terminar=False):
+        """Desbloquea lo que la partida acaba de ganar y prepara sus avisos.
+
+        La pantalla de juego lo llama después de cada elección. Con
+        al_terminar=True también revisa el logro del final.
+        """
+        nuevos = logros.revisar(self.logros, estado, self.progreso["logros"], al_terminar)
+        for logro in nuevos:
+            self.progreso["logros"].append(logro.id)
+            self.fichas.append(FichaLogro(logro, len(self.progreso["logros"]), len(self.logros)))
+        if nuevos:
+            progreso.guardar(self.progreso)
+
     # --- Bucle principal ---------------------------------------------------
 
     def ejecutar(self, max_cuadros=None):
@@ -150,6 +177,9 @@ class Aplicacion:
                 self.salir()
             elif self._pide_pantalla_completa(evento):
                 self.cambiar_pantalla_completa()
+            elif self.fichas:
+                # Con un aviso de logro en pantalla, el juego espera.
+                self.fichas[0].manejar_evento(evento)
             elif self.pantalla:
                 self.pantalla.manejar_evento(evento)
             elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
@@ -166,7 +196,11 @@ class Aplicacion:
         return bool(alt) and evento.key in (pygame.K_RETURN, pygame.K_KP_ENTER)
 
     def _actualizar(self, dt):
-        if self.pantalla:
+        if self.fichas:
+            self.fichas[0].actualizar(dt)
+            if self.fichas[0].cerrada:
+                self.fichas.pop(0)
+        elif self.pantalla:
             self.pantalla.actualizar(dt)
 
     def _dibujar(self):
@@ -174,6 +208,8 @@ class Aplicacion:
             self.pantalla.dibujar(self.ventana)
         else:
             self._dibujar_aviso()
+        if self.fichas:
+            self.fichas[0].dibujar(self.ventana)
 
     def _dibujar_aviso(self):
         """Lo que se ve cuando no se pudo cargar la historia."""
