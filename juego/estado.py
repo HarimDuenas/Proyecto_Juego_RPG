@@ -105,8 +105,20 @@ class EstadoPartida:
         self.escena_id = self.historia.resolver(opcion.ir_a)
 
     def avanzar(self):
-        """Pasa a la siguiente escena cuando la actual no tiene opciones."""
-        siguiente = self.escena_actual.ir_a
+        """Pasa a la siguiente escena cuando la actual no tiene opciones.
+
+        Si la escena tiene 'si', el camino lo escoge el juego: toma el primero
+        cuyo requisito se cumpla y deja su marca. El último nunca pide nada,
+        así que siempre hay por dónde seguir.
+        """
+        escena = self.escena_actual
+        siguiente = escena.ir_a
+        for salto in escena.saltos:
+            if self.cumple(salto.requiere):
+                if salto.marca:
+                    self.marcas.add(salto.marca)
+                siguiente = salto.ir_a
+                break
         if siguiente is None:
             raise ValueError("Esta escena no avanza sola: tiene opciones o es un final.")
         self.escena_id = self.historia.resolver(siguiente)

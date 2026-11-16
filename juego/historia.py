@@ -38,12 +38,22 @@ class Opcion:
 
 
 @dataclass(frozen=True)
+class Salto:
+    """Un camino de una escena con 'si': a dónde se va y qué pide para irse por ahí."""
+
+    ir_a: str
+    requiere: Requisito = field(default_factory=Requisito)
+    marca: str | None = None                      # bandera que deja al tomar este camino
+
+
+@dataclass(frozen=True)
 class Escena:
     """Un momento de la historia: un texto y la forma en que continúa.
 
-    Una escena continúa de una sola de estas tres formas:
+    Una escena continúa de una sola de estas cuatro formas:
     - opciones: el jugador elige.
     - ir_a: solo avanza a la siguiente escena.
+    - si: avanza sola, pero el juego escoge el camino según cómo va la partida.
     - final: la partida termina con ese final.
     """
 
@@ -56,6 +66,7 @@ class Escena:
     opciones: tuple = ()
     ir_a: str | None = None
     final: str | None = None
+    saltos: tuple = ()        # los caminos de 'si', en el orden en que se revisan
 
     @property
     def es_decision(self):
@@ -149,16 +160,17 @@ def _leer_escena(datos, capitulo, archivo):
     if not datos.get("texto"):
         raise ErrorDeHistoria(f"{donde}: falta el 'texto'.")
 
-    # Debe continuar de una sola forma: opciones, ir_a o final.
-    formas = [c for c in ("opciones", "ir_a", "final") if datos.get(c)]
+    # Debe continuar de una sola forma: opciones, ir_a, si o final.
+    formas = [c for c in ("opciones", "ir_a", "si", "final") if datos.get(c)]
     if len(formas) != 1:
         raise ErrorDeHistoria(
-            f"{donde}: debe tener exactamente uno de 'opciones', 'ir_a' o 'final' "
+            f"{donde}: debe tener exactamente uno de 'opciones', 'ir_a', 'si' o 'final' "
             f"(tiene: {', '.join(formas) or 'ninguno'})."
         )
 
     opciones = tuple(_leer_opcion(o, donde) for o in datos.get("opciones", []))
     return Escena(
+        saltos=_leer_saltos(datos.get("si", []), donde),
         id=datos["id"],
         texto=datos["texto"],
         capitulo=capitulo,
@@ -169,6 +181,44 @@ def _leer_escena(datos, capitulo, archivo):
         ir_a=datos.get("ir_a"),
         final=datos.get("final"),
     )
+
+
+def _leer_saltos(lista, donde):
+    """Lee los caminos de un 'si'.
+
+    Se revisan en orden y se toma el primero que se cumpla. Por eso todos
+    llevan 'requiere' menos el último, que es el «si no»: así la escena nunca
+    se queda sin salida.
+    """
+    saltos = []
+    for numero, datos in enumerate(lista, start=1):
+        sobran = set(datos) - {"requiere", "marca", "ir_a"}
+        if sobran:
+            raise ErrorDeHistoria(
+                f"{donde}: un camino de 'si' solo acepta requiere, marca e ir_a "
+                f"(sobra: {', '.join(sorted(sobran))})."
+            )
+        if not datos.get("ir_a"):
+            raise ErrorDeHistoria(f"{donde}: el camino {numero} de 'si' no tiene 'ir_a'.")
+        es_el_ultimo = numero == len(lista)
+        if es_el_ultimo and datos.get("requiere"):
+            raise ErrorDeHistoria(
+                f"{donde}: el último camino de 'si' va sin 'requiere'. "
+                f"Es el «si no», por donde se va quien no cumplió ninguno."
+            )
+        if not es_el_ultimo and not datos.get("requiere"):
+            raise ErrorDeHistoria(
+                f"{donde}: el camino {numero} de 'si' no tiene 'requiere', "
+                f"así que nunca se llegaría a los que siguen."
+            )
+        saltos.append(
+            Salto(
+                ir_a=datos["ir_a"],
+                requiere=leer_requisito(datos.get("requiere", {}), donde),
+                marca=datos.get("marca"),
+            )
+        )
+    return tuple(saltos)
 
 
 def _leer_opcion(datos, donde):

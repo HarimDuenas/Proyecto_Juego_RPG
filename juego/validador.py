@@ -74,6 +74,8 @@ def _salidas(escena):
     salidas = [(f"la opción '{o.texto}'", o.ir_a) for o in escena.opciones]
     if escena.ir_a:
         salidas.append(("su 'ir_a'", escena.ir_a))
+    for numero, salto in enumerate(escena.saltos, start=1):
+        salidas.append((f"el camino {numero} de su 'si'", salto.ir_a))
     return salidas
 
 
@@ -181,11 +183,12 @@ def _revisar_logros(historia, logros, informe):
     informe.logros = len(logros)
     if not logros:
         return
+    # Una marca la puede dejar una opción o un camino de 'si'.
     marcas_de_la_historia = {
-        opcion.marca
+        paso.marca
         for escena in historia.escenas.values()
-        for opcion in escena.opciones
-        if opcion.marca
+        for paso in (*escena.opciones, *escena.saltos)
+        if paso.marca
     }
     prefijos_sin_escribir = tuple(
         prefijo for capitulo, prefijo in config.PREFIJOS.items() if capitulo not in historia.capitulos
