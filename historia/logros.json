@@ -1,0 +1,137 @@
+{
+  "logros": [
+    {
+      "id": "hay_para_dos",
+      "nombre": "Hay para dos",
+      "descripcion": "Le preguntaste por el ajo, lo escuchaste y apagaste su estufa. Lo trataste como a una persona hasta el final.",
+      "requiere": { "marcas": ["pregunto_ajo", "escucho_a_sapper", "apago_estufa"] }
+    },
+    {
+      "id": "sin_novedad",
+      "nombre": "Sin novedad",
+      "descripcion": "Retiraste a Sapper Morton sin salirte del protocolo. Joshi no va a tener nada que anotar.",
+      "en": "p_28",
+      "requiere": { "min": { "lealtad": 78 } }
+    },
+    {
+      "id": "ultima_ficha",
+      "nombre": "Última ficha",
+      "descripcion": "Jugaste en la arcade las dos veces que pudiste. Hay cosas que no se dejan para después.",
+      "pendiente": true
+    },
+    {
+      "id": "ni_una_palabra",
+      "nombre": "Ni una palabra",
+      "descripcion": "Saliste de Wallace Corporation sin que Luv supiera qué buscabas.",
+      "pendiente": true
+    },
+    {
+      "id": "donde_lo_recordaba",
+      "nombre": "Donde lo recordaba",
+      "descripcion": "Encontraste el caballo de madera sin que nadie te dijera dónde buscar.",
+      "pendiente": true
+    },
+    {
+      "id": "cuarenta_y_ocho_horas",
+      "nombre": "Cuarenta y ocho horas",
+      "descripcion": "Le dijiste la verdad a Joshi cuando mentir era más fácil.",
+      "pendiente": true
+    },
+    {
+      "id": "un_trago",
+      "nombre": "Un trago",
+      "descripcion": "Aceptaste todo lo que Deckard te ofreció. Hacía años que nadie se sentaba con él.",
+      "pendiente": true
+    },
+    {
+      "id": "dime_louis",
+      "nombre": "Dime Louis",
+      "descripcion": "Cada vez que Joi te llamó por ese nombre, lo aceptaste.",
+      "pendiente": true
+    },
+    {
+      "id": "fantasma",
+      "nombre": "Fantasma",
+      "descripcion": "Llegaste al muro del mar sin que Wallace supiera por dónde venías.",
+      "pendiente": true
+    },
+    {
+      "id": "todos_los_caminos",
+      "nombre": "Todos los caminos",
+      "descripcion": "Viste los doce finales. Ya sabes todo lo que pudo pasar.",
+      "todos_los_finales": true
+    },
+    {
+      "id": "final_la_nieve",
+      "nombre": "La nieve",
+      "descripcion": "Llevaste a Deckard con su hija y te quedaste afuera, en la escalinata, mientras nevaba.",
+      "final": "la_nieve"
+    },
+    {
+      "id": "final_louis",
+      "nombre": "Louis",
+      "descripcion": "Joshi firmó que te retiraron. Para la policía ya no existes; tú apenas empiezas.",
+      "final": "louis"
+    },
+    {
+      "id": "final_la_cupula",
+      "nombre": "La cúpula",
+      "descripcion": "Entraste con Deckard. No eras el hijo, pero no saliste con las manos vacías.",
+      "final": "la_cupula"
+    },
+    {
+      "id": "final_el_milagro",
+      "nombre": "El milagro",
+      "descripcion": "Lo hiciste público. La ciudad ya no puede decir que los replicantes son objetos.",
+      "final": "el_milagro"
+    },
+    {
+      "id": "final_el_nino_que_no_fue",
+      "nombre": "El niño que no fue",
+      "descripcion": "Te hiciste pasar por el hijo para que dejaran de buscar a la verdadera.",
+      "final": "el_nino_que_no_fue"
+    },
+    {
+      "id": "final_la_orden_de_freysa",
+      "nombre": "La orden de Freysa",
+      "descripcion": "Cumpliste lo que prometiste. El secreto quedó a salvo y Deckard no.",
+      "final": "la_orden_de_freysa"
+    },
+    {
+      "id": "final_el_caballo_de_madera",
+      "nombre": "El caballo de madera",
+      "descripcion": "Fuiste primero por Luv. Le llevaste el caballo a Ana sin decirle de quién era.",
+      "final": "el_caballo_de_madera"
+    },
+    {
+      "id": "final_la_granja",
+      "nombre": "La granja",
+      "descripcion": "No fuiste al muro. Terminaste cultivando solo, lejos de la ciudad.",
+      "final": "la_granja"
+    },
+    {
+      "id": "final_lejos_de_ella",
+      "nombre": "Lejos de ella",
+      "descripcion": "Salvaste a Deckard y él decidió no acercarse. La vieron de lejos y se fueron.",
+      "final": "lejos_de_ella"
+    },
+    {
+      "id": "final_constante",
+      "nombre": "Constante",
+      "descripcion": "Cumpliste la orden. Volviste a pasar la prueba sin una sola desviación.",
+      "final": "constante"
+    },
+    {
+      "id": "final_el_angel",
+      "nombre": "El ángel",
+      "descripcion": "Entregaste a la hija a cambio de una promesa. Wallace no la cumplió.",
+      "final": "el_angel"
+    },
+    {
+      "id": "final_fuera_del_mundo",
+      "nombre": "Fuera del mundo",
+      "descripcion": "Luv ganó. Se llevaron a Deckard fuera del planeta y Wallace sigue buscando.",
+      "final": "fuera_del_mundo"
+    }
+  ]
+}
