@@ -852,6 +852,251 @@
       "id": "c1_c09",
       "fondo": "calle_anuncios",
       "texto": "Adentro todo es blanco. Te quitas la chamarra mojada y la dejas en el casillero.",
+      "ir_a": "c1_b01"
+    },
+    {
+      "id": "c1_b01",
+      "fondo": "comisaria_linea_base",
+      "texto": "El cuarto es blanco y no tiene sombras. Hay una silla atornillada al piso y una cámara a la altura de tus ojos. Te sientas.",
+      "ir_a": "c1_b02"
+    },
+    {
+      "id": "c1_b02",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Agente LS4-7.2. Recite su línea base.",
+      "ir_a": "c1_b03"
+    },
+    {
+      "id": "c1_b03",
+      "fondo": "comisaria_linea_base",
+      "habla": "L",
+      "texto": "Una línea recta sobre una hoja en blanco. Un punto sobre la línea. El punto no se mueve.",
+      "ir_a": "c1_b04"
+    },
+    {
+      "id": "c1_b04",
+      "fondo": "comisaria_linea_base",
+      "texto": "Ahora vienen las preguntas. Solo se contesta con la palabra que te piden, rápido y sin pensar. La cámara no mide lo que dices: mide cuánto tardas.",
+      "ir_a": "c1_b05"
+    },
+    {
+      "id": "c1_b05",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "¿Ha sostenido la mano de alguien que se estaba muriendo? Punto.",
+      "opciones": [
+        {
+          "texto": "«Punto.»",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_b07"
+        },
+        {
+          "texto": "Tardar un segundo de más. «Punto.»",
+          "efectos": { "desviacion": 3 },
+          "ir_a": "c1_b06"
+        },
+        {
+          "texto": "Acordarte de la cocina de Morton. «Punto.»",
+          "requiere": { "marcas": ["apago_estufa"] },
+          "efectos": { "desviacion": 4, "humanidad": 2 },
+          "ir_a": "c1_b06"
+        }
+      ]
+    },
+    {
+      "id": "c1_b06",
+      "fondo": "comisaria_linea_base",
+      "texto": "La cámara hace un ruido muy bajo, como de lente que se ajusta.",
+      "ir_a": "c1_b07"
+    },
+    {
+      "id": "c1_b07",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "¿Sueña con que alguien lo llame por un nombre? Línea.",
+      "opciones": [
+        {
+          "texto": "«Línea.»",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_b09"
+        },
+        {
+          "texto": "«No tengo nombre. Línea.»",
+          "efectos": { "desviacion": 2, "humanidad": 2 },
+          "ir_a": "c1_b08"
+        }
+      ]
+    },
+    {
+      "id": "c1_b08",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Conteste solo con la palabra.",
+      "ir_a": "c1_b09"
+    },
+    {
+      "id": "c1_b09",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "¿Qué siente cuando le dan una orden que no entiende? Hoja.",
+      "opciones": [
+        {
+          "texto": "«Hoja.»",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_b11"
+        },
+        {
+          "texto": "«Nada. Hoja.»",
+          "efectos": { "lealtad": 3, "humanidad": -2 },
+          "ir_a": "c1_b10"
+        },
+        {
+          "texto": "Abrir la boca, cerrarla. «Hoja.»",
+          "efectos": { "desviacion": 3 },
+          "ir_a": "c1_b11"
+        }
+      ]
+    },
+    {
+      "id": "c1_b10",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Solo la palabra, agente.",
+      "ir_a": "c1_b11"
+    },
+    {
+      "id": "c1_b11",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "¿Tuvo usted infancia? En blanco.",
+      "opciones": [
+        {
+          "texto": "«En blanco.»",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_b13"
+        },
+        {
+          "texto": "Ver un caballo de madera, un instante. «En blanco.»",
+          "efectos": { "desviacion": 3, "humanidad": 2 },
+          "ir_a": "c1_b12"
+        }
+      ]
+    },
+    {
+      "id": "c1_b12",
+      "fondo": "comisaria_linea_base",
+      "texto": "El recuerdo dura menos que un parpadeo. La cámara lo vio de todos modos.",
+      "ir_a": "c1_b13"
+    },
+    {
+      "id": "c1_b13",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Repita tres veces: el punto no se mueve.",
+      "opciones": [
+        {
+          "texto": "Repetirlo igual las tres veces",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "c1_b14a"
+        },
+        {
+          "texto": "Repetirlo, y la tercera vez más bajo",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_b14b"
+        }
+      ]
+    },
+    {
+      "id": "c1_b14a",
+      "fondo": "comisaria_linea_base",
+      "habla": "L",
+      "texto": "El punto no se mueve. El punto no se mueve. El punto no se mueve.",
+      "ir_a": "c1_b15"
+    },
+    {
+      "id": "c1_b14b",
+      "fondo": "comisaria_linea_base",
+      "habla": "L",
+      "texto": "El punto no se mueve. El punto no se mueve. El punto... no se mueve.",
+      "ir_a": "c1_b15"
+    },
+    {
+      "id": "c1_b15",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Última. ¿Hay algo del día de hoy que quiera reportar?",
+      "opciones": [
+        {
+          "texto": "«Nada que reportar.»",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_b16"
+        },
+        {
+          "texto": "«Fue un día largo.»",
+          "efectos": { "humanidad": 2, "desviacion": 2 },
+          "ir_a": "c1_b16"
+        },
+        {
+          "texto": "Pensar en la copia que guardaste. «Nada.»",
+          "requiere": { "marcas": ["guardo_evidencia"] },
+          "efectos": { "desviacion": 4 },
+          "ir_a": "c1_b16"
+        }
+      ]
+    },
+    {
+      "id": "c1_b16",
+      "fondo": "comisaria_linea_base",
+      "texto": "Del otro lado del vidrio alguien revisa números que tú no puedes ver. Pasan diez segundos.",
+      "ir_a": "c1_b17"
+    },
+    {
+      "id": "c1_b17",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Dentro de lo normal, LS4-7.2. Puede pasar por su bono.",
+      "opciones": [
+        {
+          "texto": "Recoger el bono",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_b18a"
+        },
+        {
+          "texto": "Irte sin recogerlo",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_b18b"
+        },
+        {
+          "texto": "Preguntar cuánto te desviaste",
+          "efectos": { "desviacion": 2, "pistas": 2 },
+          "ir_a": "c1_b18c"
+        }
+      ]
+    },
+    {
+      "id": "c1_b18a",
+      "fondo": "comisaria_linea_base",
+      "texto": "El bono alcanza para una semana de comida o para un cartucho bueno. Ya sabes en qué se va a ir.",
+      "ir_a": "c1_b19"
+    },
+    {
+      "id": "c1_b18b",
+      "fondo": "comisaria_linea_base",
+      "texto": "Lo dejas en la ventanilla. Es la primera vez en años que no lo recoges, y eso también queda registrado.",
+      "ir_a": "c1_b19"
+    },
+    {
+      "id": "c1_b18c",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Ese dato no se le informa al sujeto.",
+      "ir_a": "c1_b19"
+    },
+    {
+      "id": "c1_b19",
+      "fondo": "comisaria_linea_base",
+      "texto": "Pasaste. Hoy todavía eres lo que dicen que eres.",
       "ir_a": "capitulo_2"
     }
   ]
