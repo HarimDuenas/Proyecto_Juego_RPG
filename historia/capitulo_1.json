@@ -714,6 +714,144 @@
       "id": "c1_o23",
       "fondo": "comisaria_oficina",
       "texto": "Sales. En el pasillo nadie te mira, que es la forma en que aquí te miran.",
+      "ir_a": "c1_c01"
+    },
+    {
+      "id": "c1_c01",
+      "fondo": "calle_anuncios",
+      "texto": "De la comisaría al edificio de pruebas son seis cuadras. Llueve, como siempre, y los anuncios de cien metros de alto se reflejan en los charcos.",
+      "ir_a": "c1_c02"
+    },
+    {
+      "id": "c1_c02",
+      "fondo": "calle_anuncios",
+      "texto": "En la escalera de salida un agente te cierra el paso con el hombro. Lo hace todos los días, a la misma hora.",
+      "opciones": [
+        {
+          "texto": "Rodearlo sin decir nada",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_c03a"
+        },
+        {
+          "texto": "Quedarte quieto hasta que se quite",
+          "efectos": { "desviacion": 3 },
+          "ir_a": "c1_c03b"
+        },
+        {
+          "texto": "«Buenas noches.»",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c1_c03c"
+        }
+      ]
+    },
+    {
+      "id": "c1_c03a",
+      "fondo": "calle_anuncios",
+      "texto": "Lo rodeas. Oyes que se ríe con otro a tus espaldas.",
+      "ir_a": "c1_c04"
+    },
+    {
+      "id": "c1_c03b",
+      "fondo": "calle_anuncios",
+      "texto": "Tarda cuatro segundos en quitarse. Los cuentas.",
+      "ir_a": "c1_c04"
+    },
+    {
+      "id": "c1_c03c",
+      "fondo": "calle_anuncios",
+      "texto": "No contesta. Tampoco esperabas que lo hiciera.",
+      "ir_a": "c1_c04"
+    },
+    {
+      "id": "c1_c04",
+      "fondo": "calle_anuncios",
+      "texto": "Un anuncio de Joi cubre la fachada entera de un edificio. Es el mismo modelo que tienes en casa, del tamaño de una torre, diciéndole a toda la calle lo que cada quien quiere oír.",
+      "opciones": [
+        {
+          "texto": "Detenerte a verlo",
+          "efectos": { "humanidad": 2, "desviacion": 2 },
+          "ir_a": "c1_c05a"
+        },
+        {
+          "texto": "Seguir caminando",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_c05b"
+        }
+      ]
+    },
+    {
+      "id": "c1_c05a",
+      "fondo": "calle_anuncios",
+      "texto": "La del anuncio te mira un segundo, como mira a todos. La tuya no mira así. O eso crees.",
+      "ir_a": "c1_c06"
+    },
+    {
+      "id": "c1_c05b",
+      "fondo": "calle_anuncios",
+      "texto": "No volteas. Sabes de memoria lo que dice.",
+      "ir_a": "c1_c06"
+    },
+    {
+      "id": "c1_c06",
+      "fondo": "calle_anuncios",
+      "texto": "En un puesto de cosas viejas hay una caja de cartuchos de antes del Apagón, mojándose bajo la lona rota.",
+      "opciones": [
+        {
+          "texto": "Comprar el que te falta",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c1_c07a"
+        },
+        {
+          "texto": "Decirle al vendedor que los tape",
+          "efectos": { "humanidad": 3 },
+          "ir_a": "c1_c07b"
+        },
+        {
+          "texto": "No detenerte: vas tarde",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_c07c"
+        }
+      ]
+    },
+    {
+      "id": "c1_c07a",
+      "fondo": "calle_anuncios",
+      "texto": "Está rayado, pero prende. Lo guardas en la chamarra, junto a la consola.",
+      "ir_a": "c1_c08"
+    },
+    {
+      "id": "c1_c07b",
+      "fondo": "calle_anuncios",
+      "texto": "El vendedor te ve la placa, luego la cara, y mueve la caja sin decir nada. Con eso basta.",
+      "ir_a": "c1_c08"
+    },
+    {
+      "id": "c1_c07c",
+      "fondo": "calle_anuncios",
+      "texto": "Los cartuchos se quedan ahí. Mañana ya no van a servir.",
+      "ir_a": "c1_c08"
+    },
+    {
+      "id": "c1_c08",
+      "fondo": "calle_anuncios",
+      "texto": "El edificio de pruebas. En la puerta alguien pintó una palabra para los de tu clase. Lleva semanas ahí y nadie la borra.",
+      "opciones": [
+        {
+          "texto": "Entrar sin leerla otra vez",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_c09"
+        },
+        {
+          "texto": "Leerla completa antes de entrar",
+          "efectos": { "desviacion": 2, "humanidad": 2 },
+          "ir_a": "c1_c09"
+        }
+      ]
+    },
+    {
+      "id": "c1_c09",
+      "fondo": "calle_anuncios",
+      "texto": "Adentro todo es blanco. Te quitas la chamarra mojada y la dejas en el casillero.",
       "ir_a": "capitulo_2"
     }
   ]
