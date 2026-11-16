@@ -262,8 +262,1025 @@
     },
     {
       "id": "c4_a17",
-      "fondo": "calle_anuncios",
+      "fondo": "comisaria_linea_base",
       "texto": "La sala de línea base está al final del pasillo. Las preguntas empiezan en cuanto te sientas.",
+      "ir_a": "c4_b01"
+    },
+    {
+      "id": "c4_b01",
+      "fondo": "comisaria_linea_base",
+      "texto": "El cuarto es blanco y no tiene ventanas. Hay una sola silla, y la máquina ya sabe tu número de serie.",
+      "ir_a": "c4_b02"
+    },
+    {
+      "id": "c4_b02",
+      "fondo": "comisaria_linea_base",
+      "habla": "La voz de la prueba",
+      "texto": "¿Qué es un recuerdo?",
+      "opciones": [
+        {
+          "texto": "Algo que se vivió",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_b03"
+        },
+        {
+          "texto": "Datos que se archivan",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_b03"
+        },
+        {
+          "texto": "Nada que se pueda probar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_b03"
+        }
+      ]
+    },
+    {
+      "id": "c4_b03",
+      "fondo": "comisaria_linea_base",
+      "habla": "La voz de la prueba",
+      "texto": "¿Ha visto un caballo de madera?",
+      "ir_a": "c4_b04"
+    },
+    {
+      "id": "c4_b04",
+      "fondo": "comisaria_linea_base",
+      "texto": "La voz espera. Del otro lado del vidrio, una luz roja parpadea.",
+      "opciones": [
+        {
+          "texto": "Contestar que no",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_b05"
+        },
+        {
+          "texto": "Decir que sí, en un sueño",
+          "efectos": { "desviacion": 2, "humanidad": 1 },
+          "ir_a": "c4_b05"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c4_b05"
+        }
+      ]
+    },
+    {
+      "id": "c4_b05",
+      "fondo": "comisaria_linea_base",
+      "texto": "La máquina repite la pregunta. Tu pulso sube. En la pantalla aparece una línea roja: desviación fuera de rango.",
+      "ir_a": "c4_b06"
+    },
+    {
+      "id": "c4_b06",
+      "fondo": "comisaria_linea_base",
+      "habla": "La voz de la prueba",
+      "texto": "Espere a la teniente Joshi.",
+      "ir_a": "c4_c01"
+    },
+    {
+      "id": "c4_c01",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Tu línea base se movió. No es la primera vez que alguien falla, pero sí la primera que tú fallas. ¿Qué encontraste en la cúpula?",
+      "ir_a": "c4_c02"
+    },
+    {
+      "id": "c4_c02",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi espera. No aparta la vista de ti.",
+      "opciones": [
+        {
+          "texto": "Decirle que ya retiraste al hijo",
+          "efectos": { "lealtad": 4, "humanidad": -4 },
+          "marca": "mintio_a_joshi",
+          "ir_a": "c4_m01"
+        },
+        {
+          "texto": "Decirle la verdad: el recuerdo es real",
+          "requiere": { "min": { "lealtad": 50 } },
+          "efectos": { "humanidad": 4, "lealtad": -4 },
+          "marca": "joshi_sabe",
+          "ir_a": "c4_v01"
+        },
+        {
+          "texto": "No contestar y salir",
+          "efectos": { "desviacion": 4, "lealtad": -4 },
+          "marca": "profugo",
+          "ir_a": "c4_p01"
+        }
+      ]
+    },
+    {
+      "id": "c4_m01",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "¿Dónde lo retiraste?",
+      "opciones": [
+        {
+          "texto": "En el orfanato",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_m02"
+        },
+        {
+          "texto": "En el basurero",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_m02"
+        },
+        {
+          "texto": "No quiero dar detalles",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_m02"
+        }
+      ]
+    },
+    {
+      "id": "c4_m02",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "¿Y el cuerpo?",
+      "opciones": [
+        {
+          "texto": "Lo incineré",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_m03"
+        },
+        {
+          "texto": "Está en el forense",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_m03"
+        },
+        {
+          "texto": "No lo encontré",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_m03"
+        }
+      ]
+    },
+    {
+      "id": "c4_m03",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "¿Estás bien?",
+      "opciones": [
+        {
+          "texto": "Sí, señora",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_m04"
+        },
+        {
+          "texto": "Estoy cansado",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_m04"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_m04"
+        }
+      ]
+    },
+    {
+      "id": "c4_m04",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Quiero el reporte antes de medianoche. Cerrado, firmado y sin copias.",
+      "opciones": [
+        {
+          "texto": "Llenarlo ahora mismo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_m05"
+        },
+        {
+          "texto": "Pedir más tiempo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_m05"
+        },
+        {
+          "texto": "Decir que lo harás en casa",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_m05"
+        }
+      ]
+    },
+    {
+      "id": "c4_m05",
+      "fondo": "comisaria_oficina",
+      "texto": "El terminal del reporte pide un número de caso. El cursor parpadea.",
+      "opciones": [
+        {
+          "texto": "Usar el número del orfanato",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_m06"
+        },
+        {
+          "texto": "Dejarlo en blanco",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_m06"
+        },
+        {
+          "texto": "Copiar el número de otro caso",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c4_m06"
+        }
+      ]
+    },
+    {
+      "id": "c4_m06",
+      "fondo": "comisaria_oficina",
+      "texto": "Llega un mensaje de Wallace Corporation: solicitan el archivo del caso Morton.",
+      "opciones": [
+        {
+          "texto": "Contestar que ya se cerró",
+          "efectos": { "lealtad": 1, "rastro": 2 },
+          "ir_a": "c4_m07"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_m07"
+        },
+        {
+          "texto": "Reenviarlo a Joshi",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_m07"
+        }
+      ]
+    },
+    {
+      "id": "c4_m07",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "¿Cómo te fue?",
+      "opciones": [
+        {
+          "texto": "Decirle que terminó",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_m08"
+        },
+        {
+          "texto": "Decirle que mentiste",
+          "efectos": { "humanidad": 2, "desviacion": 1 },
+          "ir_a": "c4_m08"
+        },
+        {
+          "texto": "No hablar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_m08"
+        }
+      ]
+    },
+    {
+      "id": "c4_m08",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "texto": "Joi ve el caballo de madera sobre la mesa. No pregunta de dónde salió.",
+      "opciones": [
+        {
+          "texto": "Ponerlo en la repisa",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_m09"
+        },
+        {
+          "texto": "Dejarlo en la chamarra",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_m09"
+        },
+        {
+          "texto": "Dárselo a Joi",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_m09"
+        }
+      ]
+    },
+    {
+      "id": "c4_m09",
+      "fondo": "departamento_l",
+      "texto": "La mentira te da vueltas en la cabeza. No puedes dormir.",
+      "opciones": [
+        {
+          "texto": "Repasar el reporte",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_m10"
+        },
+        {
+          "texto": "Mirar el caballo",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_m10"
+        },
+        {
+          "texto": "Salir a caminar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_m10"
+        }
+      ]
+    },
+    {
+      "id": "c4_m10",
+      "fondo": "departamento_l",
+      "texto": "Antes de que amanezca, decides qué hacer con el resto de la noche.",
+      "opciones": [
+        {
+          "texto": "Dormir",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_d01"
+        },
+        {
+          "texto": "Ver las noticias",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_d01"
+        },
+        {
+          "texto": "Quedarte mirando el techo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_d01"
+        }
+      ]
+    },
+    {
+      "id": "c4_v01",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Enséñame lo que tienes. Y no me digas que es un recuerdo implantado, porque para eso no necesitarías 48 horas.",
+      "opciones": [
+        {
+          "texto": "Poner el caballo en la mesa",
+          "efectos": { "humanidad": 1, "pistas": 1 },
+          "ir_a": "c4_v02"
+        },
+        {
+          "texto": "Darle el registro de Ana",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_v02"
+        },
+        {
+          "texto": "Decir que no trajiste nada",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_v02"
+        }
+      ]
+    },
+    {
+      "id": "c4_v02",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "¿Crees que el niño es tú?",
+      "opciones": [
+        {
+          "texto": "Sí",
+          "efectos": { "humanidad": 2, "desviacion": 1 },
+          "ir_a": "c4_v03"
+        },
+        {
+          "texto": "No lo sé",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_v03"
+        },
+        {
+          "texto": "No importa",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_v03"
+        }
+      ]
+    },
+    {
+      "id": "c4_v03",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_enojada",
+      "habla": "Joshi",
+      "texto": "La prueba te marcó. Wallace va a venir por ti, y no va a preguntar con educación.",
+      "opciones": [
+        {
+          "texto": "Pedirle ayuda",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_v04"
+        },
+        {
+          "texto": "Decirle que no se meta",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c4_v04"
+        },
+        {
+          "texto": "Preguntarle qué hará ella",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_v04"
+        }
+      ]
+    },
+    {
+      "id": "c4_v04",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Tienes 48 horas. Ni una más. Después de eso, si sigues aquí, te retiro yo.",
+      "opciones": [
+        {
+          "texto": "Aceptar",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_v05"
+        },
+        {
+          "texto": "Pedir más tiempo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_v05"
+        },
+        {
+          "texto": "Decir que no vas a huir",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_v05"
+        }
+      ]
+    },
+    {
+      "id": "c4_v05",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Puedo firmar que te retiraron. Para la policía ya no existirías. Pero tienes que desaparecer de verdad.",
+      "opciones": [
+        {
+          "texto": "Aceptar",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_v06"
+        },
+        {
+          "texto": "Preguntar qué pasa con ella",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_v06"
+        },
+        {
+          "texto": "Negarte",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_v06"
+        }
+      ]
+    },
+    {
+      "id": "c4_v06",
+      "fondo": "comisaria_oficina",
+      "texto": "Al salir, el reporte de la línea base sigue en la bandeja. Nadie lo ha firmado.",
+      "opciones": [
+        {
+          "texto": "Tomarlo",
+          "efectos": { "desviacion": 1, "pistas": 1 },
+          "ir_a": "c4_v07"
+        },
+        {
+          "texto": "Dejarlo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_v07"
+        },
+        {
+          "texto": "Firmarlo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_v07"
+        }
+      ]
+    },
+    {
+      "id": "c4_v07",
+      "fondo": "comisaria_oficina",
+      "texto": "La sala de registros está vacía. La terminal espera una búsqueda.",
+      "opciones": [
+        {
+          "texto": "Buscar el registro del orfanato",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c4_v08"
+        },
+        {
+          "texto": "Buscar el archivo de Wallace",
+          "efectos": { "pistas": 1, "rastro": 1 },
+          "ir_a": "c4_v08"
+        },
+        {
+          "texto": "Ir a casa",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_v08"
+        }
+      ]
+    },
+    {
+      "id": "c4_v08",
+      "fondo": "comisaria_oficina",
+      "texto": "Aparece un archivo con la fecha 14 · 3 · 21. El nombre está tachado, pero el lugar no.",
+      "opciones": [
+        {
+          "texto": "Copiarlo",
+          "efectos": { "pistas": 1, "rastro": 1 },
+          "ir_a": "c4_v09"
+        },
+        {
+          "texto": "Dejarlo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_v09"
+        },
+        {
+          "texto": "Mandarlo a Joshi",
+          "efectos": { "lealtad": 1, "pistas": 1 },
+          "ir_a": "c4_v09"
+        }
+      ]
+    },
+    {
+      "id": "c4_v09",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "¿Qué vas a hacer?",
+      "opciones": [
+        {
+          "texto": "Decirle la verdad",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c4_v10"
+        },
+        {
+          "texto": "Decirle que todo está bien",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_v10"
+        },
+        {
+          "texto": "Preguntarle qué haría ella",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_v10"
+        }
+      ]
+    },
+    {
+      "id": "c4_v10",
+      "fondo": "departamento_l",
+      "texto": "Deckard es lo único que queda entre el niño y Wallace. Todavía no decides cuándo ir a buscarlo.",
+      "opciones": [
+        {
+          "texto": "Salir esa noche",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_d01"
+        },
+        {
+          "texto": "Esperar al amanecer",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_d01"
+        },
+        {
+          "texto": "Pedirle a Joshi que te cubra",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_d01"
+        }
+      ]
+    },
+    {
+      "id": "c4_p01",
+      "fondo": "comisaria_oficina",
+      "texto": "Sales de la comisaría sin mirar atrás. En el control de salida, el guardia te pide la placa.",
+      "opciones": [
+        {
+          "texto": "Mostrarla",
+          "efectos": { "lealtad": 1, "rastro": 2 },
+          "ir_a": "c4_p02"
+        },
+        {
+          "texto": "Ignorarlo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p02"
+        },
+        {
+          "texto": "Decir que la olvidaste",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p02"
+        }
+      ]
+    },
+    {
+      "id": "c4_p02",
+      "fondo": "calle_anuncios",
+      "texto": "En el estacionamiento hay una patrulla. Todavía no se mueve.",
+      "opciones": [
+        {
+          "texto": "Tomar la ruta principal",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c4_p03"
+        },
+        {
+          "texto": "Ir por las calles de atrás",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p03"
+        },
+        {
+          "texto": "Dejar el vehículo",
+          "efectos": { "desviacion": 1, "pistas": 1 },
+          "ir_a": "c4_p03"
+        }
+      ]
+    },
+    {
+      "id": "c4_p03",
+      "fondo": "calle_anuncios",
+      "texto": "El teléfono suena. Es Joshi.",
+      "opciones": [
+        {
+          "texto": "Contestar",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_p04"
+        },
+        {
+          "texto": "Rechazar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p04"
+        },
+        {
+          "texto": "Apagarlo",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c4_p04"
+        }
+      ]
+    },
+    {
+      "id": "c4_p04",
+      "fondo": "calle_anuncios",
+      "texto": "Necesitas llegar a casa sin que te sigan.",
+      "opciones": [
+        {
+          "texto": "Cambiar de transporte",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p05"
+        },
+        {
+          "texto": "Ir directo",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c4_p05"
+        },
+        {
+          "texto": "Esperar un rato",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p05"
+        }
+      ]
+    },
+    {
+      "id": "c4_p05",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Entras con la ropa mojada. ¿Qué pasó?",
+      "opciones": [
+        {
+          "texto": "Decirle la verdad",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c4_p06"
+        },
+        {
+          "texto": "Decirle que es un problema de trabajo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_p06"
+        },
+        {
+          "texto": "Pedirle que haga las maletas",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_p06"
+        }
+      ]
+    },
+    {
+      "id": "c4_p06",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "¿El caballo va contigo?",
+      "opciones": [
+        {
+          "texto": "Sí, va conmigo",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_p07"
+        },
+        {
+          "texto": "No, se queda",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p07"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p07"
+        }
+      ]
+    },
+    {
+      "id": "c4_p07",
+      "fondo": "departamento_l",
+      "texto": "En la radio dicen que un blade runner no se reportó. Todavía no dan tu número.",
+      "opciones": [
+        {
+          "texto": "Apagar la radio",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p08"
+        },
+        {
+          "texto": "Escuchar",
+          "efectos": { "pistas": 1, "rastro": 1 },
+          "ir_a": "c4_p08"
+        },
+        {
+          "texto": "Cambiar de apariencia",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p08"
+        }
+      ]
+    },
+    {
+      "id": "c4_p08",
+      "fondo": "departamento_l",
+      "texto": "Piensas en Ana. Ella fue la última persona que te dijo la verdad.",
+      "opciones": [
+        {
+          "texto": "Llamarla",
+          "efectos": { "pistas": 1, "rastro": 1 },
+          "ir_a": "c4_p09"
+        },
+        {
+          "texto": "No llamarla",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p09"
+        },
+        {
+          "texto": "Mandar un mensaje",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_p09"
+        }
+      ]
+    },
+    {
+      "id": "c4_p09",
+      "fondo": "departamento_l",
+      "texto": "Desde la ventana, la ciudad sigue igual: anuncios, lluvia y gente que no levanta la vista.",
+      "opciones": [
+        {
+          "texto": "Salir ahora",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_p10"
+        },
+        {
+          "texto": "Esperar la noche",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_p10"
+        },
+        {
+          "texto": "Buscar un contacto",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_p10"
+        }
+      ]
+    },
+    {
+      "id": "c4_p10",
+      "fondo": "departamento_l",
+      "texto": "Antes de salir, el teléfono sigue en la mesa.",
+      "opciones": [
+        {
+          "texto": "Dejarlo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_d01"
+        },
+        {
+          "texto": "Llevarlo",
+          "efectos": { "rastro": 1 },
+          "ir_a": "c4_d01"
+        },
+        {
+          "texto": "Apagarlo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_d01"
+        }
+      ]
+    },
+    {
+      "id": "c4_d01",
+      "fondo": "departamento_l",
+      "texto": "El departamento está en silencio. Joi aparece en el proyector y te mira.",
+      "ir_a": "c4_d02"
+    },
+    {
+      "id": "c4_d02",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Llegas tarde. Te estuve esperando.",
+      "opciones": [
+        {
+          "texto": "Decirle que fue un día largo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_d03"
+        },
+        {
+          "texto": "Decirle la verdad",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_d03"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_d03"
+        }
+      ]
+    },
+    {
+      "id": "c4_d03",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "¿Qué es eso?",
+      "opciones": [
+        {
+          "texto": "Mostrarle el caballo",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_d04"
+        },
+        {
+          "texto": "Guardarlo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_d04"
+        },
+        {
+          "texto": "Decirle que no es nada",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_d04"
+        }
+      ]
+    },
+    {
+      "id": "c4_d04",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "¿Es de tu caso?",
+      "opciones": [
+        {
+          "texto": "Contarle lo de Ana",
+          "efectos": { "pistas": 1, "humanidad": 1 },
+          "ir_a": "c4_d05"
+        },
+        {
+          "texto": "Decirle que fue un trámite",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_d05"
+        },
+        {
+          "texto": "Cambiar de tema",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_d05"
+        }
+      ]
+    },
+    {
+      "id": "c4_d05",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "¿Es tuyo?",
+      "opciones": [
+        {
+          "texto": "Sí",
+          "efectos": { "humanidad": 2, "desviacion": 1 },
+          "ir_a": "c4_d06"
+        },
+        {
+          "texto": "No lo sé",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_d06"
+        },
+        {
+          "texto": "No importa",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_d06"
+        }
+      ]
+    },
+    {
+      "id": "c4_d06",
+      "fondo": "departamento_l",
+      "texto": "La arcade sigue encendida en el rincón, como si te estuviera esperando.",
+      "opciones": [
+        {
+          "texto": "Jugar solo",
+          "efectos": { "humanidad": 1 },
+          "marca": "jugo_arcade_cap4",
+          "ir_a": "c4_d07"
+        },
+        {
+          "texto": "Jugar con Joi",
+          "efectos": { "humanidad": 2 },
+          "marca": "jugo_arcade_cap4",
+          "ir_a": "c4_d07"
+        },
+        {
+          "texto": "No jugar",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_d07"
+        }
+      ]
+    },
+    {
+      "id": "c4_d07",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "Dime Louis.",
+      "opciones": [
+        {
+          "texto": "Aceptarlo",
+          "efectos": { "humanidad": 1 },
+          "marca": "acepto_louis_cap4",
+          "ir_a": "c4_d08"
+        },
+        {
+          "texto": "Corregirla: soy L",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_d08"
+        },
+        {
+          "texto": "No decir nada",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_d08"
+        }
+      ]
+    },
+    {
+      "id": "c4_d08",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "¿Qué vas a hacer?",
+      "opciones": [
+        {
+          "texto": "Ir a Las Vegas",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_d09"
+        },
+        {
+          "texto": "Quedarte",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_d09"
+        },
+        {
+          "texto": "No lo sé",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_d09"
+        }
+      ]
+    },
+    {
+      "id": "c4_d09",
+      "fondo": "departamento_l",
+      "texto": "Sobre la mesa está el archivo del caso. Afuera todavía llueve.",
+      "opciones": [
+        {
+          "texto": "Dormir un poco",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_d10"
+        },
+        {
+          "texto": "Salir esa noche",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_d10"
+        },
+        {
+          "texto": "Revisar el archivo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_d10"
+        }
+      ]
+    },
+    {
+      "id": "c4_d10",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "¿Voy contigo?",
+      "opciones": [
+        {
+          "texto": "Llevarla contigo",
+          "efectos": { "humanidad": 4 },
+          "marca": "joi_viaja",
+          "ir_a": "c4_d11"
+        },
+        {
+          "texto": "Dejarla en casa",
+          "efectos": { "rastro": 4 },
+          "marca": "joi_en_casa",
+          "ir_a": "c4_d11"
+        }
+      ]
+    },
+    {
+      "id": "c4_d11",
+      "fondo": "calle_anuncios",
+      "texto": "Cierras la puerta. La ciudad sigue lloviendo. Las Vegas está al otro lado del desierto, y Deckard es lo único que queda entre el niño y Wallace.",
       "ir_a": "capitulo_5"
     }
   ]
