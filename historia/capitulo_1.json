@@ -22,12 +22,12 @@
       "opciones": [
         {
           "texto": "Quedarte a ver la revisión",
-          "efectos": { "pistas": 2 },
+          "efectos": { "pistas": 1 },
           "ir_a": "c1_m04a"
         },
         {
           "texto": "Pedirle que te avise cuando termine",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "lealtad": 1 },
           "ir_a": "c1_m04b"
         }
       ]
@@ -59,17 +59,17 @@
       "opciones": [
         {
           "texto": "Preguntarle quién entierra así",
-          "efectos": { "humanidad": 3 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_m07a"
         },
         {
           "texto": "Pedirle la causa de muerte para el reporte",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_m07b"
         },
         {
           "texto": "Revisar tú mismo el baúl",
-          "efectos": { "pistas": 3 },
+          "efectos": { "pistas": 2 },
           "ir_a": "c1_m07c"
         }
       ]
@@ -101,12 +101,12 @@
       "opciones": [
         {
           "texto": "Acercar el microscopio",
-          "efectos": { "pistas": 3 },
+          "efectos": { "pistas": 2 },
           "ir_a": "c1_m09"
         },
         {
           "texto": "Señalársela al forense",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "lealtad": 1 },
           "ir_a": "c1_m09"
         }
       ]
@@ -131,23 +131,23 @@
       "opciones": [
         {
           "texto": "«Entonces lo del parto es un error.»",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_m12a"
         },
         {
           "texto": "«Entonces alguien nació de una de nosotros.»",
-          "efectos": { "humanidad": 4, "desviacion": 2 },
+          "efectos": { "humanidad": 2, "lealtad": -2, "desviacion": 1 },
           "ir_a": "c1_m12b"
         },
         {
           "texto": "No decir nada y seguir mirando el número",
-          "efectos": { "desviacion": 2 },
+          "efectos": { "desviacion": 1 },
           "ir_a": "c1_m12c"
         },
         {
           "texto": "«Morton dijo que había visto nacer algo.»",
           "requiere": { "marcas": ["escucho_a_sapper"] },
-          "efectos": { "pistas": 4 },
+          "efectos": { "pistas": 2 },
           "ir_a": "c1_m12d"
         }
       ]
@@ -185,12 +185,12 @@
       "opciones": [
         {
           "texto": "Buscar el número ahora",
-          "efectos": { "pistas": 4, "rastro": 4 },
+          "efectos": { "pistas": 2, "rastro": 4 },
           "ir_a": "c1_m14a"
         },
         {
           "texto": "Copiarlo a mano y no consultar nada todavía",
-          "efectos": { "pistas": 2 },
+          "efectos": { "pistas": 1 },
           "ir_a": "c1_m14b"
         }
       ]
@@ -215,17 +215,17 @@
       "opciones": [
         {
           "texto": "«Ponga lo que encontró.»",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_m16"
         },
         {
           "texto": "«Espere a que yo hable con la teniente.»",
-          "efectos": { "desviacion": 2 },
+          "efectos": { "desviacion": 1 },
           "ir_a": "c1_m16"
         },
         {
           "texto": "«Ponga causa indeterminada, por ahora.»",
-          "efectos": { "desviacion": 3, "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 2 },
           "ir_a": "c1_m16"
         }
       ]
@@ -246,12 +246,12 @@
       "opciones": [
         {
           "texto": "Explicárselo todo, en orden",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_m18a"
         },
         {
           "texto": "Enseñarle el número y dejar que lo lea",
-          "efectos": { "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_m18b"
         }
       ]
@@ -279,12 +279,12 @@
       "opciones": [
         {
           "texto": "«El forense y yo.»",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "lealtad": 1 },
           "ir_a": "c1_m20"
         },
         {
           "texto": "«Los que sacaron el baúl vieron los huesos. El número, no.»",
-          "efectos": { "pistas": 2 },
+          "efectos": { "pistas": 1 },
           "ir_a": "c1_m20"
         }
       ]
@@ -306,17 +306,17 @@
       "opciones": [
         {
           "texto": "«Que es imposible, y aquí está.»",
-          "efectos": { "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_m22"
         },
         {
           "texto": "«No me toca pensar en esto.»",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_m22"
         },
         {
           "texto": "«Que alguien la cuidó mucho.»",
-          "efectos": { "humanidad": 3, "desviacion": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
           "ir_a": "c1_m22"
         }
       ]
@@ -336,17 +336,17 @@
       "opciones": [
         {
           "texto": "Cubrirlos con la sábana antes de irte",
-          "efectos": { "humanidad": 3 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_m24"
         },
         {
           "texto": "Tomar una imagen del número para el expediente",
-          "efectos": { "pistas": 2 },
+          "efectos": { "pistas": 1 },
           "ir_a": "c1_m24"
         },
         {
           "texto": "Seguirla sin voltear",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_m24"
         }
       ]
@@ -381,12 +381,12 @@
       "opciones": [
         {
           "texto": "«Entiendo.»",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_o05"
         },
         {
           "texto": "«¿Matanza de quién?»",
-          "efectos": { "humanidad": 3, "desviacion": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
           "ir_a": "c1_o04"
         }
       ]
@@ -408,12 +408,12 @@
       "opciones": [
         {
           "texto": "Preguntar qué haces cuando lo encuentres",
-          "efectos": { "pistas": 2 },
+          "efectos": { "pistas": 1 },
           "ir_a": "c1_o06a"
         },
         {
           "texto": "Esperar a que termine la orden",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "lealtad": 1 },
           "ir_a": "c1_o06b"
         }
       ]
@@ -442,17 +442,17 @@
       "opciones": [
         {
           "texto": "«Ninguno.»",
-          "efectos": { "lealtad": 4, "humanidad": -2 },
+          "efectos": { "humanidad": -1, "lealtad": 2 },
           "ir_a": "c1_o08a"
         },
         {
           "texto": "«Nunca he retirado a alguien que nació.»",
-          "efectos": { "humanidad": 4, "desviacion": 2 },
+          "efectos": { "humanidad": 2, "lealtad": -2, "desviacion": 1 },
           "ir_a": "c1_o08b"
         },
         {
           "texto": "«No. Solo quiero saber qué estoy borrando antes de borrarlo.»",
-          "efectos": { "humanidad": 2, "pistas": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "pistas": 1 },
           "ir_a": "c1_o08d"
         }
       ]
@@ -498,12 +498,12 @@
       "opciones": [
         {
           "texto": "Borrar todo, como ordena",
-          "efectos": { "lealtad": 6 },
+          "efectos": { "lealtad": 4 },
           "ir_a": "c1_o10a"
         },
         {
           "texto": "Borrar todo, menos una copia del número de serie",
-          "efectos": { "desviacion": 6, "pistas": 4 },
+          "efectos": { "desviacion": 3, "pistas": 2 },
           "marca": "guardo_evidencia",
           "ir_a": "c1_o10b"
         }
@@ -532,12 +532,12 @@
       "opciones": [
         {
           "texto": "Contarle el del caballo de madera",
-          "efectos": { "humanidad": 3 },
+          "efectos": { "humanidad": 1 },
           "ir_a": "c1_o12a"
         },
         {
           "texto": "«No fui niño. Lo que tengo me lo pusieron.»",
-          "efectos": { "desviacion": 2 },
+          "efectos": { "desviacion": 1 },
           "ir_a": "c1_o12b"
         }
       ]
@@ -577,12 +577,12 @@
       "opciones": [
         {
           "texto": "«Va a salir limpia.»",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_o17"
         },
         {
           "texto": "«Va a salir como salga.»",
-          "efectos": { "desviacion": 2, "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
           "ir_a": "c1_o16"
         }
       ]
@@ -603,12 +603,12 @@
       "opciones": [
         {
           "texto": "Preguntarle por dónde quiere que empieces",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "lealtad": 1 },
           "ir_a": "c1_o18a"
         },
         {
           "texto": "Decirle por dónde vas a empezar",
-          "efectos": { "pistas": 3 },
+          "efectos": { "pistas": 2 },
           "ir_a": "c1_o18b"
         }
       ]
@@ -646,17 +646,17 @@
       "opciones": [
         {
           "texto": "«Se llama Joi.»",
-          "efectos": { "humanidad": 4, "lealtad": -2 },
+          "efectos": { "humanidad": 2, "lealtad": -1 },
           "ir_a": "c1_o20a"
         },
         {
           "texto": "«Con nadie.»",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_o20b"
         },
         {
           "texto": "No contestar",
-          "efectos": { "desviacion": 2 },
+          "efectos": { "desviacion": 1 },
           "ir_a": "c1_o20c"
         }
       ]
@@ -692,12 +692,12 @@
       "opciones": [
         {
           "texto": "Asentir y salir",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_o23"
         },
         {
           "texto": "«Teniente. ¿Y si el hijo no sabe lo que es?»",
-          "efectos": { "humanidad": 3, "pistas": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "pistas": 1 },
           "ir_a": "c1_o22"
         }
       ]
@@ -729,17 +729,17 @@
       "opciones": [
         {
           "texto": "Rodearlo sin decir nada",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_c03a"
         },
         {
           "texto": "Quedarte quieto hasta que se quite",
-          "efectos": { "desviacion": 3 },
+          "efectos": { "desviacion": 2 },
           "ir_a": "c1_c03b"
         },
         {
           "texto": "«Buenas noches.»",
-          "efectos": { "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_c03c"
         }
       ]
@@ -769,12 +769,12 @@
       "opciones": [
         {
           "texto": "Detenerte a verlo",
-          "efectos": { "humanidad": 2, "desviacion": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
           "ir_a": "c1_c05a"
         },
         {
           "texto": "Seguir caminando",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_c05b"
         }
       ]
@@ -798,17 +798,17 @@
       "opciones": [
         {
           "texto": "Comprar el que te falta",
-          "efectos": { "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_c07a"
         },
         {
           "texto": "Decirle al vendedor que los tape",
-          "efectos": { "humanidad": 3 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_c07b"
         },
         {
           "texto": "No detenerte: vas tarde",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_c07c"
         }
       ]
@@ -838,12 +838,12 @@
       "opciones": [
         {
           "texto": "Entrar sin leerla otra vez",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_c09"
         },
         {
           "texto": "Leerla completa antes de entrar",
-          "efectos": { "desviacion": 2, "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
           "ir_a": "c1_c09"
         }
       ]
@@ -888,18 +888,18 @@
       "opciones": [
         {
           "texto": "«Punto.»",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_b07"
         },
         {
           "texto": "Tardar un segundo de más. «Punto.»",
-          "efectos": { "desviacion": 3 },
+          "efectos": { "desviacion": 2 },
           "ir_a": "c1_b06"
         },
         {
           "texto": "Acordarte de la cocina de Morton. «Punto.»",
           "requiere": { "marcas": ["apago_estufa"] },
-          "efectos": { "desviacion": 4, "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 2 },
           "ir_a": "c1_b06"
         }
       ]
@@ -918,12 +918,12 @@
       "opciones": [
         {
           "texto": "«Línea.»",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_b09"
         },
         {
           "texto": "«No tengo nombre. Línea.»",
-          "efectos": { "desviacion": 2, "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
           "ir_a": "c1_b08"
         }
       ]
@@ -943,17 +943,17 @@
       "opciones": [
         {
           "texto": "«Hoja.»",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "lealtad": 1 },
           "ir_a": "c1_b11"
         },
         {
           "texto": "«Nada. Hoja.»",
-          "efectos": { "lealtad": 3, "humanidad": -2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_b10"
         },
         {
           "texto": "Abrir la boca, cerrarla. «Hoja.»",
-          "efectos": { "desviacion": 3 },
+          "efectos": { "desviacion": 2 },
           "ir_a": "c1_b11"
         }
       ]
@@ -973,12 +973,12 @@
       "opciones": [
         {
           "texto": "«En blanco.»",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_b13"
         },
         {
           "texto": "Ver un caballo de madera, un instante. «En blanco.»",
-          "efectos": { "desviacion": 3, "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 2 },
           "ir_a": "c1_b12"
         }
       ]
@@ -997,12 +997,12 @@
       "opciones": [
         {
           "texto": "Repetirlo igual las tres veces",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "lealtad": 1 },
           "ir_a": "c1_b14a"
         },
         {
           "texto": "Repetirlo, y la tercera vez más bajo",
-          "efectos": { "desviacion": 2 },
+          "efectos": { "desviacion": 1 },
           "ir_a": "c1_b14b"
         }
       ]
@@ -1029,18 +1029,18 @@
       "opciones": [
         {
           "texto": "«Nada que reportar.»",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_b16"
         },
         {
           "texto": "«Fue un día largo.»",
-          "efectos": { "humanidad": 2, "desviacion": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
           "ir_a": "c1_b16"
         },
         {
           "texto": "Pensar en la copia que guardaste. «Nada.»",
           "requiere": { "marcas": ["guardo_evidencia"] },
-          "efectos": { "desviacion": 4 },
+          "efectos": { "desviacion": 2 },
           "ir_a": "c1_b16"
         }
       ]
@@ -1059,17 +1059,17 @@
       "opciones": [
         {
           "texto": "Recoger el bono",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "lealtad": 1 },
           "ir_a": "c1_b18a"
         },
         {
           "texto": "Irte sin recogerlo",
-          "efectos": { "desviacion": 2 },
+          "efectos": { "desviacion": 1 },
           "ir_a": "c1_b18b"
         },
         {
           "texto": "Preguntar cuánto te desviaste",
-          "efectos": { "desviacion": 2, "pistas": 2 },
+          "efectos": { "desviacion": 1, "pistas": 1 },
           "ir_a": "c1_b18c"
         }
       ]
@@ -1118,18 +1118,18 @@
       "opciones": [
         {
           "texto": "Encender a Joi de una vez",
-          "efectos": { "humanidad": 3 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_d05"
         },
         {
           "texto": "Jugar una partida en la arcade",
-          "efectos": { "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "marca": "jugo_arcade_cap1",
           "ir_a": "c1_d04"
         },
         {
           "texto": "Cenar y bañarte primero, como todas las noches",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_d05"
         }
       ]
@@ -1141,18 +1141,18 @@
       "opciones": [
         {
           "texto": "Jugar tranquilo hasta terminar la partida",
-          "requiere": { "max": { "desviacion": 9 } },
-          "efectos": { "humanidad": 2 },
+          "requiere": { "max": { "desviacion": 4 } },
+          "efectos": { "humanidad": 1 },
           "ir_a": "c1_d04a"
         },
         {
           "texto": "Dejarla a la mitad: hoy no te concentras",
-          "efectos": { "desviacion": 2 },
+          "efectos": { "desviacion": 1 },
           "ir_a": "c1_d04b"
         },
         {
           "texto": "Perder y volver a empezar para probar otro camino",
-          "efectos": { "humanidad": 2 },
+          "efectos": { "humanidad": 1 },
           "ir_a": "c1_d04c"
         }
       ]
@@ -1191,17 +1191,17 @@
       "opciones": [
         {
           "texto": "«Largo.»",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_d07a"
         },
         {
           "texto": "«Encontré algo que no debería existir.»",
-          "efectos": { "humanidad": 3, "desviacion": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
           "ir_a": "c1_d07b"
         },
         {
           "texto": "«Mejor cuéntame el tuyo.»",
-          "efectos": { "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_d07c"
         }
       ]
@@ -1239,12 +1239,12 @@
       "opciones": [
         {
           "texto": "Contarle lo del hueso",
-          "efectos": { "humanidad": 4, "desviacion": 3, "lealtad": -3 },
+          "efectos": { "humanidad": 2, "lealtad": -1, "desviacion": 2 },
           "ir_a": "c1_d09a"
         },
         {
           "texto": "«No puedo.»",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_d09b"
         }
       ]
@@ -1274,18 +1274,18 @@
       "opciones": [
         {
           "texto": "«Louis está bien.»",
-          "efectos": { "humanidad": 5 },
+          "efectos": { "humanidad": 2, "lealtad": -2 },
           "marca": "acepto_louis_cap1",
           "ir_a": "c1_d11a"
         },
         {
           "texto": "«Soy L. Con eso basta.»",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_d11b"
         },
         {
           "texto": "«¿Por qué Louis?»",
-          "efectos": { "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_d12"
         }
       ]
@@ -1315,13 +1315,13 @@
       "opciones": [
         {
           "texto": "«Louis, entonces.»",
-          "efectos": { "humanidad": 4 },
+          "efectos": { "humanidad": 2 },
           "marca": "acepto_louis_cap1",
           "ir_a": "c1_d11a"
         },
         {
           "texto": "«Déjame pensarlo.»",
-          "efectos": { "desviacion": 2 },
+          "efectos": { "desviacion": 1 },
           "ir_a": "c1_d13"
         }
       ]
@@ -1343,13 +1343,13 @@
       "opciones": [
         {
           "texto": "Jugar tú y dejar que ella escoja el camino",
-          "efectos": { "humanidad": 3 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "marca": "jugo_arcade_cap1",
           "ir_a": "c1_d15a"
         },
         {
           "texto": "«Hoy no. Mañana.»",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_d15b"
         }
       ]
@@ -1378,17 +1378,17 @@
       "opciones": [
         {
           "texto": "«No sé. Pero prefiero oírlo de ti.»",
-          "efectos": { "humanidad": 3 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_d17"
         },
         {
           "texto": "«Te hicieron para eso. A mí también me hicieron para algo.»",
-          "efectos": { "humanidad": 2, "desviacion": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
           "ir_a": "c1_d17"
         },
         {
           "texto": "«No pienses en eso.»",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_d17"
         }
       ]
@@ -1408,18 +1408,18 @@
       "opciones": [
         {
           "texto": "Preparar lo que vas a preguntar",
-          "efectos": { "pistas": 3 },
+          "efectos": { "pistas": 2 },
           "ir_a": "c1_d19a"
         },
         {
           "texto": "Dormir. Mañana se verá",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "lealtad": 1 },
           "ir_a": "c1_d19b"
         },
         {
           "texto": "Volver a ver la copia del número",
           "requiere": { "marcas": ["guardo_evidencia"] },
-          "efectos": { "pistas": 3, "desviacion": 2 },
+          "efectos": { "desviacion": 1, "pistas": 2 },
           "ir_a": "c1_d19c"
         }
       ]
@@ -1451,17 +1451,17 @@
       "opciones": [
         {
           "texto": "«Buenas noches, Joi.»",
-          "efectos": { "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "c1_d21"
         },
         {
           "texto": "Apagar el proyector sin contestar",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "c1_d21"
         },
         {
           "texto": "Dejar el proyector encendido toda la noche",
-          "efectos": { "humanidad": 3, "desviacion": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
           "ir_a": "c1_d21"
         }
       ]
