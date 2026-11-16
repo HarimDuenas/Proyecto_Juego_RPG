@@ -44,4 +44,5 @@ Las estadísticas y las banderas que se mencionan están explicadas en [02-arbol
 - Si el jugador cumple las condiciones de varios finales, se queda con el que eligió en la decisión final. Las condiciones solo deciden qué opciones le aparecen.
 - Fuera del mundo siempre está disponible, así nadie se queda sin final.
 - La granja es el único que se elige antes de la decisión final, al empezar el capítulo 7.
-- Cada final desbloqueado se guarda aparte de la partida. Empezar una partida nueva no borra los finales que ya se vieron. Ver [04-pantallas.md](04-pantallas.md).
+- Cada final cuenta como un logro. Se desbloquea cuando el jugador termina de leer el final y se guarda aparte de la partida, así que empezar una partida nueva no lo borra. Ver [08-logros.md](08-logros.md).
+- En el JSON, la escena de cada final lleva en `final` su nombre en minúsculas, sin acentos y con guion bajo: `la_nieve`, `louis`, `la_cupula`, `el_milagro`, `el_nino_que_no_fue`, `la_orden_de_freysa`, `el_caballo_de_madera`, `la_granja`, `lejos_de_ella`, `constante`, `el_angel` y `fuera_del_mundo`.

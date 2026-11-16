@@ -11,7 +11,7 @@ flowchart TD
     CIN --> J
     M -->|"Cargar partida"| CAR["Cargar partida"]
     CAR --> J
-    M -->|"Finales"| FIN["Finales desbloqueados"]
+    M -->|"Logros"| FIN["Logros"]
     FIN --> M
     M -->|"Salir"| X(["Cierra el juego"])
     J -->|"Esc"| PAU["Pausa"]
@@ -28,7 +28,7 @@ Cuatro opciones, en este orden:
 
 1. **Jugar.** Empieza una partida nueva. Primero se elige en cuál de las 3 ranuras se va a guardar.
 2. **Cargar partida.** Si no hay ninguna partida guardada, la opción sale apagada.
-3. **Finales.** Abre la pantalla de finales desbloqueados.
+3. **Logros.** Abre la pantalla de logros. Sale apagada mientras esa pantalla no exista.
 4. **Salir.**
 
 Se maneja con el ratón y también con flechas y Enter.
@@ -37,7 +37,7 @@ Se maneja con el ratón y también con flechas y Enter.
 
 Sale después de elegir la ranura de la partida nueva y antes del prólogo, **solo la primera vez que se juega**. En las partidas nuevas que vengan después ya no sale y se pasa directo al prólogo. Presenta la ciudad y a los personajes.
 
-Que ya se vio queda anotado en el mismo archivo donde se guardan los finales desbloqueados, no en la ranura. Por eso borrar una partida no la hace salir otra vez.
+Que ya se vio queda anotado en el mismo archivo donde se guardan los logros (`guardado/progreso.json`), no en la ranura. Por eso borrar una partida no la hace salir otra vez.
 
 Se hace con imágenes fijas, no con video: unas 6 ilustraciones que entran con un fundido y un movimiento lento, cada una con una o dos líneas de texto. Pygame no reproduce video por sí solo y meter una librería extra para eso complica la instalación en la otra máquina.
 
@@ -68,28 +68,35 @@ Salir al menú no guarda solo: lo que no se haya guardado se pierde, y la pausa 
 - En Cargar partida cada ranura muestra el capítulo, la fecha y la hora. Las vacías dicen «Vacía» y no se pueden elegir.
 - Cada ranura es un archivo en la carpeta `guardado/`, que no se sube a GitHub. Si un archivo se daña, la ranura dice «No se pudo leer» y el juego sigue funcionando.
 
-## Finales desbloqueados
+## Logros
 
-- Arriba dice cuántos lleva el jugador y cuántos son: **Finales 3 / 12**.
-- Abajo hay una tarjeta por cada final, las 12.
-- Las que ya se vieron muestran su imagen y su nombre.
-- Las que faltan muestran **????** y una imagen de bloqueado. No dicen el nombre ni dan pistas.
+Antes era la pantalla de «finales desbloqueados». Ahora muestra los 22 logros: los 12 finales y 10 más. La lista y cómo se gana cada uno están en [08-logros.md](08-logros.md).
+
+- Arriba dice cuántos lleva el jugador y cuántos son: **Logros 3 / 22**.
+- Abajo hay una tarjeta por cada logro, las 22.
+- Las que ya se ganaron muestran su nombre y su frase. Las de final muestran además su imagen.
+- Las que faltan muestran **????**. No dicen el nombre ni dan pistas.
 
 Así se ve con tres desbloqueados:
 
 ```
-Finales 3 / 12
+Logros 3 / 22
 
-[ La nieve ]  [ ???? ]      [ ???? ]   [ ???? ]
-[ ???? ]      [ ???? ]      [ ???? ]   [ La granja ]
-[ ???? ]      [ Constante ] [ ???? ]   [ ???? ]
+[ Hay para dos ]  [ ???? ]  [ ???? ]      [ ???? ]  [ ???? ]  [ ???? ]
+[ ???? ]          [ ???? ]  [ ???? ]      [ ???? ]  [ La nieve ]  [ ???? ]
+[ ???? ]          [ ???? ]  [ ???? ]      [ ???? ]  [ ???? ]  [ ???? ]
+[ ???? ]          [ ???? ]  [ Constante ] [ ???? ]
 ```
 
-Los finales desbloqueados se guardan en un archivo aparte de las partidas. Empezar una partida nueva o borrar una ranura no los quita.
+Los logros se guardan en un archivo aparte de las partidas. Empezar una partida nueva o reemplazar una ranura no los quita.
+
+## Aviso de logro
+
+Cuando el jugador gana un logro, el juego se detiene y sale al centro una ficha de expediente con el nombre, la frase y un sello de «DESBLOQUEADO». Sale en el momento en que se gana y se cierra con Enter, con clic o sola a los 4 segundos. El detalle está en [08-logros.md](08-logros.md).
 
 ## Pantalla del final
 
-Al llegar a un final sale su imagen, su nombre y el texto de cierre. Si es la primera vez que se ve, avisa que se desbloqueó. Después regresa al menú.
+Al llegar a un final sale su imagen, su nombre y el texto de cierre. Si es la primera vez que se ve, sale la ficha de logro desbloqueado. Después regresa al menú.
 
 ## Tamaño de la ventana
 

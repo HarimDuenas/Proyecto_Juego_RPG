@@ -54,7 +54,7 @@ Cada escena es un bloque como este dentro del JSON de su capítulo. El formato e
 - `requiere` hace que la opción solo aparezca si el jugador cumple lo que pide. Acepta cuatro cosas, todas opcionales: `min` (estadística de ese número o más), `max` (de ese número o menos), `marcas` (banderas que debe tener) y `sin_marcas` (banderas que no debe tener). Por ejemplo: `{ "min": { "humanidad": 60 }, "max": { "rastro": 40 }, "marcas": ["deckard_confia"] }`.
 - Una escena continúa de una sola forma: con `opciones`, con `ir_a` si solo avanza, o con `final` si ahí termina la partida.
 - Cada archivo de capítulo lleva arriba su `titulo`, el `inicio` (el `id` de su primera escena) y la lista de `escenas`.
-- `marca` deja una bandera. Solo la usan las decisiones clave.
+- `marca` deja una bandera. La usan las decisiones clave y también las opciones que cuentan para un logro. Ver [08-logros.md](08-logros.md).
 - `ir_a` dice a qué escena se pasa.
 - Para pasar al siguiente capítulo, el `ir_a` lleva el nombre del capítulo: `"ir_a": "capitulo_1"`. El juego entra por la escena que ese capítulo tenga como `inicio`. Así nadie necesita saber los `id` del archivo del otro. Si el capítulo todavía no está escrito, el juego muestra «Continuará».
 - En una escena con opciones, al menos una va sin `requiere`. Si todas piden algo, el jugador podría quedarse sin ninguna.
@@ -95,20 +95,21 @@ Lo que más tiempo se lleva es escribir los capítulos: del 19 al 25 hay que esc
 
 ## Reparto
 
-**Propuesta**, falta que Edson diga si le acomoda.
+Así quedó repartido.
 
 | | Enrique | Edson |
 |---|---|---|
-| Código | Motor: leer la historia, estadísticas, banderas, guardado y validador. Menú, ranuras, pausa y cinemática | Pantalla de finales desbloqueados y pantalla del final |
+| Código | Motor: leer la historia, estadísticas, banderas, guardado y validador. Menú, ranuras, pausa, logros con su aviso y cinemática | Pantalla de Logros y pantalla del final |
 | Historia | Prólogo y capítulos 1 a 3. Son 150 decisiones | Capítulos 4 a 6. Son 130 decisiones |
 | Juntos | Capítulo 7 y todos los finales | |
+| Logros | Escribe las condiciones en `logros.json` | Pone la `marca` en las opciones de sus capítulos que cuentan para un logro |
 | Assets | Los genera todos | Avisa si a sus capítulos les falta alguno |
 | Pruebas | Corre el validador antes de cada Pull Request | Juega cada capítulo terminado y anota lo que no se entiende o se rompe |
 | GitHub | Trabaja en sus ramas, abre Pull Request y aprueba los de Edson | Trabaja en sus ramas, abre Pull Request y aprueba los de Enrique |
 
 El motor va primero porque sin él no se puede probar nada de lo demás. Por eso la fase 1 la hace una sola persona y es corta.
 
-Enrique trabaja con Claude y Edson no, así que el código quedó cargado del lado de Enrique. A Edson le tocan dos pantallas, que son código corto y separado del resto, y sus capítulos, que se escriben en JSON sin tocar el motor. Si a Edson le sobra tiempo, toma también la pausa.
+Enrique trabaja con Claude y Edson no, así que el código quedó cargado del lado de Enrique. A Edson le tocan dos pantallas, que son código corto y separado del resto, y sus capítulos, que se escriben en JSON sin tocar el motor.
 
 ## Cómo usamos GitHub
 
