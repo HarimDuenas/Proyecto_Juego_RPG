@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 
 from juego import config
 from juego.historia import ErrorDeHistoria, Requisito, cargar_historia
+from juego.logros import cargar_logros
 
 
 @dataclass
@@ -30,6 +31,8 @@ class Informe:
     avisos: list = field(default_factory=list)       # normales mientras falten capítulos
     decisiones: dict = field(default_factory=dict)   # capítulo -> cuántas decisiones tiene
     finales: list = field(default_factory=list)      # finales que ya existen en la historia
+    logros: int = 0                                  # logros definidos en logros.json
+    logros_listos: int = 0                           # los que ya se pueden desbloquear
 
     @property
     def total_decisiones(self):
@@ -40,8 +43,8 @@ class Informe:
         return not self.errores
 
 
-def revisar(historia):
-    """Revisa una historia ya cargada y devuelve un Informe."""
+def revisar(historia, logros=()):
+    """Revisa una historia ya cargada, y sus logros, y devuelve un Informe."""
     informe = Informe()
     informe.decisiones = {capitulo: 0 for capitulo in historia.capitulos}
     for escena in historia.escenas.values():
@@ -55,6 +58,7 @@ def revisar(historia):
     _revisar_largos(historia, informe)
     _revisar_escenas_sueltas(historia, informe)
     _revisar_entradas(historia, informe)
+    _revisar_logros(historia, logros, informe)
     return informe
 
 
@@ -168,6 +172,77 @@ def _revisar_entradas(historia, informe):
             )
 
 
+def _revisar_logros(historia, logros, informe):
+    """Los logros piden cosas que existen en la historia.
+
+    Lo que todavía no existe porque falta escribir un capítulo sale como
+    aviso; lo que no puede existir nunca, como error.
+    """
+    informe.logros = len(logros)
+    if not logros:
+        return
+    marcas_de_la_historia = {
+        opcion.marca
+        for escena in historia.escenas.values()
+        for opcion in escena.opciones
+        if opcion.marca
+    }
+    prefijos_sin_escribir = tuple(
+        prefijo for capitulo, prefijo in config.PREFIJOS.items() if capitulo not in historia.capitulos
+    )
+
+    sin_condicion = 0
+    finales_sin_escribir = 0
+    marcas_que_faltan = set()
+    for logro in logros:
+        donde = f"logros.json, logro '{logro.id}'"
+        listo = not logro.pendiente
+        if logro.pendiente:
+            sin_condicion += 1
+        if logro.es_de_final and logro.final not in informe.finales:
+            finales_sin_escribir += 1
+            listo = False
+        for escena in logro.en:
+            if escena in historia.escenas:
+                continue
+            listo = False
+            if escena.startswith(prefijos_sin_escribir) and prefijos_sin_escribir:
+                informe.avisos.append(f"{donde}: se revisa en '{escena}', de un capítulo sin escribir.")
+            else:
+                informe.errores.append(f"{donde}: se revisa en '{escena}', que no existe.")
+        faltan = set(logro.requiere.marcas + logro.requiere.sin_marcas) - marcas_de_la_historia
+        if faltan:
+            marcas_que_faltan |= faltan
+            listo = False
+        if listo and not logro.todos_los_finales:
+            informe.logros_listos += 1
+
+    # El de «todos los finales» solo está listo cuando ya existen todos.
+    if not finales_sin_escribir:
+        informe.logros_listos += sum(1 for logro in logros if logro.todos_los_finales)
+
+    if sin_condicion:
+        informe.avisos.append(f"logros.json: {sin_condicion} logros todavía no tienen condición.")
+    if finales_sin_escribir:
+        informe.avisos.append(
+            f"logros.json: {finales_sin_escribir} logros son de finales que todavía no están escritos."
+        )
+    if marcas_que_faltan:
+        informe.avisos.append(
+            "logros.json: ninguna opción deja todavía estas marcas: "
+            + ", ".join(sorted(marcas_que_faltan)) + "."
+        )
+
+    # Un final de la historia sin logro casi siempre es un nombre mal escrito.
+    finales_con_logro = {logro.final for logro in logros if logro.es_de_final}
+    if finales_con_logro:
+        for final in informe.finales:
+            if final not in finales_con_logro:
+                informe.errores.append(
+                    f"El final '{final}' sale en la historia pero no tiene logro en logros.json."
+                )
+
+
 def texto_del_informe(informe):
     """Arma el texto que se imprime en la terminal."""
     lineas = ["Decisiones por capítulo"]
@@ -187,6 +262,8 @@ def texto_del_informe(informe):
         lineas.append(f"Finales en la historia ({len(informe.finales)}): {', '.join(informe.finales)}")
     else:
         lineas.append("Finales en la historia: ninguno todavía")
+    if informe.logros:
+        lineas.append(f"Logros: {informe.logros_listos} listos de {informe.logros}")
 
     if informe.avisos:
         lineas.append("")
@@ -206,10 +283,11 @@ def main():
     """Revisa la historia real. Devuelve 0 si está bien y 1 si hay errores."""
     try:
         historia = cargar_historia()
+        logros = cargar_logros()
     except ErrorDeHistoria as error:
         print(f"No se pudo leer la historia: {error}")
         return 1
-    informe = revisar(historia)
+    informe = revisar(historia, logros)
     print(texto_del_informe(informe))
     return 0 if informe.sin_errores else 1
 

@@ -4,6 +4,7 @@ import pytest
 
 from juego import config, validador
 from juego.historia import ErrorDeHistoria, cargar_historia
+from juego.logros import cargar_logros
 from juego.validador import revisar, texto_del_informe
 from tests.conftest import (
     CAPITULO_DE_PRUEBA,
@@ -11,6 +12,7 @@ from tests.conftest import (
     escribir_capitulo,
     prologo_que_continua,
 )
+from tests.test_logros import LOGROS_DE_PRUEBA, escribir_logros
 
 
 def _revisar_prologo(tmp_path, cambio):
@@ -131,5 +133,48 @@ def test_la_historia_real_no_tiene_errores():
         if "No hay ningún capítulo" in str(error):
             pytest.skip("Todavía no hay capítulos escritos.")
         raise
-    informe = revisar(historia)
-    assert informe.errores == [], "\n".join(informe.errores)
+    informe = revisar(historia, cargar_logros())
+    assert informe.errores == [],"\n".join(informe.errores)
+
+
+def _logros(carpeta, lista):
+    escribir_logros(carpeta, lista)
+    return cargar_logros(carpeta)
+
+
+def test_los_logros_bien_armados_no_dan_errores(carpeta_historia, historia):
+    informe = revisar(historia, _logros(carpeta_historia, LOGROS_DE_PRUEBA))
+    assert informe.errores == []
+    assert informe.logros == 5
+    # El pendiente no cuenta como listo.
+    assert informe.logros_listos == 4
+    assert any("1 logros todavía no tienen condición" in aviso for aviso in informe.avisos)
+    assert "Logros: 4 listos de 5" in texto_del_informe(informe)
+
+
+def test_un_logro_que_se_revisa_en_una_escena_que_no_existe_es_error(carpeta_historia, historia):
+    lista = [{"id": "x", "nombre": "X", "descripcion": "x", "en": "p_99"}]
+    informe = revisar(historia, _logros(carpeta_historia, lista))
+    assert any("'p_99', que no existe" in error for error in informe.errores)
+
+
+def test_un_logro_de_un_capitulo_sin_escribir_es_aviso(carpeta_historia, historia):
+    lista = [{"id": "x", "nombre": "X", "descripcion": "x", "en": "c4_10"}]
+    informe = revisar(historia, _logros(carpeta_historia, lista))
+    assert informe.errores == []
+    assert any("capítulo sin escribir" in aviso for aviso in informe.avisos)
+    assert informe.logros_listos == 0
+
+
+def test_avisa_de_las_marcas_que_nadie_deja(carpeta_historia, historia):
+    lista = [{"id": "x", "nombre": "X", "descripcion": "x", "requiere": {"marcas": ["jugo_arcade"]}}]
+    informe = revisar(historia, _logros(carpeta_historia, lista))
+    assert informe.errores == []
+    assert any("jugo_arcade" in aviso for aviso in informe.avisos)
+
+
+def test_un_final_sin_logro_es_error(carpeta_historia, historia):
+    lista = [{"id": "x", "nombre": "X", "descripcion": "x", "final": "la_nieve"}]
+    informe = revisar(historia, _logros(carpeta_historia, lista))
+    assert any("'final_de_prueba' sale en la historia pero no tiene logro" in e for e in informe.errores)
+    assert any("1 logros son de finales que todavía no están escritos" in a for a in informe.avisos)

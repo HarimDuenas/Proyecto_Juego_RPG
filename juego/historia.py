@@ -179,7 +179,21 @@ def _leer_opcion(datos, donde):
     efectos = datos.get("efectos", {})
     _revisar_estadisticas(efectos, f"{donde}, efectos")
 
-    requiere = datos.get("requiere", {})
+    return Opcion(
+        texto=datos["texto"],
+        ir_a=datos["ir_a"],
+        efectos=dict(efectos),
+        requiere=leer_requisito(datos.get("requiere", {}), donde),
+        marca=datos.get("marca"),
+    )
+
+
+def leer_requisito(requiere, donde):
+    """Convierte un 'requiere' del JSON en un Requisito.
+
+    Lo usan las opciones de la historia y también los logros, que piden las
+    cosas con el mismo formato.
+    """
     desconocidos = set(requiere) - {"min", "max", "marcas", "sin_marcas"}
     if desconocidos:
         raise ErrorDeHistoria(
@@ -188,18 +202,11 @@ def _leer_opcion(datos, donde):
         )
     _revisar_estadisticas(requiere.get("min", {}), f"{donde}, requiere.min")
     _revisar_estadisticas(requiere.get("max", {}), f"{donde}, requiere.max")
-
-    return Opcion(
-        texto=datos["texto"],
-        ir_a=datos["ir_a"],
-        efectos=dict(efectos),
-        requiere=Requisito(
-            minimos=dict(requiere.get("min", {})),
-            maximos=dict(requiere.get("max", {})),
-            marcas=tuple(requiere.get("marcas", [])),
-            sin_marcas=tuple(requiere.get("sin_marcas", [])),
-        ),
-        marca=datos.get("marca"),
+    return Requisito(
+        minimos=dict(requiere.get("min", {})),
+        maximos=dict(requiere.get("max", {})),
+        marcas=tuple(requiere.get("marcas", [])),
+        sin_marcas=tuple(requiere.get("sin_marcas", [])),
     )
 
 
