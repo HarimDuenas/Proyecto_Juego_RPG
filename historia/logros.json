@@ -23,7 +23,8 @@
       "id": "ni_una_palabra",
       "nombre": "Ni una palabra",
       "descripcion": "Saliste de Wallace Corporation sin que Luv supiera qué buscabas.",
-      "pendiente": true
+      "en": "c2_s19",
+      "requiere": { "marcas": ["oculto_a_luv"], "max": { "rastro": 4 } }
     },
     {
       "id": "donde_lo_recordaba",
