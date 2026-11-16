@@ -50,7 +50,7 @@ Es la pantalla de la historia, tipo novela visual:
 
 - Fondo del lugar donde pasa la escena.
 - El personaje que habla, de la cintura para arriba.
-- Caja de texto abajo con el nombre de quien habla.
+- Caja de texto abajo, de 3 renglones. El nombre de quien habla va en una pestaña encima de la caja; si es narración, la pestaña no sale.
 - Las opciones aparecen como botones cuando hay una decisión. Son de dos a cuatro.
 - Las cinco estadísticas se ven en una barra chica arriba. **Por confirmar:** si se muestran siempre o solo en la pausa, para que el jugador no decida mirando los números.
 

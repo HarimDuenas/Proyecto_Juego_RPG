@@ -75,7 +75,7 @@ La misma imagen se usa en la pantalla del final y, reducida, en la tarjeta de la
 |---|---|---|
 | `menu_fondo` | 1280 × 720 | Fondo del menú principal |
 | `logo` | 800 × 300 | Título del juego, fondo transparente. Esperar a que se confirme el título |
-| `caja_texto` | 1200 × 220 | Caja donde sale el diálogo |
+| `caja_texto` | 1200 × 132 | Caja donde sale el diálogo. El nombre de quien habla va aparte, en una pestaña que dibuja el juego |
 | `boton` y `boton_activo` | 500 × 60 | Botón normal y con el cursor encima |
 | `icono_humanidad`, `icono_lealtad`, `icono_desviacion`, `icono_pistas`, `icono_rastro` | 48 × 48 | Un ícono por estadística |
 

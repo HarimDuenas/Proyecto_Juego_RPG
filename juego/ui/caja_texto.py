@@ -1,4 +1,8 @@
-"""La caja de abajo donde sale el texto de la escena, letra por letra."""
+"""La caja de abajo donde sale el texto de la escena, letra por letra.
+
+El nombre de quien habla va en una pestaña encima de la caja, para que no le
+quite renglones al texto. Si la escena es narración, la pestaña no sale.
+"""
 
 import pygame
 
@@ -7,15 +11,22 @@ from juego.ui.texto import partir_en_lineas
 
 LETRAS_POR_SEGUNDO = 55
 MARGEN = 28
-ALTO_RENGLON = 32
+
+# De estos números sale cuánto texto cabe en una escena. Si se cambian, hay
+# que revisar MAX_LETRAS_TEXTO en config.py y correr las pruebas: una de ellas
+# comprueba que todos los textos de la historia siguen cabiendo.
+RENGLONES = 3
+ALTO_RENGLON = 30
+TAMANO_LETRA = 23
+ALTO = 132
+ALTO_PESTANA = 38
 
 
 class CajaTexto:
     def __init__(self):
-        # Mismo tamaño que el asset caja_texto de docs/05-assets.md.
-        self.rect = pygame.Rect(40, config.ALTO - 240, 1200, 220)
-        self.fuente = recursos.fuente(24)
-        self.fuente_nombre = recursos.fuente(24, negrita=True)
+        self.rect = pygame.Rect(40, config.ALTO - ALTO - 20, 1200, ALTO)
+        self.fuente = recursos.fuente(TAMANO_LETRA)
+        self.fuente_nombre = recursos.fuente(TAMANO_LETRA, negrita=True)
         self.habla = None
         self.lineas = []
         self._total = 0       # letras que tiene el texto completo
@@ -26,10 +37,19 @@ class CajaTexto:
         pygame.draw.rect(self._panel, config.COLOR_TEXTO_SUAVE, self._panel.get_rect(), width=1)
         pygame.draw.line(self._panel, config.COLOR_ACENTO, (0, 0), (self.rect.width, 0), width=3)
 
+    @property
+    def tope(self):
+        """Hasta dónde llega la caja hacia arriba, contando la pestaña del nombre."""
+        return self.rect.top - ALTO_PESTANA
+
+    def partir(self, texto):
+        """Devuelve el texto partido en los renglones que ocuparía en la caja."""
+        return partir_en_lineas(texto, self.fuente, self.rect.width - 2 * MARGEN)
+
     def mostrar(self, texto, habla=None):
         """Empieza a escribir un texto nuevo. habla es el nombre de quien lo dice."""
         self.habla = habla
-        self.lineas = partir_en_lineas(texto, self.fuente, self.rect.width - 2 * MARGEN)
+        self.lineas = self.partir(texto)
         self._total = sum(len(linea) for linea in self.lineas)
         self._letras = 0.0
 
@@ -49,14 +69,11 @@ class CajaTexto:
     def dibujar(self, superficie, flecha=False):
         """Dibuja la caja. flecha=True pinta la señal de 'presiona para seguir'."""
         superficie.blit(self._panel, self.rect)
-        x = self.rect.x + MARGEN
-        y = self.rect.y + 18
-
         if self.habla:
-            nombre = self.fuente_nombre.render(self.habla, True, config.COLOR_ACENTO)
-            superficie.blit(nombre, (x, y))
-        y += 38
+            self._dibujar_pestana(superficie)
 
+        x = self.rect.x + MARGEN
+        y = self.rect.y + 16
         faltan = int(self._letras)
         for linea in self.lineas:
             if faltan <= 0:
@@ -69,9 +86,21 @@ class CajaTexto:
 
         if flecha and self.completa:
             punta_x = self.rect.right - MARGEN
-            punta_y = self.rect.bottom - 22
+            punta_y = self.rect.bottom - 16
             pygame.draw.polygon(
                 superficie,
                 config.COLOR_ACENTO,
                 [(punta_x - 16, punta_y - 10), (punta_x, punta_y - 10), (punta_x - 8, punta_y)],
             )
+
+    def _dibujar_pestana(self, superficie):
+        """La pestaña con el nombre de quien habla, pegada arriba de la caja."""
+        nombre = self.fuente_nombre.render(self.habla, True, config.COLOR_ACENTO)
+        pestana = pygame.Rect(
+            self.rect.x, self.tope, nombre.get_width() + 2 * MARGEN, ALTO_PESTANA
+        )
+        fondo = pygame.Surface(pestana.size, pygame.SRCALPHA)
+        fondo.fill((*config.COLOR_FONDO, 240))
+        superficie.blit(fondo, pestana)
+        pygame.draw.line(superficie, config.COLOR_ACENTO, pestana.topleft, pestana.topright, width=3)
+        superficie.blit(nombre, (pestana.x + MARGEN, pestana.y + 6))

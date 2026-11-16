@@ -55,7 +55,7 @@ def test_cuenta_las_decisiones_y_los_finales(historia):
             "todas sus opciones tienen 'requiere'",
         ),
         # Un texto que no cabe en la caja.
-        (lambda d: d["escenas"][0].update({"texto": "a" * 381}), "tiene 381 letras y caben 380"),
+        (lambda d: d["escenas"][0].update({"texto": "a" * 301}), "tiene 301 letras y caben 300"),
         # Una opción que no cabe en su botón.
         (lambda d: d["escenas"][1]["opciones"][0].update({"texto": "b" * 111}), "tiene 111 letras y caben 110"),
         # Un id que no empieza con el prefijo de su capítulo.

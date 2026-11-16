@@ -74,9 +74,9 @@ DECISIONES_PLANEADAS = {
 MINIMO_DE_DECISIONES = 300
 
 # Cuántas letras caben en pantalla. Un texto de escena más largo se sale de la
-# caja de texto (son unos 4 renglones) y una opción más larga no cabe en su
+# caja de texto (son 3 renglones) y una opción más larga no cabe en su
 # botón (son 2 renglones). El validador lo revisa.
-MAX_LETRAS_TEXTO = 380
+MAX_LETRAS_TEXTO = 300
 MAX_LETRAS_OPCION = 110
 
 # Colores base de la interfaz, en RGB.
