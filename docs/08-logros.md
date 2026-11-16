@@ -17,7 +17,7 @@ Los dos del prólogo ya funcionan. Los demás están **pendientes**: tienen nomb
 | # | Nombre | Cómo se gana | Capítulo | Estado |
 |---|---|---|---|---|
 | 1 | Hay para dos | Preguntar por el ajo, preguntar qué vio Sapper y apagar la estufa | Prólogo | Listo |
-| 2 | Sin novedad | Terminar el prólogo con `lealtad` de 78 o más | Prólogo | Listo |
+| 2 | Sin novedad | Terminar el prólogo con `lealtad` de 62 o más | Prólogo | Listo |
 | 3 | Última ficha | Jugar en la arcade las dos veces que L está en su departamento | 1 y 4 | Pendiente |
 | 4 | Ni una palabra | Ocultarle todo a Luv y salir de Wallace con `rastro` bajo | 2 | Pendiente |
 | 5 | Donde lo recordaba | Encontrar el caballo sin pedirle ayuda a Mister Cotton | 3 | Pendiente |
@@ -29,6 +29,17 @@ Los dos del prólogo ya funcionan. Los demás están **pendientes**: tienen nomb
 | 11 a 22 | Los 12 finales | Terminar la partida con ese final. Ver [03-finales.md](03-finales.md) | 7 | Esperan a que se escriban los finales |
 
 El logro 8 se llama «Dime Louis» y no «Louis» porque ya hay un final con ese nombre.
+
+### Marcas que ya dejan los capítulos escritos
+
+Varios logros pendientes se completan entre dos o tres capítulos. Estas son las marcas que ya existen, para que el capítulo que siga use el mismo patrón de nombre:
+
+| Logro | Marca | Dónde se deja |
+|---|---|---|
+| Última ficha | `jugo_arcade_cap1` | Capítulo 1, en el departamento: al jugar solo o al jugar con Joi |
+| Dime Louis | `acepto_louis_cap1` | Capítulo 1, en el departamento: al aceptar el nombre que propone Joi |
+
+Las que faltan llevarían el mismo nombre con su capítulo: `jugo_arcade_cap4`, `acepto_louis_cap4` y `acepto_louis_cap6`. Cuando existan las tres de «Dime Louis» y las dos de «Última ficha», se cambia el `pendiente` de cada logro por su `requiere`.
 
 ## La ficha
 
@@ -64,7 +75,7 @@ Si además lleva `en`, solo se revisa al llegar a esa escena. Sirve para los log
   "nombre": "Sin novedad",
   "descripcion": "Retiraste a Sapper Morton sin salirte del protocolo.",
   "en": "p_28",
-  "requiere": { "min": { "lealtad": 78 } }
+  "requiere": { "min": { "lealtad": 62 } }
 }
 ```
 

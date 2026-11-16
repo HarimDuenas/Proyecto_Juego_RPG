@@ -1,0 +1,1476 @@
+{
+  "titulo": "Capítulo 1. El hueso",
+  "inicio": "c1_m01",
+  "escenas": [
+    {
+      "id": "c1_m01",
+      "fondo": "morgue",
+      "texto": "La morgue de la comisaría está en el sótano. El baúl llegó contigo y ya está abierto sobre la mesa de acero. El forense de turno saca los huesos uno por uno y los acomoda sin prisa.",
+      "ir_a": "c1_m02"
+    },
+    {
+      "id": "c1_m02",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Mujer. Unos treinta años cuando murió. Lleva enterrada casi lo mismo.",
+      "ir_a": "c1_m03"
+    },
+    {
+      "id": "c1_m03",
+      "fondo": "morgue",
+      "texto": "El forense trabaja sin voltear a verte. El reporte tarda una hora; podrías esperarlo arriba.",
+      "opciones": [
+        {
+          "texto": "Quedarte a ver la revisión",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c1_m04a"
+        },
+        {
+          "texto": "Pedirle que te avise cuando termine",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c1_m04b"
+        }
+      ]
+    },
+    {
+      "id": "c1_m04a",
+      "fondo": "morgue",
+      "texto": "Te quedas junto a la mesa. Nadie te ofrece una silla y no la pides.",
+      "ir_a": "c1_m05"
+    },
+    {
+      "id": "c1_m04b",
+      "fondo": "morgue",
+      "texto": "Subes por un café que no te vas a tomar. A los diez minutos suena el intercomunicador: «Baje. Tiene que ver esto.»",
+      "ir_a": "c1_m05"
+    },
+    {
+      "id": "c1_m05",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Mire la pelvis. Esta fractura no es de un golpe. Es de un parto que salió mal: le hicieron una cesárea de emergencia y no la aguantó.",
+      "ir_a": "c1_m06"
+    },
+    {
+      "id": "c1_m06",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Y alguien la enterró con cuidado. Limpió los huesos, los acomodó. Eso no lo hace quien quiere esconder un cuerpo.",
+      "opciones": [
+        {
+          "texto": "Preguntarle quién entierra así",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_m07a"
+        },
+        {
+          "texto": "Pedirle la causa de muerte para el reporte",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_m07b"
+        },
+        {
+          "texto": "Revisar tú mismo el baúl",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c1_m07c"
+        }
+      ]
+    },
+    {
+      "id": "c1_m07a",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Alguien que la quería. Yo nada más veo huesos, pero eso se nota.",
+      "ir_a": "c1_m08"
+    },
+    {
+      "id": "c1_m07b",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Hemorragia en el parto. Lo demás son suposiciones, y esas no las firmo.",
+      "ir_a": "c1_m08"
+    },
+    {
+      "id": "c1_m07c",
+      "fondo": "morgue",
+      "texto": "En el fondo del baúl hay un mechón de cabello amarrado con hilo. Alguien lo guardó aparte, envuelto, para que no se perdiera.",
+      "ir_a": "c1_m08"
+    },
+    {
+      "id": "c1_m08",
+      "fondo": "morgue",
+      "texto": "Uno de los huesos largos tiene una marca demasiado recta para ser un rasguño.",
+      "opciones": [
+        {
+          "texto": "Acercar el microscopio",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c1_m09"
+        },
+        {
+          "texto": "Señalársela al forense",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c1_m09"
+        }
+      ]
+    },
+    {
+      "id": "c1_m09",
+      "fondo": "morgue",
+      "texto": "Bajo el lente la marca se vuelve una fila de letras y números grabados en el hueso. Es un número de serie.",
+      "ir_a": "c1_m10"
+    },
+    {
+      "id": "c1_m10",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Eso no puede ser. Esos números se los ponen a ustedes.",
+      "ir_a": "c1_m11"
+    },
+    {
+      "id": "c1_m11",
+      "fondo": "morgue",
+      "texto": "Era una replicante. Y una replicante no puede tener hijos. Es lo primero que aprendes de ti mismo, aunque nadie te lo diga con esas palabras.",
+      "opciones": [
+        {
+          "texto": "«Entonces lo del parto es un error.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_m12a"
+        },
+        {
+          "texto": "«Entonces alguien nació de una de nosotros.»",
+          "efectos": { "humanidad": 2, "lealtad": -2, "desviacion": 1 },
+          "ir_a": "c1_m12b"
+        },
+        {
+          "texto": "No decir nada y seguir mirando el número",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c1_m12c"
+        },
+        {
+          "texto": "«Morton dijo que había visto nacer algo.»",
+          "requiere": { "marcas": ["escucho_a_sapper"] },
+          "efectos": { "pistas": 2 },
+          "ir_a": "c1_m12d"
+        }
+      ]
+    },
+    {
+      "id": "c1_m12a",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Ojalá. Lo revisé tres veces.",
+      "ir_a": "c1_m13"
+    },
+    {
+      "id": "c1_m12b",
+      "fondo": "morgue",
+      "texto": "El forense te mira a la cara por primera vez en toda la tarde. «Yo no dije eso. Lo dijo usted.»",
+      "ir_a": "c1_m13"
+    },
+    {
+      "id": "c1_m12c",
+      "fondo": "morgue",
+      "texto": "El número sigue ahí, igual de claro. No cambia por más que lo mires.",
+      "ir_a": "c1_m13"
+    },
+    {
+      "id": "c1_m12d",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Pues aquí está lo que vio.",
+      "ir_a": "c1_m13"
+    },
+    {
+      "id": "c1_m13",
+      "fondo": "morgue",
+      "texto": "El número se puede buscar. La terminal de la morgue entra a los archivos de Wallace Corporation, pero cada consulta queda registrada allá.",
+      "opciones": [
+        {
+          "texto": "Buscar el número ahora",
+          "efectos": { "pistas": 2, "rastro": 4 },
+          "ir_a": "c1_m14a"
+        },
+        {
+          "texto": "Copiarlo a mano y no consultar nada todavía",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c1_m14b"
+        }
+      ]
+    },
+    {
+      "id": "c1_m14a",
+      "fondo": "morgue",
+      "texto": "La terminal tarda. Regresa una sola línea: registro dañado, anterior al Apagón. Del otro lado, alguien acaba de enterarse de que la policía preguntó por ese número.",
+      "ir_a": "c1_m15"
+    },
+    {
+      "id": "c1_m14b",
+      "fondo": "morgue",
+      "texto": "Lo copias en tu libreta, con tu letra. El papel no le avisa a nadie.",
+      "ir_a": "c1_m15"
+    },
+    {
+      "id": "c1_m15",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "¿Qué pongo en el reporte? Si escribo «parto», esto llega hasta arriba en diez minutos.",
+      "opciones": [
+        {
+          "texto": "«Ponga lo que encontró.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_m16"
+        },
+        {
+          "texto": "«Espere a que yo hable con la teniente.»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c1_m16"
+        },
+        {
+          "texto": "«Ponga causa indeterminada, por ahora.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 2 },
+          "ir_a": "c1_m16"
+        }
+      ]
+    },
+    {
+      "id": "c1_m16",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "texto": "No hace falta decidir más. La teniente Joshi baja sin que nadie la llame; alguien ya le avisó.",
+      "ir_a": "c1_m17"
+    },
+    {
+      "id": "c1_m17",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Dime que no es lo que me dijeron.",
+      "opciones": [
+        {
+          "texto": "Explicárselo todo, en orden",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_m18a"
+        },
+        {
+          "texto": "Enseñarle el número y dejar que lo lea",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_m18b"
+        }
+      ]
+    },
+    {
+      "id": "c1_m18a",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "texto": "Se lo explicas como un reporte: el baúl, la fractura, el número. Ella no te interrumpe ni una vez.",
+      "ir_a": "c1_m19"
+    },
+    {
+      "id": "c1_m18b",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "texto": "Le pasas el microscopio. Lee el número dos veces y se endereza despacio.",
+      "ir_a": "c1_m19"
+    },
+    {
+      "id": "c1_m19",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "¿Quién más lo sabe?",
+      "opciones": [
+        {
+          "texto": "«El forense y yo.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c1_m20"
+        },
+        {
+          "texto": "«Los que sacaron el baúl vieron los huesos. El número, no.»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c1_m20"
+        }
+      ]
+    },
+    {
+      "id": "c1_m20",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Esto no sale de este cuarto. Ninguno de los dos vio nada hasta que yo diga.",
+      "ir_a": "c1_m21"
+    },
+    {
+      "id": "c1_m21",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "¿Y tú qué piensas de todo esto?",
+      "opciones": [
+        {
+          "texto": "«Que es imposible, y aquí está.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_m22"
+        },
+        {
+          "texto": "«No me toca pensar en esto.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_m22"
+        },
+        {
+          "texto": "«Que alguien la cuidó mucho.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c1_m22"
+        }
+      ]
+    },
+    {
+      "id": "c1_m22",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "A mi oficina. Ahora.",
+      "ir_a": "c1_m23"
+    },
+    {
+      "id": "c1_m23",
+      "fondo": "morgue",
+      "texto": "Joshi sube primero. Los huesos se quedan sobre la mesa, bajo la luz.",
+      "opciones": [
+        {
+          "texto": "Cubrirlos con la sábana antes de irte",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_m24"
+        },
+        {
+          "texto": "Tomar una imagen del número para el expediente",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c1_m24"
+        },
+        {
+          "texto": "Seguirla sin voltear",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_m24"
+        }
+      ]
+    },
+    {
+      "id": "c1_m24",
+      "fondo": "morgue",
+      "texto": "Subes las escaleras detrás de ella.",
+      "ir_a": "c1_o01"
+    },
+    {
+      "id": "c1_o01",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "La oficina de Joshi tiene una sola ventana y del otro lado siempre está lloviendo. Cierra la puerta ella misma.",
+      "ir_a": "c1_o02"
+    },
+    {
+      "id": "c1_o02",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "El mundo está parado sobre un muro. De un lado ellos, del otro ustedes. Si se sabe que una replicante tuvo un hijo, ese muro se cae.",
+      "ir_a": "c1_o03"
+    },
+    {
+      "id": "c1_o03",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Y cuando se caiga no va a haber guerra. Va a haber matanza. ¿Me entiendes?",
+      "opciones": [
+        {
+          "texto": "«Entiendo.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_o05"
+        },
+        {
+          "texto": "«¿Matanza de quién?»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c1_o04"
+        }
+      ]
+    },
+    {
+      "id": "c1_o04",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "De los dos lados. Empezando por el tuyo.",
+      "ir_a": "c1_o05"
+    },
+    {
+      "id": "c1_o05",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Ese hijo existe, o existió. Si está vivo tiene unos treinta años. Quiero que lo encuentres.",
+      "opciones": [
+        {
+          "texto": "Preguntar qué haces cuando lo encuentres",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c1_o06a"
+        },
+        {
+          "texto": "Esperar a que termine la orden",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c1_o06b"
+        }
+      ]
+    },
+    {
+      "id": "c1_o06a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Lo retiras. Como a cualquier otro.",
+      "ir_a": "c1_o07"
+    },
+    {
+      "id": "c1_o06b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Lo encuentras y lo retiras. Sin ruido.",
+      "ir_a": "c1_o07"
+    },
+    {
+      "id": "c1_o07",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Nunca has retirado a alguien que nació. Todos los que has retirado salieron de una fábrica, igual que tú. Joshi nota que tardas en contestar. «¿Algún problema?»",
+      "opciones": [
+        {
+          "texto": "«Ninguno.»",
+          "efectos": { "humanidad": -1, "lealtad": 2 },
+          "ir_a": "c1_o08a"
+        },
+        {
+          "texto": "«Nunca he retirado a alguien que nació.»",
+          "efectos": { "humanidad": 2, "lealtad": -2, "desviacion": 1 },
+          "ir_a": "c1_o08b"
+        },
+        {
+          "texto": "«No. Solo quiero saber qué estoy borrando antes de borrarlo.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "pistas": 1 },
+          "ir_a": "c1_o08d"
+        }
+      ]
+    },
+    {
+      "id": "c1_o08a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Bien. Por eso te lo encargo a ti.",
+      "ir_a": "c1_o09"
+    },
+    {
+      "id": "c1_o08b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "¿Y qué diferencia hay?",
+      "ir_a": "c1_o08c"
+    },
+    {
+      "id": "c1_o08c",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "L",
+      "texto": "No sé. Por eso lo digo.",
+      "ir_a": "c1_o09"
+    },
+    {
+      "id": "c1_o08d",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Vas a borrar un problema. Con eso te basta.",
+      "ir_a": "c1_o09"
+    },
+    {
+      "id": "c1_o09",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Empieza por aquí. El reporte de la morgue, el registro de la granja, lo que traiga tu escáner: bórralo todo. Esto no pasó.",
+      "opciones": [
+        {
+          "texto": "Borrar todo, como ordena",
+          "efectos": { "lealtad": 4 },
+          "ir_a": "c1_o10a"
+        },
+        {
+          "texto": "Borrar todo, menos una copia del número de serie",
+          "efectos": { "desviacion": 3, "pistas": 2 },
+          "marca": "guardo_evidencia",
+          "ir_a": "c1_o10b"
+        }
+      ]
+    },
+    {
+      "id": "c1_o10a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Lo borras ahí mismo, frente a ella. Son tres archivos. Tardan menos en desaparecer que en abrirse.",
+      "ir_a": "c1_o11"
+    },
+    {
+      "id": "c1_o10b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Borras los tres archivos frente a ella. La copia del número se queda en tu consola portátil, entre partidas guardadas. Ahí nadie revisa.",
+      "ir_a": "c1_o11"
+    },
+    {
+      "id": "c1_o11",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Antes de que te vayas. Cuéntame algo tuyo. Un recuerdo de cuando eras niño.",
+      "opciones": [
+        {
+          "texto": "Contarle el del caballo de madera",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c1_o12a"
+        },
+        {
+          "texto": "«No fui niño. Lo que tengo me lo pusieron.»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c1_o12b"
+        }
+      ]
+    },
+    {
+      "id": "c1_o12a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Se lo cuentas despacio, como quien lee algo que no escribió.",
+      "ir_a": "c1_o13"
+    },
+    {
+      "id": "c1_o12b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "No se lo cuentas. Pero el recuerdo llega solo, como siempre que alguien pregunta.",
+      "ir_a": "c1_o13"
+    },
+    {
+      "id": "c1_o13",
+      "fondo": "comisaria_oficina",
+      "texto": "Tienes un caballo de madera, chico, tallado a mano. Unos niños más grandes te lo quieren quitar. Corres por una nave llena de hornos apagados.",
+      "ir_a": "c1_o14"
+    },
+    {
+      "id": "c1_o14",
+      "fondo": "comisaria_oficina",
+      "texto": "Lo escondes dentro de un horno, entre la ceniza. Te alcanzan y te pegan entre todos. No dices dónde está.",
+      "ir_a": "c1_o15"
+    },
+    {
+      "id": "c1_o15",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Tienes prueba de línea base a las seis. Después de un día así, quiero verla limpia.",
+      "opciones": [
+        {
+          "texto": "«Va a salir limpia.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_o17"
+        },
+        {
+          "texto": "«Va a salir como salga.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c1_o16"
+        }
+      ]
+    },
+    {
+      "id": "c1_o16",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_enojada",
+      "habla": "Joshi",
+      "texto": "Esa respuesta ya es una desviación. Cuídate.",
+      "ir_a": "c1_o17"
+    },
+    {
+      "id": "c1_o17",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Falta saber por dónde empezar. Joshi espera, con las manos sobre el escritorio.",
+      "opciones": [
+        {
+          "texto": "Preguntarle por dónde quiere que empieces",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c1_o18a"
+        },
+        {
+          "texto": "Decirle por dónde vas a empezar",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c1_o18b"
+        }
+      ]
+    },
+    {
+      "id": "c1_o18a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Por donde empieza todo lo de ustedes. Wallace Corporation guarda lo que quedó de los archivos viejos. Mañana vas.",
+      "ir_a": "c1_o19"
+    },
+    {
+      "id": "c1_o18b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "L",
+      "texto": "Por el número de serie. Wallace Corporation guarda lo que quedó de los archivos de antes del Apagón.",
+      "ir_a": "c1_o18c"
+    },
+    {
+      "id": "c1_o18c",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Mañana. Hoy, la prueba.",
+      "ir_a": "c1_o19"
+    },
+    {
+      "id": "c1_o19",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Y de esto no hablas con nadie. Tampoco con esa cosa que tienes en tu casa.",
+      "opciones": [
+        {
+          "texto": "«Se llama Joi.»",
+          "efectos": { "humanidad": 2, "lealtad": -1 },
+          "ir_a": "c1_o20a"
+        },
+        {
+          "texto": "«Con nadie.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_o20b"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c1_o20c"
+        }
+      ]
+    },
+    {
+      "id": "c1_o20a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_enojada",
+      "habla": "Joshi",
+      "texto": "No me importa cómo se llame. Es un producto, y los productos guardan todo lo que oyen.",
+      "ir_a": "c1_o21"
+    },
+    {
+      "id": "c1_o20b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Eso espero.",
+      "ir_a": "c1_o21"
+    },
+    {
+      "id": "c1_o20c",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi deja pasar el silencio. Lo apunta en algún lado, sin escribirlo.",
+      "ir_a": "c1_o21"
+    },
+    {
+      "id": "c1_o21",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Ya tienes la mano en la puerta cuando ella dice tu letra. «L. No me hagas arrepentirme de habértelo dado a ti.»",
+      "opciones": [
+        {
+          "texto": "Asentir y salir",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_o23"
+        },
+        {
+          "texto": "«Teniente. ¿Y si el hijo no sabe lo que es?»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "pistas": 1 },
+          "ir_a": "c1_o22"
+        }
+      ]
+    },
+    {
+      "id": "c1_o22",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Entonces va a ser más fácil. Vete.",
+      "ir_a": "c1_o23"
+    },
+    {
+      "id": "c1_o23",
+      "fondo": "comisaria_oficina",
+      "texto": "Sales. En el pasillo nadie te mira, que es la forma en que aquí te miran.",
+      "ir_a": "c1_c01"
+    },
+    {
+      "id": "c1_c01",
+      "fondo": "calle_anuncios",
+      "texto": "De la comisaría al edificio de pruebas son seis cuadras. Llueve, como siempre, y los anuncios de cien metros de alto se reflejan en los charcos.",
+      "ir_a": "c1_c02"
+    },
+    {
+      "id": "c1_c02",
+      "fondo": "calle_anuncios",
+      "texto": "En la escalera de salida un agente te cierra el paso con el hombro. Lo hace todos los días, a la misma hora.",
+      "opciones": [
+        {
+          "texto": "Rodearlo sin decir nada",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_c03a"
+        },
+        {
+          "texto": "Quedarte quieto hasta que se quite",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_c03b"
+        },
+        {
+          "texto": "«Buenas noches.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_c03c"
+        }
+      ]
+    },
+    {
+      "id": "c1_c03a",
+      "fondo": "calle_anuncios",
+      "texto": "Lo rodeas. Oyes que se ríe con otro a tus espaldas.",
+      "ir_a": "c1_c04"
+    },
+    {
+      "id": "c1_c03b",
+      "fondo": "calle_anuncios",
+      "texto": "Tarda cuatro segundos en quitarse. Los cuentas.",
+      "ir_a": "c1_c04"
+    },
+    {
+      "id": "c1_c03c",
+      "fondo": "calle_anuncios",
+      "texto": "No contesta. Tampoco esperabas que lo hiciera.",
+      "ir_a": "c1_c04"
+    },
+    {
+      "id": "c1_c04",
+      "fondo": "calle_anuncios",
+      "texto": "Un anuncio de Joi cubre la fachada entera de un edificio. Es el mismo modelo que tienes en casa, del tamaño de una torre, diciéndole a toda la calle lo que cada quien quiere oír.",
+      "opciones": [
+        {
+          "texto": "Detenerte a verlo",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c1_c05a"
+        },
+        {
+          "texto": "Seguir caminando",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_c05b"
+        }
+      ]
+    },
+    {
+      "id": "c1_c05a",
+      "fondo": "calle_anuncios",
+      "texto": "La del anuncio te mira un segundo, como mira a todos. La tuya no mira así. O eso crees.",
+      "ir_a": "c1_c06"
+    },
+    {
+      "id": "c1_c05b",
+      "fondo": "calle_anuncios",
+      "texto": "No volteas. Sabes de memoria lo que dice.",
+      "ir_a": "c1_c06"
+    },
+    {
+      "id": "c1_c06",
+      "fondo": "calle_anuncios",
+      "texto": "En un puesto de cosas viejas hay una caja de cartuchos de antes del Apagón, mojándose bajo la lona rota.",
+      "opciones": [
+        {
+          "texto": "Comprar el que te falta",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_c07a"
+        },
+        {
+          "texto": "Decirle al vendedor que los tape",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_c07b"
+        },
+        {
+          "texto": "No detenerte: vas tarde",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_c07c"
+        }
+      ]
+    },
+    {
+      "id": "c1_c07a",
+      "fondo": "calle_anuncios",
+      "texto": "Está rayado, pero prende. Lo guardas en la chamarra, junto a la consola.",
+      "ir_a": "c1_c08"
+    },
+    {
+      "id": "c1_c07b",
+      "fondo": "calle_anuncios",
+      "texto": "El vendedor te ve la placa, luego la cara, y mueve la caja sin decir nada. Con eso basta.",
+      "ir_a": "c1_c08"
+    },
+    {
+      "id": "c1_c07c",
+      "fondo": "calle_anuncios",
+      "texto": "Los cartuchos se quedan ahí. Mañana ya no van a servir.",
+      "ir_a": "c1_c08"
+    },
+    {
+      "id": "c1_c08",
+      "fondo": "calle_anuncios",
+      "texto": "El edificio de pruebas. En la puerta alguien pintó una palabra para los de tu clase. Lleva semanas ahí y nadie la borra.",
+      "opciones": [
+        {
+          "texto": "Entrar sin leerla otra vez",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_c09"
+        },
+        {
+          "texto": "Leerla completa antes de entrar",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c1_c09"
+        }
+      ]
+    },
+    {
+      "id": "c1_c09",
+      "fondo": "calle_anuncios",
+      "texto": "Adentro todo es blanco. Te quitas la chamarra mojada y la dejas en el casillero.",
+      "ir_a": "c1_b01"
+    },
+    {
+      "id": "c1_b01",
+      "fondo": "comisaria_linea_base",
+      "texto": "El cuarto es blanco y no tiene sombras. Hay una silla atornillada al piso y una cámara a la altura de tus ojos. Te sientas.",
+      "ir_a": "c1_b02"
+    },
+    {
+      "id": "c1_b02",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Agente LS4-7.2. Recite su línea base.",
+      "ir_a": "c1_b03"
+    },
+    {
+      "id": "c1_b03",
+      "fondo": "comisaria_linea_base",
+      "habla": "L",
+      "texto": "Una línea recta sobre una hoja en blanco. Un punto sobre la línea. El punto no se mueve.",
+      "ir_a": "c1_b04"
+    },
+    {
+      "id": "c1_b04",
+      "fondo": "comisaria_linea_base",
+      "texto": "Ahora vienen las preguntas. Solo se contesta con la palabra que te piden, rápido y sin pensar. La cámara no mide lo que dices: mide cuánto tardas.",
+      "ir_a": "c1_b05"
+    },
+    {
+      "id": "c1_b05",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "¿Ha sostenido la mano de alguien que se estaba muriendo? Punto.",
+      "opciones": [
+        {
+          "texto": "«Punto.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_b07"
+        },
+        {
+          "texto": "Tardar un segundo de más. «Punto.»",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_b06"
+        },
+        {
+          "texto": "Acordarte de la cocina de Morton. «Punto.»",
+          "requiere": { "marcas": ["apago_estufa"] },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 2 },
+          "ir_a": "c1_b06"
+        }
+      ]
+    },
+    {
+      "id": "c1_b06",
+      "fondo": "comisaria_linea_base",
+      "texto": "La cámara hace un ruido muy bajo, como de lente que se ajusta.",
+      "ir_a": "c1_b07"
+    },
+    {
+      "id": "c1_b07",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "¿Sueña con que alguien lo llame por un nombre? Línea.",
+      "opciones": [
+        {
+          "texto": "«Línea.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_b09"
+        },
+        {
+          "texto": "«No tengo nombre. Línea.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c1_b08"
+        }
+      ]
+    },
+    {
+      "id": "c1_b08",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Conteste solo con la palabra.",
+      "ir_a": "c1_b09"
+    },
+    {
+      "id": "c1_b09",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "¿Qué siente cuando le dan una orden que no entiende? Hoja.",
+      "opciones": [
+        {
+          "texto": "«Hoja.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c1_b11"
+        },
+        {
+          "texto": "«Nada. Hoja.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_b10"
+        },
+        {
+          "texto": "Abrir la boca, cerrarla. «Hoja.»",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_b11"
+        }
+      ]
+    },
+    {
+      "id": "c1_b10",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Solo la palabra, agente.",
+      "ir_a": "c1_b11"
+    },
+    {
+      "id": "c1_b11",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "¿Tuvo usted infancia? En blanco.",
+      "opciones": [
+        {
+          "texto": "«En blanco.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_b13"
+        },
+        {
+          "texto": "Ver un caballo de madera, un instante. «En blanco.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 2 },
+          "ir_a": "c1_b12"
+        }
+      ]
+    },
+    {
+      "id": "c1_b12",
+      "fondo": "comisaria_linea_base",
+      "texto": "El recuerdo dura menos que un parpadeo. La cámara lo vio de todos modos.",
+      "ir_a": "c1_b13"
+    },
+    {
+      "id": "c1_b13",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Repita tres veces: el punto no se mueve.",
+      "opciones": [
+        {
+          "texto": "Repetirlo igual las tres veces",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c1_b14a"
+        },
+        {
+          "texto": "Repetirlo, y la tercera vez más bajo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c1_b14b"
+        }
+      ]
+    },
+    {
+      "id": "c1_b14a",
+      "fondo": "comisaria_linea_base",
+      "habla": "L",
+      "texto": "El punto no se mueve. El punto no se mueve. El punto no se mueve.",
+      "ir_a": "c1_b15"
+    },
+    {
+      "id": "c1_b14b",
+      "fondo": "comisaria_linea_base",
+      "habla": "L",
+      "texto": "El punto no se mueve. El punto no se mueve. El punto... no se mueve.",
+      "ir_a": "c1_b15"
+    },
+    {
+      "id": "c1_b15",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Última. ¿Hay algo del día de hoy que quiera reportar?",
+      "opciones": [
+        {
+          "texto": "«Nada que reportar.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_b16"
+        },
+        {
+          "texto": "«Fue un día largo.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c1_b16"
+        },
+        {
+          "texto": "Pensar en la copia que guardaste. «Nada.»",
+          "requiere": { "marcas": ["guardo_evidencia"] },
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_b16"
+        }
+      ]
+    },
+    {
+      "id": "c1_b16",
+      "fondo": "comisaria_linea_base",
+      "texto": "Del otro lado del vidrio alguien revisa números que tú no puedes ver. Pasan diez segundos.",
+      "ir_a": "c1_b17"
+    },
+    {
+      "id": "c1_b17",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Dentro de lo normal, LS4-7.2. Puede pasar por su bono.",
+      "opciones": [
+        {
+          "texto": "Recoger el bono",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c1_b18a"
+        },
+        {
+          "texto": "Irte sin recogerlo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c1_b18b"
+        },
+        {
+          "texto": "Preguntar cuánto te desviaste",
+          "efectos": { "desviacion": 1, "pistas": 1 },
+          "ir_a": "c1_b18c"
+        }
+      ]
+    },
+    {
+      "id": "c1_b18a",
+      "fondo": "comisaria_linea_base",
+      "texto": "El bono alcanza para una semana de comida o para un cartucho bueno. Ya sabes en qué se va a ir.",
+      "ir_a": "c1_b19"
+    },
+    {
+      "id": "c1_b18b",
+      "fondo": "comisaria_linea_base",
+      "texto": "Lo dejas en la ventanilla. Es la primera vez en años que no lo recoges, y eso también queda registrado.",
+      "ir_a": "c1_b19"
+    },
+    {
+      "id": "c1_b18c",
+      "fondo": "comisaria_linea_base",
+      "habla": "Examinador",
+      "texto": "Ese dato no se le informa al sujeto.",
+      "ir_a": "c1_b19"
+    },
+    {
+      "id": "c1_b19",
+      "fondo": "comisaria_linea_base",
+      "texto": "Pasaste. Hoy todavía eres lo que dicen que eres.",
+      "ir_a": "c1_d01"
+    },
+    {
+      "id": "c1_d01",
+      "fondo": "departamento_l",
+      "texto": "Tu departamento es un cuarto con cocina, en el piso catorce. En el pasillo alguien te grita algo desde una puerta entreabierta. Ya no volteas.",
+      "ir_a": "c1_d02"
+    },
+    {
+      "id": "c1_d02",
+      "fondo": "departamento_l",
+      "texto": "Adentro, los cartuchos están en su repisa, en orden. Contra la pared, la máquina arcade que sacaste de un basurero y arreglaste tú. Es lo único aquí que no te dio nadie.",
+      "ir_a": "c1_d03"
+    },
+    {
+      "id": "c1_d03",
+      "fondo": "departamento_l",
+      "texto": "Joi está apagada. Tienes unos minutos para ti antes de encenderla.",
+      "opciones": [
+        {
+          "texto": "Encender a Joi de una vez",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_d05"
+        },
+        {
+          "texto": "Jugar una partida en la arcade",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "marca": "jugo_arcade_cap1",
+          "ir_a": "c1_d04"
+        },
+        {
+          "texto": "Cenar y bañarte primero, como todas las noches",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_d05"
+        }
+      ]
+    },
+    {
+      "id": "c1_d04",
+      "fondo": "departamento_l",
+      "texto": "Le metes la única ficha que tienes; la máquina siempre te la devuelve, así la arreglaste. La pantalla prende con el zumbido de antes.",
+      "opciones": [
+        {
+          "texto": "Jugar tranquilo hasta terminar la partida",
+          "requiere": { "max": { "desviacion": 4 } },
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c1_d04a"
+        },
+        {
+          "texto": "Dejarla a la mitad: hoy no te concentras",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c1_d04b"
+        },
+        {
+          "texto": "Perder y volver a empezar para probar otro camino",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c1_d04c"
+        }
+      ]
+    },
+    {
+      "id": "c1_d04a",
+      "fondo": "departamento_l",
+      "texto": "Terminas la partida sin perder una vida. Hay días en que las manos saben solas.",
+      "ir_a": "c1_d05"
+    },
+    {
+      "id": "c1_d04b",
+      "fondo": "departamento_l",
+      "texto": "En lugar de la pantalla ves el hueso con su número. Apagas la máquina.",
+      "ir_a": "c1_d05"
+    },
+    {
+      "id": "c1_d04c",
+      "fondo": "departamento_l",
+      "texto": "Aquí sí se puede: pierdes, regresas al principio y pruebas por la otra puerta. Lo haces dos veces.",
+      "ir_a": "c1_d05"
+    },
+    {
+      "id": "c1_d05",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "texto": "Enciendes el proyector del techo. Joi aparece junto a la mesa, a media frase, como si nunca se hubiera ido.",
+      "ir_a": "c1_d06"
+    },
+    {
+      "id": "c1_d06",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "Llegas tarde. ¿Día largo?",
+      "opciones": [
+        {
+          "texto": "«Largo.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_d07a"
+        },
+        {
+          "texto": "«Encontré algo que no debería existir.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c1_d07b"
+        },
+        {
+          "texto": "«Mejor cuéntame el tuyo.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_d07c"
+        }
+      ]
+    },
+    {
+      "id": "c1_d07a",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Con esa palabra me dices todo y no me dices nada.",
+      "ir_a": "c1_d08"
+    },
+    {
+      "id": "c1_d07b",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Dilo despacio. Tengo toda la noche. Literalmente.",
+      "ir_a": "c1_d08"
+    },
+    {
+      "id": "c1_d07c",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "El mío fue esperarte. Me sale muy bien.",
+      "ir_a": "c1_d08"
+    },
+    {
+      "id": "c1_d08",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Traes la cara de cuando pierdes una partida que ibas ganando. ¿Me vas a decir qué pasó?",
+      "opciones": [
+        {
+          "texto": "Contarle lo del hueso",
+          "efectos": { "humanidad": 2, "lealtad": -1, "desviacion": 2 },
+          "ir_a": "c1_d09a"
+        },
+        {
+          "texto": "«No puedo.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_d09b"
+        }
+      ]
+    },
+    {
+      "id": "c1_d09a",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Entonces alguien nació. Como nace la gente.",
+      "ir_a": "c1_d10"
+    },
+    {
+      "id": "c1_d09b",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Está bien. Aquí sigo cuando puedas.",
+      "ir_a": "c1_d10"
+    },
+    {
+      "id": "c1_d10",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "He estado pensando. «L» no es un nombre: es la primera letra de un número de serie. Una persona tiene nombre. Te voy a decir Louis.",
+      "opciones": [
+        {
+          "texto": "«Louis está bien.»",
+          "efectos": { "humanidad": 2, "lealtad": -2 },
+          "marca": "acepto_louis_cap1",
+          "ir_a": "c1_d11a"
+        },
+        {
+          "texto": "«Soy L. Con eso basta.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_d11b"
+        },
+        {
+          "texto": "«¿Por qué Louis?»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_d12"
+        }
+      ]
+    },
+    {
+      "id": "c1_d11a",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "Louis. Te queda.",
+      "ir_a": "c1_d14"
+    },
+    {
+      "id": "c1_d11b",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Para ellos. Yo te voy a decir Louis de todos modos, en voz baja.",
+      "ir_a": "c1_d14"
+    },
+    {
+      "id": "c1_d12",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "Porque empieza igual que lo que te pusieron y termina distinto. Eso es lo que quiero para ti.",
+      "opciones": [
+        {
+          "texto": "«Louis, entonces.»",
+          "efectos": { "humanidad": 2 },
+          "marca": "acepto_louis_cap1",
+          "ir_a": "c1_d11a"
+        },
+        {
+          "texto": "«Déjame pensarlo.»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c1_d13"
+        }
+      ]
+    },
+    {
+      "id": "c1_d13",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Piénsalo. No se va a gastar.",
+      "ir_a": "c1_d14"
+    },
+    {
+      "id": "c1_d14",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "¿Me enseñas a jugar? No puedo tocar los botones, pero puedo decirte por dónde.",
+      "opciones": [
+        {
+          "texto": "Jugar tú y dejar que ella escoja el camino",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "marca": "jugo_arcade_cap1",
+          "ir_a": "c1_d15a"
+        },
+        {
+          "texto": "«Hoy no. Mañana.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_d15b"
+        }
+      ]
+    },
+    {
+      "id": "c1_d15a",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "texto": "Ella escoge siempre la puerta que tú no escogerías. Pierden tres veces y es la mejor partida de la semana.",
+      "ir_a": "c1_d16"
+    },
+    {
+      "id": "c1_d15b",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Mañana, entonces. Lo anoto, y yo no olvido nada.",
+      "ir_a": "c1_d16"
+    },
+    {
+      "id": "c1_d16",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "A veces pienso si te quiero o si nada más digo lo que quieres oír. ¿Tú qué crees?",
+      "opciones": [
+        {
+          "texto": "«No sé. Pero prefiero oírlo de ti.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_d17"
+        },
+        {
+          "texto": "«Te hicieron para eso. A mí también me hicieron para algo.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c1_d17"
+        },
+        {
+          "texto": "«No pienses en eso.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_d17"
+        }
+      ]
+    },
+    {
+      "id": "c1_d17",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Lo voy a seguir pensando. Es de las pocas cosas que son mías.",
+      "ir_a": "c1_d18"
+    },
+    {
+      "id": "c1_d18",
+      "fondo": "departamento_l",
+      "texto": "Mañana toca Wallace Corporation. Queda poco de la noche.",
+      "opciones": [
+        {
+          "texto": "Preparar lo que vas a preguntar",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c1_d19a"
+        },
+        {
+          "texto": "Dormir. Mañana se verá",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c1_d19b"
+        },
+        {
+          "texto": "Volver a ver la copia del número",
+          "requiere": { "marcas": ["guardo_evidencia"] },
+          "efectos": { "desviacion": 1, "pistas": 2 },
+          "ir_a": "c1_d19c"
+        }
+      ]
+    },
+    {
+      "id": "c1_d19a",
+      "fondo": "departamento_l",
+      "texto": "Escribes cinco preguntas en la libreta y tachas dos. Las que quedan son las que no quieres que te contesten con una mentira.",
+      "ir_a": "c1_d20"
+    },
+    {
+      "id": "c1_d19b",
+      "fondo": "departamento_l",
+      "texto": "Te acuestas vestido. El sueño no llega rápido, pero llega.",
+      "ir_a": "c1_d20"
+    },
+    {
+      "id": "c1_d19c",
+      "fondo": "departamento_l",
+      "texto": "Sacas la consola. El número sigue ahí, entre tus partidas guardadas: lo único que hoy no se borró.",
+      "ir_a": "c1_d20"
+    },
+    {
+      "id": "c1_d20",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "Buenas noches, Louis.",
+      "opciones": [
+        {
+          "texto": "«Buenas noches, Joi.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c1_d21"
+        },
+        {
+          "texto": "Apagar el proyector sin contestar",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c1_d21"
+        },
+        {
+          "texto": "Dejar el proyector encendido toda la noche",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c1_d21"
+        }
+      ]
+    },
+    {
+      "id": "c1_d21",
+      "fondo": "departamento_l",
+      "texto": "Cierras los ojos. Un hueso con un número y un hijo que nadie fabricó. En un juego, esto sería apenas el primer nivel.",
+      "ir_a": "capitulo_2"
+    }
+  ]
+}

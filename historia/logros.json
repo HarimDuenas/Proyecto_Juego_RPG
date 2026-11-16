@@ -11,7 +11,7 @@
       "nombre": "Sin novedad",
       "descripcion": "Retiraste a Sapper Morton sin salirte del protocolo. Joshi no va a tener nada que anotar.",
       "en": "p_28",
-      "requiere": { "min": { "lealtad": 78 } }
+      "requiere": { "min": { "lealtad": 62 } }
     },
     {
       "id": "ultima_ficha",

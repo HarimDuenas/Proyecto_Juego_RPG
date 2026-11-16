@@ -21,12 +21,12 @@
       "opciones": [
         {
           "texto": "Rodear la granja antes de entrar",
-          "efectos": { "pistas": 2 },
+          "efectos": { "pistas": 1 },
           "ir_a": "p_04"
         },
         {
           "texto": "Entrar y esperarlo en la cocina",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "lealtad": 1 },
           "ir_a": "p_05"
         }
       ]
@@ -59,17 +59,17 @@
       "opciones": [
         {
           "texto": "Decirle tu número de serie y a qué vienes",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "p_08a"
         },
         {
           "texto": "Pedirle primero que se siente",
-          "efectos": { "humanidad": 3 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "p_08b"
         },
         {
           "texto": "Dejar la placa en la mesa sin decir nada",
-          "efectos": { "lealtad": 2, "humanidad": -2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "p_08c"
         }
       ]
@@ -106,13 +106,13 @@
       "opciones": [
         {
           "texto": "Preguntarle por el ajo",
-          "efectos": { "humanidad": 3 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "marca": "pregunto_ajo",
           "ir_a": "p_10a"
         },
         {
           "texto": "Decirle que no viniste a comer",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "p_10b"
         }
       ]
@@ -142,17 +142,17 @@
       "opciones": [
         {
           "texto": "«Los de mi modelo no desertamos.»",
-          "efectos": { "lealtad": 4, "humanidad": -2 },
+          "efectos": { "humanidad": -1, "lealtad": 2 },
           "ir_a": "p_12a"
         },
         {
           "texto": "«Es mi trabajo. No lo escogí yo.»",
-          "efectos": { "humanidad": 3 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "p_12b"
         },
         {
           "texto": "No contestar",
-          "efectos": { "desviacion": 2 },
+          "efectos": { "desviacion": 1 },
           "ir_a": "p_12c"
         }
       ]
@@ -188,12 +188,12 @@
       "opciones": [
         {
           "texto": "Pedirle que te acompañe al vehículo por las buenas",
-          "efectos": { "humanidad": 2 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "ir_a": "p_14a"
         },
         {
           "texto": "Ordenarle que mire hacia la luz",
-          "efectos": { "lealtad": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "p_14b"
         }
       ]
@@ -231,13 +231,13 @@
       "opciones": [
         {
           "texto": "Preguntarle qué fue lo que vio",
-          "efectos": { "humanidad": 8, "pistas": 3 },
+          "efectos": { "humanidad": 4, "lealtad": -4, "pistas": 2 },
           "marca": "escucho_a_sapper",
           "ir_a": "p_17a"
         },
         {
           "texto": "Hacer tu trabajo",
-          "efectos": { "lealtad": 8 },
+          "efectos": { "humanidad": -4, "lealtad": 4 },
           "ir_a": "p_17b"
         }
       ]
@@ -270,18 +270,18 @@
       "opciones": [
         {
           "texto": "Apagar la estufa",
-          "efectos": { "humanidad": 3 },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
           "marca": "apago_estufa",
           "ir_a": "p_20"
         },
         {
           "texto": "Registrar el retiro en el escáner",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "p_20"
         },
         {
           "texto": "Quedarte un momento sin hacer nada",
-          "efectos": { "desviacion": 3 },
+          "efectos": { "desviacion": 2 },
           "ir_a": "p_20"
         }
       ]
@@ -299,18 +299,18 @@
       "opciones": [
         {
           "texto": "«Retirado. Sin novedad.»",
-          "efectos": { "lealtad": 3 },
+          "efectos": { "humanidad": -1, "lealtad": 1 },
           "ir_a": "p_22a"
         },
         {
           "texto": "«Retirado. Antes de eso dijo que había visto algo.»",
-          "efectos": { "lealtad": 1, "pistas": 2 },
+          "efectos": { "humanidad": -1, "lealtad": 1, "pistas": 1 },
           "ir_a": "p_22b"
         },
         {
           "texto": "«Era médico. Sembraba ajo.»",
-          "requiere": { "min": { "humanidad": 58 } },
-          "efectos": { "humanidad": 2, "desviacion": 3 },
+          "requiere": { "min": { "humanidad": 54 } },
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 2 },
           "ir_a": "p_22c"
         }
       ]
@@ -343,12 +343,12 @@
       "opciones": [
         {
           "texto": "Agacharte a ver la flor",
-          "efectos": { "humanidad": 2 },
+          "efectos": { "humanidad": 1 },
           "ir_a": "p_24a"
         },
         {
           "texto": "Escanear el suelo junto al árbol",
-          "efectos": { "pistas": 3 },
+          "efectos": { "pistas": 2 },
           "ir_a": "p_24b"
         }
       ]
@@ -372,12 +372,12 @@
       "opciones": [
         {
           "texto": "Avisarle a Joshi y esperar al equipo forense",
-          "efectos": { "lealtad": 4 },
+          "efectos": { "lealtad": 2 },
           "ir_a": "p_26a"
         },
         {
           "texto": "Empezar a escarbar tú mismo",
-          "efectos": { "desviacion": 3, "pistas": 3 },
+          "efectos": { "desviacion": 2, "pistas": 2 },
           "ir_a": "p_26b"
         }
       ]

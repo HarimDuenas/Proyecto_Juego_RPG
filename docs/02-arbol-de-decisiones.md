@@ -21,7 +21,7 @@ Una partida no pasa por las 335 decisiones. Calculamos que pasa por unas 200, po
 
 ## Estadísticas
 
-Van de 0 a 100. Cada decisión las mueve poco, entre 2 y 10 puntos.
+Van de 0 a 100. Cada decisión las mueve muy poco, porque una partida pasa por unas 200 decisiones y si cada una moviera mucho todas llegarían a 100 antes del capítulo 2. Cuánto se mueve cada una está en «Cuánto mueve cada decisión», más abajo.
 
 | Estadística | Qué mide | Empieza en |
 |---|---|---|
@@ -32,6 +32,25 @@ Van de 0 a 100. Cada decisión las mueve poco, entre 2 y 10 puntos.
 | `rastro` | Cuánto sabe Wallace de lo que L va encontrando. Sube cuando L coopera con Luv o no se cuida | 0 |
 
 `rastro` es la que decide qué tan preparada llega Luv al final. Con `rastro` bajo L tiene más opciones en el muro.
+
+### Cuánto mueve cada decisión
+
+| Estadística | Lo normal | Un momento fuerte | Una decisión clave |
+|---|---|---|---|
+| `humanidad` y `lealtad` | 1 | 2 | 4 |
+| `desviacion` y `pistas` | 1 | 2 | 3 |
+| `rastro` | 2 a 4, porque sube en pocos lugares | | |
+
+**`humanidad` y `lealtad` jalan para lados contrarios.** Cuando una misma decisión tiene una opción que sube `lealtad` y otra que sube `humanidad`, lo que sube una baja la otra en la misma cantidad:
+
+```json
+{ "texto": "Decirle que no viniste a comer", "efectos": { "humanidad": -1, "lealtad": 1 } }
+{ "texto": "Preguntarle por el ajo",         "efectos": { "humanidad": 1, "lealtad": -1 } }
+```
+
+Si la decisión solo tiene opciones de un lado, o es sobre `pistas` o `desviacion`, no se le resta nada a nadie.
+
+Con esta regla un jugador que elige al azar se queda cerca de 50 en las dos, el que siempre obedece termina con `lealtad` alta y `humanidad` baja, y el que nunca obedece al revés. Eso es lo que necesitan los finales: «Constante» pide `humanidad` de 30 o menos y «La cúpula» de 70 o más, y con la regla anterior nadie bajaba de 50.
 
 ## Banderas
 
