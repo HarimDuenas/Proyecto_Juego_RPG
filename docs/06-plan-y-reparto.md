@@ -58,7 +58,7 @@ Cada escena es un bloque como este dentro del JSON de su capítulo. El formato e
 - `ir_a` dice a qué escena se pasa.
 - Para pasar al siguiente capítulo, el `ir_a` lleva el nombre del capítulo: `"ir_a": "capitulo_1"`. El juego entra por la escena que ese capítulo tenga como `inicio`. Así nadie necesita saber los `id` del archivo del otro. Si el capítulo todavía no está escrito, el juego muestra «Continuará».
 - En una escena con opciones, al menos una va sin `requiere`. Si todas piden algo, el jugador podría quedarse sin ninguna.
-- El `texto` de una escena lleva **380 letras como máximo**, que es lo que cabe en la caja. Si hace falta más, se parte en dos escenas unidas con `ir_a`. El texto de una opción lleva 110 como máximo.
+- El `texto` de una escena lleva **300 letras como máximo**, que es lo que cabe en los 3 renglones de la caja. Las pruebas (`py -m pytest`) revisan además que cada texto de verdad quepa. Si hace falta más, se parte en dos escenas unidas con `ir_a`. El texto de una opción lleva 110 como máximo.
 - `fondo` y `personaje` llevan el nombre del archivo sin extensión, como viene en [05-assets.md](05-assets.md). Los dos son opcionales. `habla` es el nombre que sale arriba del texto; si no se pone, el texto se lee como narración.
 
 ## El validador

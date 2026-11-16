@@ -26,7 +26,7 @@ class PantallaJuego:
         self.barra = BarraEstadisticas()
         # Los botones se centran entre la barra de arriba y la caja de texto.
         self.opciones = ListaOpciones(
-            (0, ALTO_BARRA, config.ANCHO, self.caja.rect.top - ALTO_BARRA)
+            (0, ALTO_BARRA, config.ANCHO, self.caja.tope - ALTO_BARRA)
         )
         self.fuente_cierre = recursos.fuente(48, negrita=True)
         self.fuente_chica = recursos.fuente(22)
