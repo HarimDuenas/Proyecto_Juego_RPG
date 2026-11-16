@@ -1317,6 +1317,356 @@
       "id": "c2_s19",
       "fondo": "wallace_archivos",
       "texto": "El que la enterró. La granja de Morton.",
+      "ir_a": "c2_g01"
+    },
+    {
+      "id": "c2_g01",
+      "fondo": "granja_exterior",
+      "texto": "La granja está como la dejaste: cintas de la policía en la puerta y los invernaderos zumbando solos. Los gusanos siguen comiendo. Nadie les avisó.",
+      "ir_a": "c2_g02"
+    },
+    {
+      "id": "c2_g02",
+      "fondo": "granja_exterior",
+      "texto": "Te queda una hora de luz.",
+      "opciones": [
+        {
+          "texto": "Empezar por la casa",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_g03a"
+        },
+        {
+          "texto": "Empezar por los invernaderos",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c2_g03b"
+        }
+      ]
+    },
+    {
+      "id": "c2_g03a",
+      "fondo": "granja_exterior",
+      "texto": "Cortas la cinta de la puerta. Adentro huele a lo mismo, pero más frío.",
+      "ir_a": "c2_g04"
+    },
+    {
+      "id": "c2_g03b",
+      "fondo": "granja_exterior",
+      "texto": "Les cambias el agua a los tanques. No sabes por qué lo haces. Luego entras a la casa.",
+      "ir_a": "c2_g04"
+    },
+    {
+      "id": "c2_g04",
+      "fondo": "granja_interior",
+      "texto": "La cocina. La olla sigue en la estufa, donde se quedó.",
+      "opciones": [
+        {
+          "texto": "Lavar la olla",
+          "requiere": { "marcas": ["apago_estufa"] },
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_g05a"
+        },
+        {
+          "texto": "Revisar los cajones",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_g05b"
+        },
+        {
+          "texto": "No tocar la cocina",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_g05c"
+        }
+      ]
+    },
+    {
+      "id": "c2_g05a",
+      "fondo": "granja_interior",
+      "texto": "La apagaste a tiempo y por eso se puede lavar. La dejas boca abajo, a escurrir, como si alguien fuera a volver.",
+      "ir_a": "c2_g06"
+    },
+    {
+      "id": "c2_g05b",
+      "fondo": "granja_interior",
+      "texto": "Cubiertos para uno. Semillas en sobres, cada sobre con su fecha. Morton también anotaba todo.",
+      "ir_a": "c2_g06"
+    },
+    {
+      "id": "c2_g05c",
+      "fondo": "granja_interior",
+      "texto": "Pasas de largo. Lo que hubo en esta cocina ya está en un reporte.",
+      "ir_a": "c2_g06"
+    },
+    {
+      "id": "c2_g06",
+      "fondo": "granja_interior",
+      "texto": "En la sala hay un piano viejo, desafinado. Tiene polvo en todas las teclas menos en una.",
+      "opciones": [
+        {
+          "texto": "Tocar esa tecla",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c2_g07a"
+        },
+        {
+          "texto": "Abrir la tapa del piano",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_g07b"
+        }
+      ]
+    },
+    {
+      "id": "c2_g07a",
+      "fondo": "granja_interior",
+      "texto": "Suena hueca. Debajo de esa tecla no hay cuerdas: hay otra cosa.",
+      "ir_a": "c2_g08"
+    },
+    {
+      "id": "c2_g07b",
+      "fondo": "granja_interior",
+      "texto": "Faltan cuerdas en un tramo. En el hueco alguien acomodó algo.",
+      "ir_a": "c2_g08"
+    },
+    {
+      "id": "c2_g08",
+      "fondo": "granja_interior",
+      "texto": "Es una caja de lata. Adentro hay un zapato de bebé tejido a mano y una foto: una mujer junto al árbol, cuando el árbol tenía hojas, con un bulto en los brazos.",
+      "opciones": [
+        {
+          "texto": "Guardarte la foto en la chamarra",
+          "efectos": { "desviacion": 1, "pistas": 1 },
+          "ir_a": "c2_g09a"
+        },
+        {
+          "texto": "Registrarla como evidencia",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_g09b"
+        },
+        {
+          "texto": "Mirarla un rato antes de decidir",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_g09c"
+        }
+      ]
+    },
+    {
+      "id": "c2_g09a",
+      "fondo": "granja_interior",
+      "texto": "La doblas una vez, con cuidado de no marcarle la cara.",
+      "ir_a": "c2_g10"
+    },
+    {
+      "id": "c2_g09b",
+      "fondo": "granja_interior",
+      "texto": "Bolsa, etiqueta, número. Ahora es un objeto del caso.",
+      "ir_a": "c2_g10"
+    },
+    {
+      "id": "c2_g09c",
+      "fondo": "granja_interior",
+      "texto": "No se le ve la cara a la mujer. Se le ve cómo sostiene lo que carga. Luego la guardas.",
+      "ir_a": "c2_g10"
+    },
+    {
+      "id": "c2_g10",
+      "fondo": "granja_interior",
+      "texto": "El zapato te cabe en la palma. Alguien lo tejió para un pie que todavía no existía.",
+      "opciones": [
+        {
+          "texto": "Compararlo con tu mano",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c2_g11a"
+        },
+        {
+          "texto": "Meterlo en una bolsa de evidencia",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_g11b"
+        }
+      ]
+    },
+    {
+      "id": "c2_g11a",
+      "fondo": "granja_interior",
+      "texto": "Tus manos nunca fueron de ese tamaño. Saliste de la fábrica con estas.",
+      "ir_a": "c2_g12"
+    },
+    {
+      "id": "c2_g11b",
+      "fondo": "granja_interior",
+      "texto": "Cierras la bolsa. Se ve más chico todavía detrás del plástico.",
+      "ir_a": "c2_g12"
+    },
+    {
+      "id": "c2_g12",
+      "fondo": "granja_interior",
+      "texto": "El cuarto de Morton: una cama, un libro, un par de botas. Vivió treinta años aquí cuidando un secreto.",
+      "opciones": [
+        {
+          "texto": "Hojear el libro",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_g13a"
+        },
+        {
+          "texto": "Buscar bajo el colchón",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_g13b"
+        },
+        {
+          "texto": "Salir: aquí ya no hay nada del caso",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_g13c"
+        }
+      ]
+    },
+    {
+      "id": "c2_g13a",
+      "fondo": "granja_interior",
+      "texto": "Entre dos páginas hay una flor seca, amarilla. La misma que encontraste junto al árbol.",
+      "ir_a": "c2_g14"
+    },
+    {
+      "id": "c2_g13b",
+      "fondo": "granja_interior",
+      "texto": "Un mapa hecho a mano: la granja, el árbol y una cruz donde estaba el baúl.",
+      "ir_a": "c2_g14"
+    },
+    {
+      "id": "c2_g13c",
+      "fondo": "granja_interior",
+      "texto": "Cierras la puerta del cuarto. No te corresponde revisar cómo dormía.",
+      "ir_a": "c2_g14"
+    },
+    {
+      "id": "c2_g14",
+      "fondo": "granja_interior",
+      "texto": "Suena el canal. Es Joshi: «¿Algo?»",
+      "opciones": [
+        {
+          "texto": "Reportar la foto y el zapato",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_g15a"
+        },
+        {
+          "texto": "«Todavía nada.»",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c2_g15b"
+        },
+        {
+          "texto": "«Vivía solo. Cuidaba algo.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_g15c"
+        }
+      ]
+    },
+    {
+      "id": "c2_g15a",
+      "fondo": "granja_interior",
+      "habla": "Joshi",
+      "texto": "Entonces hubo un bebé y alguien lo sacó de ahí. Sigue.",
+      "ir_a": "c2_g16"
+    },
+    {
+      "id": "c2_g15b",
+      "fondo": "granja_interior",
+      "habla": "Joshi",
+      "texto": "Entonces sigue buscando. Y no me hagas preguntar dos veces.",
+      "ir_a": "c2_g16"
+    },
+    {
+      "id": "c2_g15c",
+      "fondo": "granja_interior",
+      "habla": "Joshi",
+      "texto": "Eso ya lo sabíamos. Dime qué cuidaba.",
+      "ir_a": "c2_g16"
+    },
+    {
+      "id": "c2_g16",
+      "fondo": "granja_interior",
+      "texto": "Al salir pasas otra vez por la cocina. En el piso sigue la marca de donde cayó.",
+      "opciones": [
+        {
+          "texto": "Pasar de largo",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_g17a"
+        },
+        {
+          "texto": "Detenerte un momento",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_g17b"
+        },
+        {
+          "texto": "Decir en voz alta: «Ya la encontré.»",
+          "requiere": { "marcas": ["escucho_a_sapper"] },
+          "efectos": { "humanidad": 2, "lealtad": -2, "desviacion": 1 },
+          "ir_a": "c2_g17c"
+        }
+      ]
+    },
+    {
+      "id": "c2_g17a",
+      "fondo": "granja_interior",
+      "texto": "Es una mancha en un piso. Sigues.",
+      "ir_a": "c2_g18"
+    },
+    {
+      "id": "c2_g17b",
+      "fondo": "granja_interior",
+      "texto": "Te quedas hasta que deja de parecer una mancha y vuelve a ser un lugar.",
+      "ir_a": "c2_g18"
+    },
+    {
+      "id": "c2_g17c",
+      "fondo": "granja_interior",
+      "texto": "Nadie contesta. Pero él te lo dijo y tú lo escuchaste, y ahora ya lo sabe alguien más.",
+      "ir_a": "c2_g18"
+    },
+    {
+      "id": "c2_g18",
+      "fondo": "granja_exterior",
+      "texto": "Afuera, los invernaderos. Sin Morton los gusanos se mueren en una semana.",
+      "opciones": [
+        {
+          "texto": "Abrir las llaves de agua antes de irte",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_g19a"
+        },
+        {
+          "texto": "Reportar la granja para que la clausuren",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_g19b"
+        }
+      ]
+    },
+    {
+      "id": "c2_g19a",
+      "fondo": "granja_exterior",
+      "texto": "Con el agua abierta aguantan un mes. No resuelve nada. Lo haces de todos modos.",
+      "ir_a": "c2_g20"
+    },
+    {
+      "id": "c2_g19b",
+      "fondo": "granja_exterior",
+      "texto": "Das el aviso por el canal. Mañana vendrá alguien a apagarlo todo.",
+      "ir_a": "c2_g20"
+    },
+    {
+      "id": "c2_g20",
+      "fondo": "granja_exterior",
+      "texto": "Queda el árbol. La flor amarilla ya no está: se la llevó alguien, o el viento.",
+      "opciones": [
+        {
+          "texto": "Ir directo al árbol",
+          "efectos": { "pistas": 1 },
+          "ir_a": "capitulo_3"
+        },
+        {
+          "texto": "Revisar primero las huellas alrededor",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c2_g21"
+        }
+      ]
+    },
+    {
+      "id": "c2_g21",
+      "fondo": "granja_exterior",
+      "texto": "Hay huellas que no son tuyas ni del equipo forense. Alguien vino después. Pies chicos, paso corto, sin prisa.",
       "ir_a": "capitulo_3"
     }
   ]
