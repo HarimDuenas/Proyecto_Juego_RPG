@@ -1,0 +1,361 @@
+{
+  "titulo": "Capítulo 1. El hueso",
+  "inicio": "c1_m01",
+  "escenas": [
+    {
+      "id": "c1_m01",
+      "fondo": "morgue",
+      "texto": "La morgue de la comisaría está en el sótano. El baúl llegó contigo y ya está abierto sobre la mesa de acero. El forense de turno saca los huesos uno por uno y los acomoda sin prisa.",
+      "ir_a": "c1_m02"
+    },
+    {
+      "id": "c1_m02",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Mujer. Unos treinta años cuando murió. Lleva enterrada casi lo mismo.",
+      "ir_a": "c1_m03"
+    },
+    {
+      "id": "c1_m03",
+      "fondo": "morgue",
+      "texto": "El forense trabaja sin voltear a verte. El reporte tarda una hora; podrías esperarlo arriba.",
+      "opciones": [
+        {
+          "texto": "Quedarte a ver la revisión",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c1_m04a"
+        },
+        {
+          "texto": "Pedirle que te avise cuando termine",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_m04b"
+        }
+      ]
+    },
+    {
+      "id": "c1_m04a",
+      "fondo": "morgue",
+      "texto": "Te quedas junto a la mesa. Nadie te ofrece una silla y no la pides.",
+      "ir_a": "c1_m05"
+    },
+    {
+      "id": "c1_m04b",
+      "fondo": "morgue",
+      "texto": "Subes por un café que no te vas a tomar. A los diez minutos suena el intercomunicador: «Baje. Tiene que ver esto.»",
+      "ir_a": "c1_m05"
+    },
+    {
+      "id": "c1_m05",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Mire la pelvis. Esta fractura no es de un golpe. Es de un parto que salió mal: le hicieron una cesárea de emergencia y no la aguantó.",
+      "ir_a": "c1_m06"
+    },
+    {
+      "id": "c1_m06",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Y alguien la enterró con cuidado. Limpió los huesos, los acomodó. Eso no lo hace quien quiere esconder un cuerpo.",
+      "opciones": [
+        {
+          "texto": "Preguntarle quién entierra así",
+          "efectos": { "humanidad": 3 },
+          "ir_a": "c1_m07a"
+        },
+        {
+          "texto": "Pedirle la causa de muerte para el reporte",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "c1_m07b"
+        },
+        {
+          "texto": "Revisar tú mismo el baúl",
+          "efectos": { "pistas": 3 },
+          "ir_a": "c1_m07c"
+        }
+      ]
+    },
+    {
+      "id": "c1_m07a",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Alguien que la quería. Yo nada más veo huesos, pero eso se nota.",
+      "ir_a": "c1_m08"
+    },
+    {
+      "id": "c1_m07b",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Hemorragia en el parto. Lo demás son suposiciones, y esas no las firmo.",
+      "ir_a": "c1_m08"
+    },
+    {
+      "id": "c1_m07c",
+      "fondo": "morgue",
+      "texto": "En el fondo del baúl hay un mechón de cabello amarrado con hilo. Alguien lo guardó aparte, envuelto, para que no se perdiera.",
+      "ir_a": "c1_m08"
+    },
+    {
+      "id": "c1_m08",
+      "fondo": "morgue",
+      "texto": "Uno de los huesos largos tiene una marca demasiado recta para ser un rasguño.",
+      "opciones": [
+        {
+          "texto": "Acercar el microscopio",
+          "efectos": { "pistas": 3 },
+          "ir_a": "c1_m09"
+        },
+        {
+          "texto": "Señalársela al forense",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_m09"
+        }
+      ]
+    },
+    {
+      "id": "c1_m09",
+      "fondo": "morgue",
+      "texto": "Bajo el lente la marca se vuelve una fila de letras y números grabados en el hueso. Es un número de serie.",
+      "ir_a": "c1_m10"
+    },
+    {
+      "id": "c1_m10",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Eso no puede ser. Esos números se los ponen a ustedes.",
+      "ir_a": "c1_m11"
+    },
+    {
+      "id": "c1_m11",
+      "fondo": "morgue",
+      "texto": "Era una replicante. Y una replicante no puede tener hijos. Es lo primero que aprendes de ti mismo, aunque nadie te lo diga con esas palabras.",
+      "opciones": [
+        {
+          "texto": "«Entonces lo del parto es un error.»",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "c1_m12a"
+        },
+        {
+          "texto": "«Entonces alguien nació de una de nosotros.»",
+          "efectos": { "humanidad": 4, "desviacion": 2 },
+          "ir_a": "c1_m12b"
+        },
+        {
+          "texto": "No decir nada y seguir mirando el número",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_m12c"
+        },
+        {
+          "texto": "«Morton dijo que había visto nacer algo.»",
+          "requiere": { "marcas": ["escucho_a_sapper"] },
+          "efectos": { "pistas": 4 },
+          "ir_a": "c1_m12d"
+        }
+      ]
+    },
+    {
+      "id": "c1_m12a",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Ojalá. Lo revisé tres veces.",
+      "ir_a": "c1_m13"
+    },
+    {
+      "id": "c1_m12b",
+      "fondo": "morgue",
+      "texto": "El forense te mira a la cara por primera vez en toda la tarde. «Yo no dije eso. Lo dijo usted.»",
+      "ir_a": "c1_m13"
+    },
+    {
+      "id": "c1_m12c",
+      "fondo": "morgue",
+      "texto": "El número sigue ahí, igual de claro. No cambia por más que lo mires.",
+      "ir_a": "c1_m13"
+    },
+    {
+      "id": "c1_m12d",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "Pues aquí está lo que vio.",
+      "ir_a": "c1_m13"
+    },
+    {
+      "id": "c1_m13",
+      "fondo": "morgue",
+      "texto": "El número se puede buscar. La terminal de la morgue entra a los archivos de Wallace Corporation, pero cada consulta queda registrada allá.",
+      "opciones": [
+        {
+          "texto": "Buscar el número ahora",
+          "efectos": { "pistas": 4, "rastro": 4 },
+          "ir_a": "c1_m14a"
+        },
+        {
+          "texto": "Copiarlo a mano y no consultar nada todavía",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c1_m14b"
+        }
+      ]
+    },
+    {
+      "id": "c1_m14a",
+      "fondo": "morgue",
+      "texto": "La terminal tarda. Regresa una sola línea: registro dañado, anterior al Apagón. Del otro lado, alguien acaba de enterarse de que la policía preguntó por ese número.",
+      "ir_a": "c1_m15"
+    },
+    {
+      "id": "c1_m14b",
+      "fondo": "morgue",
+      "texto": "Lo copias en tu libreta, con tu letra. El papel no le avisa a nadie.",
+      "ir_a": "c1_m15"
+    },
+    {
+      "id": "c1_m15",
+      "fondo": "morgue",
+      "habla": "Forense",
+      "texto": "¿Qué pongo en el reporte? Si escribo «parto», esto llega hasta arriba en diez minutos.",
+      "opciones": [
+        {
+          "texto": "«Ponga lo que encontró.»",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "c1_m16"
+        },
+        {
+          "texto": "«Espere a que yo hable con la teniente.»",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_m16"
+        },
+        {
+          "texto": "«Ponga causa indeterminada, por ahora.»",
+          "efectos": { "desviacion": 3, "humanidad": 2 },
+          "ir_a": "c1_m16"
+        }
+      ]
+    },
+    {
+      "id": "c1_m16",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "texto": "No hace falta decidir más. La teniente Joshi baja sin que nadie la llame; alguien ya le avisó.",
+      "ir_a": "c1_m17"
+    },
+    {
+      "id": "c1_m17",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Dime que no es lo que me dijeron.",
+      "opciones": [
+        {
+          "texto": "Explicárselo todo, en orden",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "c1_m18a"
+        },
+        {
+          "texto": "Enseñarle el número y dejar que lo lea",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c1_m18b"
+        }
+      ]
+    },
+    {
+      "id": "c1_m18a",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "texto": "Se lo explicas como un reporte: el baúl, la fractura, el número. Ella no te interrumpe ni una vez.",
+      "ir_a": "c1_m19"
+    },
+    {
+      "id": "c1_m18b",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "texto": "Le pasas el microscopio. Lee el número dos veces y se endereza despacio.",
+      "ir_a": "c1_m19"
+    },
+    {
+      "id": "c1_m19",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "¿Quién más lo sabe?",
+      "opciones": [
+        {
+          "texto": "«El forense y yo.»",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_m20"
+        },
+        {
+          "texto": "«Los que sacaron el baúl vieron los huesos. El número, no.»",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c1_m20"
+        }
+      ]
+    },
+    {
+      "id": "c1_m20",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Esto no sale de este cuarto. Ninguno de los dos vio nada hasta que yo diga.",
+      "ir_a": "c1_m21"
+    },
+    {
+      "id": "c1_m21",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "¿Y tú qué piensas de todo esto?",
+      "opciones": [
+        {
+          "texto": "«Que es imposible, y aquí está.»",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c1_m22"
+        },
+        {
+          "texto": "«No me toca pensar en esto.»",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "c1_m22"
+        },
+        {
+          "texto": "«Que alguien la cuidó mucho.»",
+          "efectos": { "humanidad": 3, "desviacion": 2 },
+          "ir_a": "c1_m22"
+        }
+      ]
+    },
+    {
+      "id": "c1_m22",
+      "fondo": "morgue",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "A mi oficina. Ahora.",
+      "ir_a": "c1_m23"
+    },
+    {
+      "id": "c1_m23",
+      "fondo": "morgue",
+      "texto": "Joshi sube primero. Los huesos se quedan sobre la mesa, bajo la luz.",
+      "opciones": [
+        {
+          "texto": "Cubrirlos con la sábana antes de irte",
+          "efectos": { "humanidad": 3 },
+          "ir_a": "c1_m24"
+        },
+        {
+          "texto": "Tomar una imagen del número para el expediente",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c1_m24"
+        },
+        {
+          "texto": "Seguirla sin voltear",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_m24"
+        }
+      ]
+    },
+    {
+      "id": "c1_m24",
+      "fondo": "morgue",
+      "texto": "Subes las escaleras detrás de ella.",
+      "ir_a": "capitulo_2"
+    }
+  ]
+}
