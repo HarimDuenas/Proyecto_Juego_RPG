@@ -106,7 +106,9 @@ Son un prólogo y siete capítulos, con unas 335 decisiones en total.
 
 ## Tono
 
-Suspenso y drama. No hay combate ni azar: la misma opción lleva siempre al mismo resultado. Las peleas se resuelven con decisiones y la violencia pasa fuera de pantalla.
+Suspenso y drama. No hay sistema de combate ni azar: la misma opción lleva siempre al mismo resultado.
+
+La violencia sí existe, pero como decisión: hay momentos en que L puede disparar o golpear, y siempre hay otra forma de salir. Elegirla baja `humanidad` y deja una marca; evitarla puede dar un logro, como «Sin un disparo» en el basurero del capítulo 3. Se cuenta en una o dos frases, sin detalle.
 
 Los finales tienen que estar bien hechos y ser originales. Cada uno cierra la historia de una forma distinta y sale de lo que el jugador hizo, no de una sola decisión al final.
 

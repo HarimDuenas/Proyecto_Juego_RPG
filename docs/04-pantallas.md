@@ -70,17 +70,17 @@ Salir al menú no guarda solo: lo que no se haya guardado se pierde, y la pausa 
 
 ## Logros
 
-Antes era la pantalla de «finales desbloqueados». Ahora muestra los 22 logros: los 12 finales y 10 más. La lista y cómo se gana cada uno están en [08-logros.md](08-logros.md).
+Antes era la pantalla de «finales desbloqueados». Ahora muestra los 23 logros: los 12 finales y 11 más. La lista y cómo se gana cada uno están en [08-logros.md](08-logros.md).
 
-- Arriba dice cuántos lleva el jugador y cuántos son: **Logros 3 / 22**.
-- Abajo hay una tarjeta por cada logro, las 22.
+- Arriba dice cuántos lleva el jugador y cuántos son: **Logros 3 / 23**.
+- Abajo hay una tarjeta por cada logro, las 23.
 - Las que ya se ganaron muestran su nombre y su frase. Las de final muestran además su imagen.
 - Las que faltan muestran **????**. No dicen el nombre ni dan pistas.
 
 Así se ve con tres desbloqueados:
 
 ```
-Logros 3 / 22
+Logros 3 / 23
 
 [ Hay para dos ]  [ ???? ]  [ ???? ]      [ ???? ]  [ ???? ]  [ ???? ]
 [ ???? ]          [ ???? ]  [ ???? ]      [ ???? ]  [ La nieve ]  [ ???? ]
