@@ -3,11 +3,19 @@ import copy
 import pygame
 import pytest
 
+from juego.estado import EstadoPartida
 from juego.historia import cargar_historia
 from juego.pantallas.juego import PantallaJuego
-from tests.conftest import CAPITULO_DE_PRUEBA, escribir_capitulo, prologo_que_continua
+from tests.conftest import (
+    CAPITULO_DE_PRUEBA,
+    CAPITULO_UNO_DE_PRUEBA,
+    AppDePrueba,
+    escribir_capitulo,
+    prologo_que_continua,
+)
 
 ENTER = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN)
+ESC = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE)
 
 
 def _tecla(tecla):
@@ -18,9 +26,13 @@ def _clic(posicion):
     return pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=posicion)
 
 
+def _pantalla_de(historia):
+    return PantallaJuego(AppDePrueba(historia), EstadoPartida(historia))
+
+
 @pytest.fixture
 def pantalla(ventana, historia):
-    return PantallaJuego(historia)
+    return _pantalla_de(historia)
 
 
 def test_el_texto_sale_letra_por_letra(pantalla):
@@ -55,6 +67,15 @@ def _llegar_a_la_primera_decision(pantalla):
     assert pantalla.opciones.visible
 
 
+def _llegar_a_la_ultima_escena(pantalla):
+    _llegar_a_la_primera_decision(pantalla)
+    pantalla.manejar_evento(_tecla(pygame.K_1))
+    pantalla.manejar_evento(ENTER)
+    pantalla.manejar_evento(_tecla(pygame.K_1))
+    pantalla.manejar_evento(ENTER)
+    assert pantalla.estado.escena_id == "p_fin"
+
+
 def test_elegir_con_el_numero(pantalla):
     _llegar_a_la_primera_decision(pantalla)
     pantalla.manejar_evento(_tecla(pygame.K_2))
@@ -82,40 +103,63 @@ def test_un_clic_fuera_de_los_botones_no_elige(pantalla):
     assert pantalla.estado.escena_id == "p_02"
 
 
-def test_al_llegar_al_final_sale_el_cierre_y_enter_reinicia(pantalla):
-    _llegar_a_la_primera_decision(pantalla)
-    pantalla.manejar_evento(_tecla(pygame.K_1))
-    pantalla.manejar_evento(ENTER)
-    pantalla.manejar_evento(_tecla(pygame.K_1))
+def test_esc_abre_la_pausa_sin_mover_la_partida(pantalla):
+    pantalla.manejar_evento(ESC)
+    assert pantalla.app.llamadas == [("pausar",)]
+    assert pantalla.estado.escena_id == "p_01"
+    assert not pantalla.caja.completa
+
+
+def test_al_llegar_al_final_sale_el_cierre_y_enter_regresa_al_menu(pantalla):
+    _llegar_a_la_ultima_escena(pantalla)
     assert pantalla.estado.terminado
-    pantalla.manejar_evento(ENTER)
     assert pantalla.cierre is None
     pantalla.manejar_evento(ENTER)
     assert pantalla.cierre == "Fin"
+    assert pantalla.app.llamadas == []
     pantalla.manejar_evento(ENTER)
-    assert pantalla.cierre is None
-    assert pantalla.estado.escena_id == "p_01"
-    assert pantalla.estado.decisiones_tomadas == 0
+    assert pantalla.app.llamadas == [("mostrar_menu",)]
 
 
-def test_si_falta_el_siguiente_capitulo_sale_continuara(ventana, tmp_path):
+def test_si_falta_el_siguiente_capitulo_sale_continuara_y_se_guarda(ventana, tmp_path):
     escribir_capitulo(tmp_path, "prologo", prologo_que_continua())
-    pantalla = PantallaJuego(cargar_historia(tmp_path))
-    _llegar_a_la_primera_decision(pantalla)
-    pantalla.manejar_evento(_tecla(pygame.K_1))
-    pantalla.manejar_evento(ENTER)
-    pantalla.manejar_evento(_tecla(pygame.K_1))
-    pantalla.manejar_evento(ENTER)
+    pantalla = _pantalla_de(cargar_historia(tmp_path))
+    _llegar_a_la_ultima_escena(pantalla)
     pantalla.manejar_evento(ENTER)
     assert pantalla.cierre == "Continuará"
+    # Se guarda para poder seguir cuando el capítulo exista.
+    assert pantalla.app.llamadas == [("guardar_partida", pantalla.estado)]
     pantalla.dibujar(ventana)
+    pantalla.manejar_evento(ESC)
+    assert pantalla.app.llamadas[-1] == ("mostrar_menu",)
+
+
+def test_se_guarda_sola_al_empezar_un_capitulo(ventana, tmp_path):
+    escribir_capitulo(tmp_path, "prologo", prologo_que_continua())
+    escribir_capitulo(tmp_path, "capitulo_1", CAPITULO_UNO_DE_PRUEBA)
+    pantalla = _pantalla_de(cargar_historia(tmp_path))
+    _llegar_a_la_ultima_escena(pantalla)
+    assert pantalla.app.llamadas == []
+    pantalla.manejar_evento(ENTER)
+    assert pantalla.estado.escena_id == "c1_01"
+    assert pantalla.app.llamadas == [("guardar_partida", pantalla.estado)]
+
+
+def test_una_partida_cargada_sigue_donde_se_quedo(ventana, historia):
+    estado = EstadoPartida(historia)
+    estado.avanzar()
+    estado.elegir(estado.opciones_disponibles()[0])
+    pantalla = PantallaJuego(AppDePrueba(historia), estado)
+    assert pantalla.estado.escena_id == "p_03"
+    assert pantalla.caja.lineas == ["Encuentras la caja bajo el árbol."]
+    assert pantalla.app.llamadas == []
 
 
 def test_se_dibuja_aunque_falten_las_imagenes(ventana, tmp_path):
     datos = copy.deepcopy(CAPITULO_DE_PRUEBA)
     datos["escenas"][1].update({"fondo": "fondo_que_no_existe", "personaje": "nadie_neutral"})
     escribir_capitulo(tmp_path, "prologo", datos)
-    pantalla = PantallaJuego(cargar_historia(tmp_path))
+    pantalla = _pantalla_de(cargar_historia(tmp_path))
     pantalla.dibujar(ventana)
     _llegar_a_la_primera_decision(pantalla)
     pantalla.dibujar(ventana)

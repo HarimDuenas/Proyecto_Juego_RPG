@@ -15,6 +15,39 @@ class EstadoPartida:
         self.escena_id = historia.inicio
         self.decisiones_tomadas = 0
 
+    def a_datos(self):
+        """Lo que hay que escribir en el archivo para guardar la partida."""
+        return {
+            "escena": self.escena_id,
+            "estadisticas": dict(self.estadisticas),
+            "marcas": sorted(self.marcas),
+            "decisiones": self.decisiones_tomadas,
+        }
+
+    @classmethod
+    def desde_datos(cls, historia, datos):
+        """Arma una partida con lo que se leyó de un archivo de guardado.
+
+        Lanza KeyError o ValueError si a los datos les falta algo o no cuadran
+        con la historia. De eso se encarga guardado.py.
+        """
+        estado = cls(historia)
+        # Si la partida se quedó esperando un capítulo que ya se escribió,
+        # resolver la manda a su primera escena.
+        estado.escena_id = historia.resolver(datos["escena"])
+        if estado.escena_id not in historia.escenas and not estado.capitulo_pendiente:
+            raise ValueError(f"no existe la escena '{estado.escena_id}'")
+        for nombre in estado.estadisticas:
+            estado.estadisticas[nombre] = int(datos["estadisticas"][nombre])
+        estado.marcas = set(datos["marcas"])
+        estado.decisiones_tomadas = int(datos["decisiones"])
+        return estado
+
+    @property
+    def capitulo_actual(self):
+        """Nombre del capítulo en el que va la partida ("prologo", "capitulo_1"...)."""
+        return self.capitulo_pendiente or self.escena_actual.capitulo
+
     @property
     def escena_actual(self):
         return self.historia.escena(self.escena_id)

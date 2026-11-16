@@ -56,14 +56,17 @@ Es la pantalla de la historia, tipo novela visual:
 
 ## Pausa
 
-Se abre con Esc. Tiene Continuar, Guardar y Salir al menú. Guardar escribe en la ranura que se eligió al empezar la partida.
+Se abre con Esc y se cierra con Esc otra vez. Tiene Continuar, Guardar, Pantalla completa y Salir al menú. Guardar escribe en la ranura que se eligió al empezar la partida.
+
+Salir al menú no guarda solo: lo que no se haya guardado se pierde, y la pausa lo avisa.
 
 ## Ranuras y cargar partida
 
 - Hay **3 ranuras**. La ranura se elige al empezar una partida nueva y esa partida se guarda siempre ahí.
 - Si la ranura elegida ya tiene una partida, el juego pregunta antes de reemplazarla.
-- Se guarda a mano desde la pausa y además solo, al empezar cada capítulo.
-- En Cargar partida cada ranura muestra el capítulo, la fecha y la hora. Las vacías dicen «Vacía».
+- Se guarda a mano desde la pausa y además solo: al empezar la partida, al empezar cada capítulo y al llegar a un capítulo que todavía no está escrito.
+- En Cargar partida cada ranura muestra el capítulo, la fecha y la hora. Las vacías dicen «Vacía» y no se pueden elegir.
+- Cada ranura es un archivo en la carpeta `guardado/`, que no se sube a GitHub. Si un archivo se daña, la ranura dice «No se pudo leer» y el juego sigue funcionando.
 
 ## Finales desbloqueados
 
@@ -93,8 +96,6 @@ Al llegar a un final sale su imagen, su nombre y el texto de cierre. Si es la pr
 El juego tiene dos modos:
 
 - **Ventana**, de 1280 × 720. Es como abre.
-- **Pantalla completa.** Se cambia con **F11** o con **Alt + Enter**, y con las mismas teclas se regresa.
+- **Pantalla completa.** Se cambia con **F11** o con **Alt + Enter** en cualquier pantalla, o desde la pausa. El juego recuerda el modo y la siguiente vez abre igual.
 
 El juego siempre se dibuja a 1280 × 720 y en pantalla completa esa imagen se estira hasta llenar el monitor, sin deformarse. En un monitor que no sea 16:9 quedan franjas negras a los lados o arriba y abajo. Por eso todas las imágenes se siguen pidiendo a 1280 × 720. Ver [05-assets.md](05-assets.md).
-
-**Pendiente para la fase 2:** que el modo también se pueda cambiar desde el menú y la pausa, y que el juego recuerde cuál se usó la última vez.

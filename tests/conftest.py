@@ -107,3 +107,43 @@ def _pygame():
 def ventana(_pygame):
     """Una ventana invisible, para probar lo que dibuja con Pygame."""
     return _pygame.display.set_mode((1280, 720))
+
+
+@pytest.fixture(autouse=True)
+def carpeta_guardado(tmp_path, monkeypatch):
+    """Ninguna prueba escribe en la carpeta guardado/ de verdad."""
+    from juego import config
+
+    carpeta = tmp_path / "guardado"
+    monkeypatch.setattr(config, "CARPETA_GUARDADO", carpeta)
+    return carpeta
+
+
+class AppDePrueba:
+    """Hace el papel de la Aplicacion en las pruebas de las pantallas.
+
+    No abre nada: solo anota en 'llamadas' qué le pidió la pantalla, por
+    ejemplo ("empezar_partida", 2).
+    """
+
+    def __init__(self, historia=None):
+        self.historia = historia
+        self.llamadas = []
+        self.pantalla_completa = False
+        self.partida = None
+        self.ranura = 1
+
+    def cambiar_pantalla_completa(self):
+        self.pantalla_completa = not self.pantalla_completa
+        self.llamadas.append(("cambiar_pantalla_completa",))
+
+    def __getattr__(self, nombre):
+        def anotar(*argumentos):
+            self.llamadas.append((nombre, *argumentos))
+
+        return anotar
+
+
+@pytest.fixture
+def app_de_prueba(historia):
+    return AppDePrueba(historia)
