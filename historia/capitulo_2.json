@@ -328,6 +328,638 @@
       "fondo": "wallace_archivos",
       "personaje": "luv_neutral",
       "texto": "Bajan en un elevador sin botones. Se abre a una sala que no tiene fondo, con estantes hasta donde alcanza la luz.",
+      "ir_a": "c2_a01"
+    },
+    {
+      "id": "c2_a01",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Los archivos son cilindros de vidrio del tamaño de una mano. Hay miles, cada uno con una memoria adentro. La mayoría están opacos: muertos.",
+      "ir_a": "c2_a02"
+    },
+    {
+      "id": "c2_a02",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Cada uno guardaba una vida entera de datos. Ahora casi todos son vidrio.",
+      "ir_a": "c2_a03"
+    },
+    {
+      "id": "c2_a03",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Luv mete un cilindro en el lector. «Su número es de las últimas series de la empresa anterior. Un prototipo.»",
+      "opciones": [
+        {
+          "texto": "Pedir todo lo que haya de ese modelo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_a04a"
+        },
+        {
+          "texto": "Preguntar por qué el registro está restringido",
+          "efectos": { "pistas": 1, "rastro": 2 },
+          "ir_a": "c2_a04b"
+        }
+      ]
+    },
+    {
+      "id": "c2_a04a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Lo que haya es esto. No espere mucho.",
+      "ir_a": "c2_a05"
+    },
+    {
+      "id": "c2_a04b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Porque el señor Wallace lleva años buscándola. Usted es el primero que trae algo.",
+      "ir_a": "c2_a05"
+    },
+    {
+      "id": "c2_a05",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "La pantalla muestra una cara de mujer, incompleta, con manchas donde el archivo se dañó. «Se llamaba Rachael.»",
+      "opciones": [
+        {
+          "texto": "Repetir el nombre para no olvidarlo",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c2_a06a"
+        },
+        {
+          "texto": "Anotarlo en la libreta",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_a06b"
+        },
+        {
+          "texto": "«Los prototipos no llevaban nombre.»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_a06c"
+        }
+      ]
+    },
+    {
+      "id": "c2_a06a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Rachael. Es raro que un número tenga nombre. A ti te tardó años.",
+      "ir_a": "c2_a07"
+    },
+    {
+      "id": "c2_a06b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Lo escribes con mayúscula. Es lo primero que tienes del caso que no es un hueso.",
+      "ir_a": "c2_a07"
+    },
+    {
+      "id": "c2_a06c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Ella sí. La hicieron para que no supiera lo que era.",
+      "ir_a": "c2_a07"
+    },
+    {
+      "id": "c2_a07",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Queda un fragmento de audio. Es una entrevista: le hicieron la prueba para saber si era humana.",
+      "opciones": [
+        {
+          "texto": "Escucharlo completo",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c2_a08a"
+        },
+        {
+          "texto": "Pedir solo los datos: fecha y nombres",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_a08b"
+        },
+        {
+          "texto": "Escuchar las voces más que las palabras",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_a08c"
+        }
+      ]
+    },
+    {
+      "id": "c2_a08a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Dura dos minutos. Ella contesta todas las preguntas. Él tarda cada vez más en hacer la siguiente.",
+      "ir_a": "c2_a09"
+    },
+    {
+      "id": "c2_a08b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "La fecha se perdió. Los nombres no: los dice la propia grabación.",
+      "ir_a": "c2_a09"
+    },
+    {
+      "id": "c2_a08c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Ella contesta rápido al principio y cada vez más despacio. Él, a la mitad, deja de preguntar como policía.",
+      "ir_a": "c2_a09"
+    },
+    {
+      "id": "c2_a09",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "El que pregunta es un blade runner. A ella le gustaba. Se le oye. ¿No le parece?",
+      "opciones": [
+        {
+          "texto": "«Se oye que a él también.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_a10a"
+        },
+        {
+          "texto": "«Se oye una entrevista.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_a10b"
+        },
+        {
+          "texto": "«¿Cómo se llamaba él?»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_a10c"
+        }
+      ]
+    },
+    {
+      "id": "c2_a10a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Eso mismo pensé yo.",
+      "ir_a": "c2_a11"
+    },
+    {
+      "id": "c2_a10b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Qué oído tan disciplinado.",
+      "ir_a": "c2_a11"
+    },
+    {
+      "id": "c2_a10c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Buena pregunta para un policía.",
+      "ir_a": "c2_a11"
+    },
+    {
+      "id": "c2_a11",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "El agente se llamaba Deckard. Rick Deckard. Los dos desaparecieron poco después de esta grabación.",
+      "ir_a": "c2_a12"
+    },
+    {
+      "id": "c2_a12",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Luv ya no ve la pantalla. Te ve a ti. «Ahora dígame usted. ¿Dónde encontró ese número?»",
+      "opciones": [
+        {
+          "texto": "«En un caso.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_a13a"
+        },
+        {
+          "texto": "«En un hueso.»",
+          "efectos": { "rastro": 3 },
+          "ir_a": "c2_a13b"
+        },
+        {
+          "texto": "«¿Por qué la buscan ustedes?»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_a13c"
+        }
+      ]
+    },
+    {
+      "id": "c2_a13a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "En un caso. Qué palabra tan amplia.",
+      "ir_a": "c2_a14"
+    },
+    {
+      "id": "c2_a13b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "«Un hueso.» Lo repite despacio, como quien guarda algo en una bolsa.",
+      "ir_a": "c2_a14"
+    },
+    {
+      "id": "c2_a13c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Porque fue la única. De ese modelo se hizo una sola.",
+      "ir_a": "c2_a14"
+    },
+    {
+      "id": "c2_a14",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Le voy a decir algo que no está en ningún archivo. El señor Wallace puede fabricar millones de nosotros. Lo que no puede es hacer que nazcamos.",
+      "opciones": [
+        {
+          "texto": "«¿Para qué querría eso?»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_a15a"
+        },
+        {
+          "texto": "No reaccionar",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_a15b"
+        },
+        {
+          "texto": "«Nacer no es fabricar más rápido.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_a15c"
+        }
+      ]
+    },
+    {
+      "id": "c2_a15a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Para llenar mundos. Fabricando no alcanza.",
+      "ir_a": "c2_a16"
+    },
+    {
+      "id": "c2_a15b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "No mueves la cara. Ella tampoco. Es un concurso que ninguno de los dos va a perder.",
+      "ir_a": "c2_a16"
+    },
+    {
+      "id": "c2_a15c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Para él, sí. Para usted, ya veo que no.",
+      "ir_a": "c2_a16"
+    },
+    {
+      "id": "c2_a16",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Entonces se lo pregunto directo, agente. ¿Qué está buscando?",
+      "opciones": [
+        {
+          "texto": "Decirle lo que buscas: al hijo de Rachael",
+          "efectos": { "pistas": 3, "rastro": 10 },
+          "marca": "coopero_con_luv",
+          "ir_a": "c2_a17a"
+        },
+        {
+          "texto": "No decirle nada",
+          "efectos": { "lealtad": 4 },
+          "marca": "oculto_a_luv",
+          "ir_a": "c2_a17b"
+        }
+      ]
+    },
+    {
+      "id": "c2_a17a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "L",
+      "texto": "A un hijo. Ella tuvo un hijo y alguien lo escondió.",
+      "ir_a": "c2_a18a"
+    },
+    {
+      "id": "c2_a18a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Luv no se mueve. Por primera vez tarda en contestar. «Gracias, agente. Eso el señor Wallace va a querer oírlo de mí.»",
+      "ir_a": "c2_a19"
+    },
+    {
+      "id": "c2_a17b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "L",
+      "texto": "Cierro un expediente viejo. Nada más.",
+      "ir_a": "c2_a18b"
+    },
+    {
+      "id": "c2_a18b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Por un expediente viejo no me mandan a mí. Pero como guste.",
+      "ir_a": "c2_a19"
+    },
+    {
+      "id": "c2_a19",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Puedo darle una copia de lo que vio. La cara, el audio.",
+      "opciones": [
+        {
+          "texto": "Aceptar la copia",
+          "efectos": { "pistas": 2, "rastro": 2 },
+          "ir_a": "c2_a20a"
+        },
+        {
+          "texto": "Rechazarla: lo que necesitas ya está en tu libreta",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_a20b"
+        }
+      ]
+    },
+    {
+      "id": "c2_a20a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Te la pasa en un cilindro nuevo. Trae el sello de la empresa por dentro; lo que abras con esto, ellos lo sabrán.",
+      "ir_a": "c2_a21"
+    },
+    {
+      "id": "c2_a20b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Como prefiera. El papel también se quema, agente.",
+      "ir_a": "c2_a21"
+    },
+    {
+      "id": "c2_a21",
+      "fondo": "wallace_archivos",
+      "texto": "Luv se aparta para contestar una llamada. El lector sigue encendido y a tu alcance hay otro cilindro de la misma serie.",
+      "opciones": [
+        {
+          "texto": "Probarlo mientras ella no mira",
+          "efectos": { "pistas": 2, "rastro": 3 },
+          "ir_a": "c2_a22a"
+        },
+        {
+          "texto": "No tocar nada",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_a22b"
+        }
+      ]
+    },
+    {
+      "id": "c2_a22a",
+      "fondo": "wallace_archivos",
+      "texto": "Queda una sola línea legible: «Entregada a custodia. No reutilizar.» El lector registra la consulta con tu hora de entrada.",
+      "ir_a": "c2_a23"
+    },
+    {
+      "id": "c2_a22b",
+      "fondo": "wallace_archivos",
+      "texto": "Dejas las manos en los bolsillos. El cilindro se queda donde estaba.",
+      "ir_a": "c2_a23"
+    },
+    {
+      "id": "c2_a23",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Hay algo más. El día que ella desapareció, alguien borró a mano su registro de salida. Desde adentro.",
+      "opciones": [
+        {
+          "texto": "«¿Quién tenía acceso?»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_a24a"
+        },
+        {
+          "texto": "«¿Por qué me lo dice?»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_a24b"
+        },
+        {
+          "texto": "Anotarlo sin preguntar",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_a24c"
+        }
+      ]
+    },
+    {
+      "id": "c2_a24a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Los blade runners de entonces. Por eso le di el nombre de Deckard.",
+      "ir_a": "c2_a25"
+    },
+    {
+      "id": "c2_a24b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Porque usted va a encontrar lo que nosotros no pudimos, y prefiero que lo encuentre pronto.",
+      "ir_a": "c2_a25"
+    },
+    {
+      "id": "c2_a24c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Lo anotas. Luv lee tu letra al revés, sin disimular.",
+      "ir_a": "c2_a25"
+    },
+    {
+      "id": "c2_a25",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Luv apaga la cara de Rachael con un dedo. «Es extraño verla. Todos nosotros somos lo que ella empezó.»",
+      "opciones": [
+        {
+          "texto": "«¿La envidia?»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c2_a26a"
+        },
+        {
+          "texto": "«Era un prototipo. Ustedes salieron mejor.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_a26b"
+        },
+        {
+          "texto": "Mirar el cilindro apagado",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_a26c"
+        }
+      ]
+    },
+    {
+      "id": "c2_a26a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_enojada",
+      "habla": "Luv",
+      "texto": "No se envidia a una muerta. Yo sigo aquí.",
+      "ir_a": "c2_a27"
+    },
+    {
+      "id": "c2_a26b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Eso dice el folleto.",
+      "ir_a": "c2_a27"
+    },
+    {
+      "id": "c2_a26c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Era una cara. Ahora es vidrio otra vez.",
+      "ir_a": "c2_a27"
+    },
+    {
+      "id": "c2_a27",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Dígame una cosa, de replicante a replicante. Si uno de nosotros hubiera nacido, ¿usted qué haría con él?",
+      "opciones": [
+        {
+          "texto": "«Lo que me ordenen.»",
+          "efectos": { "humanidad": -2, "lealtad": 2 },
+          "ir_a": "c2_a28a"
+        },
+        {
+          "texto": "«Preguntarle cómo es.»",
+          "efectos": { "humanidad": 2, "lealtad": -2 },
+          "ir_a": "c2_a28b"
+        },
+        {
+          "texto": "«No me toca decidirlo.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_a28c"
+        }
+      ]
+    },
+    {
+      "id": "c2_a28a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Claro. Para eso lo hicieron.",
+      "ir_a": "c2_a29"
+    },
+    {
+      "id": "c2_a28b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Qué respuesta tan rara para alguien con su trabajo.",
+      "ir_a": "c2_a29"
+    },
+    {
+      "id": "c2_a28c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "A ninguno de los dos nos toca. Y aquí estamos.",
+      "ir_a": "c2_a29"
+    },
+    {
+      "id": "c2_a29",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "El señor Wallace diría que es un ángel. Yo digo que es una llave.",
+      "opciones": [
+        {
+          "texto": "«¿Llave de qué?»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_a30a"
+        },
+        {
+          "texto": "«Para mí es un expediente.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_a30b"
+        }
+      ]
+    },
+    {
+      "id": "c2_a30a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "De todo lo que no hemos podido abrir.",
+      "ir_a": "c2_a31"
+    },
+    {
+      "id": "c2_a30b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Entonces ciérrelo pronto. Hay más gente leyéndolo.",
+      "ir_a": "c2_a31"
+    },
+    {
+      "id": "c2_a31",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "La visita terminó. Luv te ofrece el cilindro original: vidrio opaco, ya sin nada adentro.",
+      "opciones": [
+        {
+          "texto": "Guardarlo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_a32a"
+        },
+        {
+          "texto": "Dejarlo en su estante",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_a32b"
+        },
+        {
+          "texto": "Guardarlo junto a la copia del número",
+          "requiere": { "marcas": ["guardo_evidencia"] },
+          "efectos": { "desviacion": 1, "pistas": 2 },
+          "ir_a": "c2_a32c"
+        }
+      ]
+    },
+    {
+      "id": "c2_a32a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Pesa menos de lo que parece. Lo guardas en la chamarra.",
+      "ir_a": "c2_a33"
+    },
+    {
+      "id": "c2_a32b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Lo regresas a su lugar entre miles iguales. En un minuto ya no sabrías cuál era.",
+      "ir_a": "c2_a33"
+    },
+    {
+      "id": "c2_a32c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Lo metes en el mismo bolsillo que la consola. Ya son dos cosas que no deberías traer.",
+      "ir_a": "c2_a33"
+    },
+    {
+      "id": "c2_a33",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "El lector se apaga solo. En la sala vuelve a no haber más luz que la del agua.",
       "ir_a": "capitulo_3"
     }
   ]
