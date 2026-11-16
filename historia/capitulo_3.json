@@ -293,6 +293,358 @@
       "id": "c3_r18",
       "fondo": "comisaria_oficina",
       "texto": "El vehículo despega hacia el sur, donde se acaba la ciudad.",
+      "ir_a": "c3_b01"
+    },
+    {
+      "id": "c3_b01",
+      "fondo": "basurero",
+      "texto": "La ciudad se acaba de golpe y empieza la basura: barcos viejos, antenas, montañas de fierro hasta el horizonte. Aquí tiran lo que ya no sirve. También a la gente.",
+      "ir_a": "c3_b02"
+    },
+    {
+      "id": "c3_b02",
+      "fondo": "basurero",
+      "texto": "Algo golpea el vehículo desde abajo. Es un arpón con cable. Luego otro. Los controles se apagan.",
+      "ir_a": "c3_b03"
+    },
+    {
+      "id": "c3_b03",
+      "fondo": "basurero",
+      "texto": "Te están bajando a jalones. Tienes unos segundos.",
+      "opciones": [
+        {
+          "texto": "Tratar de soltar los cables con el propulsor",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b04a"
+        },
+        {
+          "texto": "Apagar el motor y dejarte bajar",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b04b"
+        }
+      ]
+    },
+    {
+      "id": "c3_b04a",
+      "fondo": "basurero",
+      "texto": "Sueltas uno. El otro aguanta. Bajas torcido y golpeado, pero bajas tú.",
+      "ir_a": "c3_b05"
+    },
+    {
+      "id": "c3_b04b",
+      "fondo": "basurero",
+      "texto": "Sin motor el vehículo se posa entre la chatarra casi sin daño. Abajo ya te esperan.",
+      "ir_a": "c3_b05"
+    },
+    {
+      "id": "c3_b05",
+      "fondo": "basurero",
+      "texto": "Te rodean antes de que abras la puerta. Son veinte, treinta: flacos, tapados con plásticos, con lanzas hechas de varilla. Viven de desarmar lo que cae.",
+      "opciones": [
+        {
+          "texto": "Salir con las manos a la vista",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b07"
+        },
+        {
+          "texto": "Salir con el arma en la mano, apuntando al piso",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b07"
+        },
+        {
+          "texto": "Disparar al aire para abrir espacio",
+          "efectos": { "humanidad": -1, "desviacion": 1 },
+          "marca": "violencia_basurero",
+          "ir_a": "c3_b06"
+        }
+      ]
+    },
+    {
+      "id": "c3_b06",
+      "fondo": "basurero",
+      "texto": "El disparo rebota en todo el fierro. Retroceden tres pasos y se quedan ahí, más juntos que antes.",
+      "ir_a": "c3_b07"
+    },
+    {
+      "id": "c3_b07",
+      "fondo": "basurero",
+      "habla": "Chatarrero",
+      "texto": "Aquí lo que cae es nuestro. El carro, lo que trae y el que lo trae.",
+      "opciones": [
+        {
+          "texto": "«Soy policía. Déjenme pasar.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b08a"
+        },
+        {
+          "texto": "«No vengo por ustedes. Busco el orfanato.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b08b"
+        },
+        {
+          "texto": "Tirar de un golpe al que tienes más cerca",
+          "efectos": { "humanidad": -2, "desviacion": 1 },
+          "marca": "violencia_basurero",
+          "ir_a": "c3_b08c"
+        }
+      ]
+    },
+    {
+      "id": "c3_b08a",
+      "fondo": "basurero",
+      "habla": "Chatarrero",
+      "texto": "Aquí no hay policía. Hay gente con cosas y gente sin cosas.",
+      "ir_a": "c3_b09"
+    },
+    {
+      "id": "c3_b08b",
+      "fondo": "basurero",
+      "habla": "Chatarrero",
+      "texto": "¿El de Cotton? Nadie va con Cotton por gusto.",
+      "ir_a": "c3_b09"
+    },
+    {
+      "id": "c3_b08c",
+      "fondo": "basurero",
+      "texto": "Lo doblas de un golpe y cae sobre el fierro. Los demás abren un hueco, pero ya ninguno baja la lanza.",
+      "ir_a": "c3_b09"
+    },
+    {
+      "id": "c3_b09",
+      "fondo": "basurero",
+      "habla": "Chatarrero",
+      "texto": "¿Y qué nos deja por el paso?",
+      "opciones": [
+        {
+          "texto": "Ofrecer los créditos de tu bono",
+          "requiere": { "marcas": ["lleva_creditos"] },
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_b10a"
+        },
+        {
+          "texto": "Ofrecer las celdas de energía del vehículo",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b10b"
+        },
+        {
+          "texto": "«Nada. Me dejan pasar.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b11"
+        },
+        {
+          "texto": "Dispararle a la lanza que tienes más cerca",
+          "efectos": { "humanidad": -1, "desviacion": 1 },
+          "marca": "violencia_basurero",
+          "ir_a": "c3_b10c"
+        }
+      ]
+    },
+    {
+      "id": "c3_b10a",
+      "fondo": "basurero",
+      "habla": "Chatarrero",
+      "texto": "Con esto comemos un mes. Pase, policía.",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b10b",
+      "fondo": "basurero",
+      "texto": "Te quedas sin reserva para el regreso. Ellos se quedan con luz para todo el invierno. Se abren.",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b10c",
+      "fondo": "basurero",
+      "texto": "La varilla sale volando en dos pedazos. Nadie grita. Se cierran más.",
+      "ir_a": "c3_b11"
+    },
+    {
+      "id": "c3_b11",
+      "fondo": "basurero",
+      "texto": "Se te echan encima. Alguien te jala la chamarra por detrás.",
+      "opciones": [
+        {
+          "texto": "Abrirte paso a golpes",
+          "efectos": { "humanidad": -2, "lealtad": 1 },
+          "marca": "violencia_basurero",
+          "ir_a": "c3_b12a"
+        },
+        {
+          "texto": "Quedarte quieto, sin soltar el arma ni levantarla",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b12"
+        },
+        {
+          "texto": "Pedir apoyo por el canal",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b12"
+        }
+      ]
+    },
+    {
+      "id": "c3_b12a",
+      "fondo": "basurero",
+      "texto": "Son muchos y ninguno sabe pelear. Dura poco. No te sientes mejor después.",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b12",
+      "fondo": "basurero",
+      "texto": "Nadie contesta por el canal y nadie se mueve. Los segundos pasan. Treinta lanzas y tú.",
+      "opciones": [
+        {
+          "texto": "Mirar hacia arriba: algo zumba",
+          "requiere": { "min": { "rastro": 12 } },
+          "efectos": { "pistas": 1 },
+          "marca": "luv_despejo_camino",
+          "ir_a": "c3_b12b"
+        },
+        {
+          "texto": "Bajar la voz y hablarle solo al que manda",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c3_b12c"
+        },
+        {
+          "texto": "Levantar el arma y disparar",
+          "efectos": { "humanidad": -2, "desviacion": 1 },
+          "marca": "violencia_basurero",
+          "ir_a": "c3_b12d"
+        }
+      ]
+    },
+    {
+      "id": "c3_b12b",
+      "fondo": "basurero",
+      "texto": "Tres explosiones secas, medidas, alrededor de ti. Cuando baja el polvo, los que quedan corren. Tú no disparaste. Alguien que te viene siguiendo, sí.",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b12c",
+      "fondo": "basurero",
+      "texto": "Le dices que buscas a un niño que estuvo aquí hace treinta años. Te ve un rato largo. «Este no es de los que disparan. Déjenlo.»",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b12d",
+      "fondo": "basurero",
+      "texto": "Uno cae. Los demás corren entre la chatarra y en un momento no queda nadie. El que cayó se queda donde cayó.",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b13",
+      "fondo": "basurero",
+      "texto": "Caminas entre el fierro. Un niño te sigue a distancia, sin esconderse mucho.",
+      "opciones": [
+        {
+          "texto": "Preguntarle por dónde se llega al orfanato",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_b14"
+        },
+        {
+          "texto": "Caminar sin hablarle",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_b15"
+        }
+      ]
+    },
+    {
+      "id": "c3_b14",
+      "fondo": "basurero",
+      "habla": "Niño",
+      "texto": "Por donde sale el humo.",
+      "ir_a": "c3_b15"
+    },
+    {
+      "id": "c3_b15",
+      "fondo": "basurero",
+      "texto": "El niño no trae zapatos. Camina sobre fierro como tú sobre banqueta.",
+      "opciones": [
+        {
+          "texto": "Darle la mitad de tu ración",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b16a"
+        },
+        {
+          "texto": "Decirle que se regrese",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b16b"
+        }
+      ]
+    },
+    {
+      "id": "c3_b16a",
+      "fondo": "basurero",
+      "texto": "Se la come sin dejar de verte, por si se la quitas.",
+      "ir_a": "c3_b17"
+    },
+    {
+      "id": "c3_b16b",
+      "fondo": "basurero",
+      "texto": "No se regresa. Solo se queda un poco más atrás.",
+      "ir_a": "c3_b17"
+    },
+    {
+      "id": "c3_b17",
+      "fondo": "basurero",
+      "texto": "A tus espaldas el vehículo ya se ve chico. Sobre él, el cielo está del mismo gris de siempre.",
+      "opciones": [
+        {
+          "texto": "Revisar el cielo otra vez",
+          "requiere": { "marcas": ["luv_despejo_camino"] },
+          "efectos": { "pistas": 2 },
+          "ir_a": "c3_b18a"
+        },
+        {
+          "texto": "Marcar en la libreta el camino de regreso",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_b18b"
+        },
+        {
+          "texto": "No voltear",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_b18c"
+        }
+      ]
+    },
+    {
+      "id": "c3_b18a",
+      "fondo": "basurero",
+      "texto": "Hay un punto que no se mueve con las nubes. Te viene viendo desde que saliste de Wallace.",
+      "ir_a": "c3_b19"
+    },
+    {
+      "id": "c3_b18b",
+      "fondo": "basurero",
+      "texto": "Tres vueltas y una torre caída como referencia. Lo anotas.",
+      "ir_a": "c3_b19"
+    },
+    {
+      "id": "c3_b18c",
+      "fondo": "basurero",
+      "texto": "Lo que quedó atrás, quedó atrás.",
+      "ir_a": "c3_b19"
+    },
+    {
+      "id": "c3_b19",
+      "fondo": "basurero",
+      "texto": "El orfanato aparece al bajar una loma: una nave enorme, oxidada, con una chimenea que todavía echa humo.",
+      "opciones": [
+        {
+          "texto": "Entrar por la puerta principal",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_b20"
+        },
+        {
+          "texto": "Rodearla primero",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_b20"
+        }
+      ]
+    },
+    {
+      "id": "c3_b20",
+      "fondo": "basurero",
+      "texto": "Empujas la puerta. Pesa como la de un barco.",
       "ir_a": "capitulo_4"
     }
   ]
