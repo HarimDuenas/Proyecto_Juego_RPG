@@ -960,6 +960,363 @@
       "fondo": "wallace_archivos",
       "personaje": "luv_neutral",
       "texto": "El lector se apaga solo. En la sala vuelve a no haber más luz que la del agua.",
+      "ir_a": "c2_s01"
+    },
+    {
+      "id": "c2_s01",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Luv te acompaña de regreso. Esta vez camina a tu lado.",
+      "ir_a": "c2_s02"
+    },
+    {
+      "id": "c2_s02",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "¿Le gusta su trabajo, agente?",
+      "opciones": [
+        {
+          "texto": "«Lo hago bien.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_s03a"
+        },
+        {
+          "texto": "«Nunca me lo habían preguntado.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_s03b"
+        },
+        {
+          "texto": "«¿A usted el suyo?»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c2_s03c"
+        }
+      ]
+    },
+    {
+      "id": "c2_s03a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "No es lo que pregunté. Pero es lo que contestaría yo.",
+      "ir_a": "c2_s04"
+    },
+    {
+      "id": "c2_s03b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "A mí tampoco. Por eso lo pregunto.",
+      "ir_a": "c2_s04"
+    },
+    {
+      "id": "c2_s03c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Yo no tengo trabajo. Tengo un lugar.",
+      "ir_a": "c2_s04"
+    },
+    {
+      "id": "c2_s04",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "A mí me dieron nombre. ¿A usted cómo le dicen en su casa?",
+      "opciones": [
+        {
+          "texto": "«L.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_s05a"
+        },
+        {
+          "texto": "«Louis.»",
+          "requiere": { "marcas": ["acepto_louis_cap1"] },
+          "efectos": { "humanidad": 2, "lealtad": -2, "rastro": 2 },
+          "ir_a": "c2_s05b"
+        },
+        {
+          "texto": "«No tengo casa. Tengo un departamento.»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c2_s05c"
+        }
+      ]
+    },
+    {
+      "id": "c2_s05a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Una letra. Qué ahorro.",
+      "ir_a": "c2_s06"
+    },
+    {
+      "id": "c2_s05b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Louis. ¿Y quién se lo puso? No, no me diga. Ya lo averiguaré.",
+      "ir_a": "c2_s06"
+    },
+    {
+      "id": "c2_s05c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Y en ese departamento, ¿cómo le dicen?",
+      "ir_a": "c2_s06"
+    },
+    {
+      "id": "c2_s06",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "¿Lo espera alguien ahí?",
+      "opciones": [
+        {
+          "texto": "«Nadie.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_s07a"
+        },
+        {
+          "texto": "«Un producto de ustedes.»",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c2_s07b"
+        },
+        {
+          "texto": "«Eso no es parte del caso.»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c2_s07c"
+        }
+      ]
+    },
+    {
+      "id": "c2_s07a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Qué lástima. A nadie le gusta llegar a un cuarto vacío.",
+      "ir_a": "c2_s08"
+    },
+    {
+      "id": "c2_s07b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Una Joi. Buen modelo. Le dice a cada quien lo que quiere oír.",
+      "ir_a": "c2_s08"
+    },
+    {
+      "id": "c2_s07c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Tiene razón. Era curiosidad.",
+      "ir_a": "c2_s08"
+    },
+    {
+      "id": "c2_s08",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Pasan junto a una sala con la puerta abierta. Adentro hay cuerpos nuevos, recién hechos, esperando en fila a que alguien los revise.",
+      "opciones": [
+        {
+          "texto": "Detenerte a mirar",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c2_s09a"
+        },
+        {
+          "texto": "Seguir caminando",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_s09b"
+        }
+      ]
+    },
+    {
+      "id": "c2_s09a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Uno abre los ojos y te ve. Todavía no sabe qué es un policía.",
+      "ir_a": "c2_s10"
+    },
+    {
+      "id": "c2_s09b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "No volteas. Oyes el agua escurrir de alguno.",
+      "ir_a": "c2_s10"
+    },
+    {
+      "id": "c2_s10",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Así llegamos todos. Usted también estuvo en esa fila.",
+      "opciones": [
+        {
+          "texto": "«No me acuerdo.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_s11a"
+        },
+        {
+          "texto": "«Me acuerdo del frío.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c2_s11b"
+        }
+      ]
+    },
+    {
+      "id": "c2_s11a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Mejor. Los que se acuerdan dan problemas.",
+      "ir_a": "c2_s12"
+    },
+    {
+      "id": "c2_s11b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Luv te mira un segundo más de lo que mira a la gente. «El frío. Sí.»",
+      "ir_a": "c2_s12"
+    },
+    {
+      "id": "c2_s12",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Si encuentra algo más, tráigamelo a mí primero. Antes que a su teniente.",
+      "opciones": [
+        {
+          "texto": "«Trabajo para la policía.»",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c2_s13a"
+        },
+        {
+          "texto": "«Lo voy a pensar.»",
+          "efectos": { "desviacion": 1, "rastro": 2 },
+          "ir_a": "c2_s13b"
+        },
+        {
+          "texto": "«Ya le dije lo que sé.»",
+          "requiere": { "marcas": ["coopero_con_luv"] },
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_s13c"
+        }
+      ]
+    },
+    {
+      "id": "c2_s13a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Por ahora.",
+      "ir_a": "c2_s14"
+    },
+    {
+      "id": "c2_s13b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Piénselo. Yo voy a estar pendiente de lo que decida.",
+      "ir_a": "c2_s14"
+    },
+    {
+      "id": "c2_s13c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Me dijo lo que busca. Falta que me diga lo que encuentre.",
+      "ir_a": "c2_s14"
+    },
+    {
+      "id": "c2_s14",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Me dio gusto conocerlo, agente. Casi nunca conozco a los que retiran.",
+      "opciones": [
+        {
+          "texto": "Darle la mano",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_s15a"
+        },
+        {
+          "texto": "Asentir y salir",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_s15b"
+        }
+      ]
+    },
+    {
+      "id": "c2_s15a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Aprieta más de lo necesario. No es descuido.",
+      "ir_a": "c2_s16"
+    },
+    {
+      "id": "c2_s15b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Sientes su mirada en la espalda hasta que la puerta se cierra.",
+      "ir_a": "c2_s16"
+    },
+    {
+      "id": "c2_s16",
+      "fondo": "wallace_archivos",
+      "texto": "Afuera llueve. Abres el canal con la comisaría y contesta Joshi: «¿Qué te dieron?»",
+      "opciones": [
+        {
+          "texto": "Contarle todo: Rachael, Deckard y el registro borrado",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c2_s17a"
+        },
+        {
+          "texto": "Darle solo un nombre y dejar el resto para después",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c2_s17b"
+        },
+        {
+          "texto": "Decirle que tuviste que explicar qué buscabas",
+          "requiere": { "marcas": ["coopero_con_luv"] },
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_s17c"
+        }
+      ]
+    },
+    {
+      "id": "c2_s17a",
+      "fondo": "wallace_archivos",
+      "habla": "Joshi",
+      "texto": "Un prototipo con nombre y un blade runner que desaparece. Esto se pone peor cada día.",
+      "ir_a": "c2_s18"
+    },
+    {
+      "id": "c2_s17b",
+      "fondo": "wallace_archivos",
+      "habla": "Joshi",
+      "texto": "Un nombre. Fuiste hasta allá por un nombre. Espero que el resto venga en el reporte.",
+      "ir_a": "c2_s18"
+    },
+    {
+      "id": "c2_s17c",
+      "fondo": "wallace_archivos",
+      "habla": "Joshi",
+      "texto": "¿Que les dijiste qué? Te di una orden. Ahora Wallace sabe lo mismo que nosotros.",
+      "ir_a": "c2_s18"
+    },
+    {
+      "id": "c2_s18",
+      "fondo": "wallace_archivos",
+      "habla": "Joshi",
+      "texto": "Deckard lleva treinta años sin aparecer. Empieza por lo que sí tienes: el que la enterró.",
+      "ir_a": "c2_s19"
+    },
+    {
+      "id": "c2_s19",
+      "fondo": "wallace_archivos",
+      "texto": "El que la enterró. La granja de Morton.",
       "ir_a": "capitulo_3"
     }
   ]
