@@ -1,0 +1,299 @@
+{
+  "titulo": "Capítulo 3. El caballo de madera",
+  "inicio": "c3_r01",
+  "escenas": [
+    {
+      "id": "c3_r01",
+      "fondo": "comisaria_oficina",
+      "texto": "La sala de registros de la comisaría está vacía a esta hora. Lo que sobrevivió al Apagón cabe en una sola terminal, y casi todo son huecos.",
+      "ir_a": "c3_r02"
+    },
+    {
+      "id": "c3_r02",
+      "fondo": "comisaria_oficina",
+      "texto": "Tecleas la fecha: 14 · 3 · 21. La terminal lo piensa un rato largo.",
+      "ir_a": "c3_r03"
+    },
+    {
+      "id": "c3_r03",
+      "fondo": "comisaria_oficina",
+      "texto": "Salen dos registros de nacimiento de ese día, uno junto al otro.",
+      "opciones": [
+        {
+          "texto": "Abrir el primero",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_r04"
+        },
+        {
+          "texto": "Compararlos antes de abrirlos",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c3_r04"
+        }
+      ]
+    },
+    {
+      "id": "c3_r04",
+      "fondo": "comisaria_oficina",
+      "texto": "Un niño y una niña. Misma fecha, mismo lugar. Y el mismo código genético, letra por letra.",
+      "ir_a": "c3_r05"
+    },
+    {
+      "id": "c3_r05",
+      "fondo": "comisaria_oficina",
+      "texto": "Dos personas no pueden tener el mismo código. Uno de los registros es copia del otro: alguien quiso que el rastro se partiera en dos.",
+      "opciones": [
+        {
+          "texto": "Anotar: uno de los dos es falso",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_r06a"
+        },
+        {
+          "texto": "Preguntarte quién sabía hacer esto",
+          "efectos": { "desviacion": 1, "pistas": 1 },
+          "ir_a": "c3_r06b"
+        },
+        {
+          "texto": "Reportarlo tal cual, sin sacar conclusiones",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_r06c"
+        }
+      ]
+    },
+    {
+      "id": "c3_r06a",
+      "fondo": "comisaria_oficina",
+      "texto": "Lo escribes y lo subrayas. Falta saber cuál.",
+      "ir_a": "c3_r07"
+    },
+    {
+      "id": "c3_r06b",
+      "fondo": "comisaria_oficina",
+      "texto": "Alguien con acceso a los registros de entonces. Un policía, por ejemplo.",
+      "ir_a": "c3_r07"
+    },
+    {
+      "id": "c3_r06c",
+      "fondo": "comisaria_oficina",
+      "texto": "Lo copias al reporte como está. Que las conclusiones las saque quien firma.",
+      "ir_a": "c3_r07"
+    },
+    {
+      "id": "c3_r07",
+      "fondo": "comisaria_oficina",
+      "texto": "La niña: muerta a los pocos años, de una enfermedad hereditaria. El niño: enviado a un orfanato de las afueras. Ahí se acaba el archivo.",
+      "opciones": [
+        {
+          "texto": "Buscar el orfanato",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_r08a"
+        },
+        {
+          "texto": "Buscar el acta de defunción de la niña",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c3_r08b"
+        },
+        {
+          "texto": "Leer otra vez la línea del niño",
+          "efectos": { "humanidad": 1, "desviacion": 1 },
+          "ir_a": "c3_r08c"
+        }
+      ]
+    },
+    {
+      "id": "c3_r08a",
+      "fondo": "comisaria_oficina",
+      "texto": "No tiene dirección. Tiene coordenadas.",
+      "ir_a": "c3_r09"
+    },
+    {
+      "id": "c3_r08b",
+      "fondo": "comisaria_oficina",
+      "texto": "No hay acta. Solo la palabra «fallecida», escrita a mano en el margen.",
+      "ir_a": "c3_r09"
+    },
+    {
+      "id": "c3_r08c",
+      "fondo": "comisaria_oficina",
+      "texto": "Un niño, un orfanato y la fecha de tu caballo. La lees tres veces.",
+      "ir_a": "c3_r09"
+    },
+    {
+      "id": "c3_r09",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "El orfanato quedó dentro del basurero más grande de la ciudad. La puerta se abre detrás de ti: es Joshi. «¿Qué tienes?»",
+      "opciones": [
+        {
+          "texto": "Enseñarle los dos registros",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_r10a"
+        },
+        {
+          "texto": "Decirle solo lo del orfanato",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_r10b"
+        }
+      ]
+    },
+    {
+      "id": "c3_r10a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi lee las dos columnas. «El mismo código. Alguien hizo una copia para despistar. Uno de estos dos no existió.»",
+      "ir_a": "c3_r11"
+    },
+    {
+      "id": "c3_r10b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Un orfanato en el basurero. Ya es más de lo que teníamos ayer.",
+      "ir_a": "c3_r11"
+    },
+    {
+      "id": "c3_r11",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Un niño. Entonces hoy tiene treinta años y no sabe lo que es. O lo sabe y se esconde.",
+      "opciones": [
+        {
+          "texto": "«O lo escondieron sin preguntarle.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_r12a"
+        },
+        {
+          "texto": "«Lo encuentro y lo sabremos.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_r12b"
+        }
+      ]
+    },
+    {
+      "id": "c3_r12a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Para lo que sigue da igual.",
+      "ir_a": "c3_r13"
+    },
+    {
+      "id": "c3_r12b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Eso quiero oír.",
+      "ir_a": "c3_r13"
+    },
+    {
+      "id": "c3_r13",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Estás raro desde ayer. ¿Pasó algo en esa granja que no esté en tu reporte?",
+      "opciones": [
+        {
+          "texto": "«Nada.»",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c3_r14a"
+        },
+        {
+          "texto": "«Dormí poco.»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_r14b"
+        },
+        {
+          "texto": "«La fecha me suena de algo. Todavía no sé de qué.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_r14c"
+        }
+      ]
+    },
+    {
+      "id": "c3_r14a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi te sostiene la mirada. No insiste. Tampoco te cree.",
+      "ir_a": "c3_r15"
+    },
+    {
+      "id": "c3_r14b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Pues duerme. Te necesito entero.",
+      "ir_a": "c3_r15"
+    },
+    {
+      "id": "c3_r14c",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Cuando lo sepas me lo dices. A mí primero.",
+      "ir_a": "c3_r15"
+    },
+    {
+      "id": "c3_r15",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Ve a ese orfanato. Y lleva el arma cargada: allá afuera la placa no sirve.",
+      "opciones": [
+        {
+          "texto": "Revisar el arma frente a ella",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_r16a"
+        },
+        {
+          "texto": "«Prefiero no usarla.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_r16b"
+        }
+      ]
+    },
+    {
+      "id": "c3_r16a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Cargador lleno, seguro puesto. Joshi asiente y sale.",
+      "ir_a": "c3_r17"
+    },
+    {
+      "id": "c3_r16b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Preferir es de humanos. Tú llévala.",
+      "ir_a": "c3_r17"
+    },
+    {
+      "id": "c3_r17",
+      "fondo": "comisaria_oficina",
+      "texto": "Antes de salir pasas por tu casillero. No cabe mucho en la chamarra.",
+      "opciones": [
+        {
+          "texto": "Llevar los créditos de tu bono, por si hay que pagar algo",
+          "efectos": { "pistas": 1 },
+          "marca": "lleva_creditos",
+          "ir_a": "c3_r18"
+        },
+        {
+          "texto": "Llevar munición extra",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_r18"
+        },
+        {
+          "texto": "Llevar la libreta y nada más",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_r18"
+        }
+      ]
+    },
+    {
+      "id": "c3_r18",
+      "fondo": "comisaria_oficina",
+      "texto": "El vehículo despega hacia el sur, donde se acaba la ciudad.",
+      "ir_a": "capitulo_4"
+    }
+  ]
+}
