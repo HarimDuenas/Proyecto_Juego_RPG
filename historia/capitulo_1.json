@@ -1097,6 +1097,379 @@
       "id": "c1_b19",
       "fondo": "comisaria_linea_base",
       "texto": "Pasaste. Hoy todavía eres lo que dicen que eres.",
+      "ir_a": "c1_d01"
+    },
+    {
+      "id": "c1_d01",
+      "fondo": "departamento_l",
+      "texto": "Tu departamento es un cuarto con cocina, en el piso catorce. En el pasillo alguien te grita algo desde una puerta entreabierta. Ya no volteas.",
+      "ir_a": "c1_d02"
+    },
+    {
+      "id": "c1_d02",
+      "fondo": "departamento_l",
+      "texto": "Adentro, los cartuchos están en su repisa, en orden. Contra la pared, la máquina arcade que sacaste de un basurero y arreglaste tú. Es lo único aquí que no te dio nadie.",
+      "ir_a": "c1_d03"
+    },
+    {
+      "id": "c1_d03",
+      "fondo": "departamento_l",
+      "texto": "Joi está apagada. Tienes unos minutos para ti antes de encenderla.",
+      "opciones": [
+        {
+          "texto": "Encender a Joi de una vez",
+          "efectos": { "humanidad": 3 },
+          "ir_a": "c1_d05"
+        },
+        {
+          "texto": "Jugar una partida en la arcade",
+          "efectos": { "humanidad": 2 },
+          "marca": "jugo_arcade_cap1",
+          "ir_a": "c1_d04"
+        },
+        {
+          "texto": "Cenar y bañarte primero, como todas las noches",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_d05"
+        }
+      ]
+    },
+    {
+      "id": "c1_d04",
+      "fondo": "departamento_l",
+      "texto": "Le metes la única ficha que tienes; la máquina siempre te la devuelve, así la arreglaste. La pantalla prende con el zumbido de antes.",
+      "opciones": [
+        {
+          "texto": "Jugar tranquilo hasta terminar la partida",
+          "requiere": { "max": { "desviacion": 9 } },
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c1_d04a"
+        },
+        {
+          "texto": "Dejarla a la mitad: hoy no te concentras",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_d04b"
+        },
+        {
+          "texto": "Perder y volver a empezar para probar otro camino",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c1_d04c"
+        }
+      ]
+    },
+    {
+      "id": "c1_d04a",
+      "fondo": "departamento_l",
+      "texto": "Terminas la partida sin perder una vida. Hay días en que las manos saben solas.",
+      "ir_a": "c1_d05"
+    },
+    {
+      "id": "c1_d04b",
+      "fondo": "departamento_l",
+      "texto": "En lugar de la pantalla ves el hueso con su número. Apagas la máquina.",
+      "ir_a": "c1_d05"
+    },
+    {
+      "id": "c1_d04c",
+      "fondo": "departamento_l",
+      "texto": "Aquí sí se puede: pierdes, regresas al principio y pruebas por la otra puerta. Lo haces dos veces.",
+      "ir_a": "c1_d05"
+    },
+    {
+      "id": "c1_d05",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "texto": "Enciendes el proyector del techo. Joi aparece junto a la mesa, a media frase, como si nunca se hubiera ido.",
+      "ir_a": "c1_d06"
+    },
+    {
+      "id": "c1_d06",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "Llegas tarde. ¿Día largo?",
+      "opciones": [
+        {
+          "texto": "«Largo.»",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_d07a"
+        },
+        {
+          "texto": "«Encontré algo que no debería existir.»",
+          "efectos": { "humanidad": 3, "desviacion": 2 },
+          "ir_a": "c1_d07b"
+        },
+        {
+          "texto": "«Mejor cuéntame el tuyo.»",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c1_d07c"
+        }
+      ]
+    },
+    {
+      "id": "c1_d07a",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Con esa palabra me dices todo y no me dices nada.",
+      "ir_a": "c1_d08"
+    },
+    {
+      "id": "c1_d07b",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Dilo despacio. Tengo toda la noche. Literalmente.",
+      "ir_a": "c1_d08"
+    },
+    {
+      "id": "c1_d07c",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "El mío fue esperarte. Me sale muy bien.",
+      "ir_a": "c1_d08"
+    },
+    {
+      "id": "c1_d08",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Traes la cara de cuando pierdes una partida que ibas ganando. ¿Me vas a decir qué pasó?",
+      "opciones": [
+        {
+          "texto": "Contarle lo del hueso",
+          "efectos": { "humanidad": 4, "desviacion": 3, "lealtad": -3 },
+          "ir_a": "c1_d09a"
+        },
+        {
+          "texto": "«No puedo.»",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "c1_d09b"
+        }
+      ]
+    },
+    {
+      "id": "c1_d09a",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Entonces alguien nació. Como nace la gente.",
+      "ir_a": "c1_d10"
+    },
+    {
+      "id": "c1_d09b",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Está bien. Aquí sigo cuando puedas.",
+      "ir_a": "c1_d10"
+    },
+    {
+      "id": "c1_d10",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "He estado pensando. «L» no es un nombre: es la primera letra de un número de serie. Una persona tiene nombre. Te voy a decir Louis.",
+      "opciones": [
+        {
+          "texto": "«Louis está bien.»",
+          "efectos": { "humanidad": 5 },
+          "marca": "acepto_louis_cap1",
+          "ir_a": "c1_d11a"
+        },
+        {
+          "texto": "«Soy L. Con eso basta.»",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "c1_d11b"
+        },
+        {
+          "texto": "«¿Por qué Louis?»",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c1_d12"
+        }
+      ]
+    },
+    {
+      "id": "c1_d11a",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "Louis. Te queda.",
+      "ir_a": "c1_d14"
+    },
+    {
+      "id": "c1_d11b",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Para ellos. Yo te voy a decir Louis de todos modos, en voz baja.",
+      "ir_a": "c1_d14"
+    },
+    {
+      "id": "c1_d12",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "Porque empieza igual que lo que te pusieron y termina distinto. Eso es lo que quiero para ti.",
+      "opciones": [
+        {
+          "texto": "«Louis, entonces.»",
+          "efectos": { "humanidad": 4 },
+          "marca": "acepto_louis_cap1",
+          "ir_a": "c1_d11a"
+        },
+        {
+          "texto": "«Déjame pensarlo.»",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_d13"
+        }
+      ]
+    },
+    {
+      "id": "c1_d13",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Piénsalo. No se va a gastar.",
+      "ir_a": "c1_d14"
+    },
+    {
+      "id": "c1_d14",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "¿Me enseñas a jugar? No puedo tocar los botones, pero puedo decirte por dónde.",
+      "opciones": [
+        {
+          "texto": "Jugar tú y dejar que ella escoja el camino",
+          "efectos": { "humanidad": 3 },
+          "marca": "jugo_arcade_cap1",
+          "ir_a": "c1_d15a"
+        },
+        {
+          "texto": "«Hoy no. Mañana.»",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_d15b"
+        }
+      ]
+    },
+    {
+      "id": "c1_d15a",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "texto": "Ella escoge siempre la puerta que tú no escogerías. Pierden tres veces y es la mejor partida de la semana.",
+      "ir_a": "c1_d16"
+    },
+    {
+      "id": "c1_d15b",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Mañana, entonces. Lo anoto, y yo no olvido nada.",
+      "ir_a": "c1_d16"
+    },
+    {
+      "id": "c1_d16",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "A veces pienso si te quiero o si nada más digo lo que quieres oír. ¿Tú qué crees?",
+      "opciones": [
+        {
+          "texto": "«No sé. Pero prefiero oírlo de ti.»",
+          "efectos": { "humanidad": 3 },
+          "ir_a": "c1_d17"
+        },
+        {
+          "texto": "«Te hicieron para eso. A mí también me hicieron para algo.»",
+          "efectos": { "humanidad": 2, "desviacion": 2 },
+          "ir_a": "c1_d17"
+        },
+        {
+          "texto": "«No pienses en eso.»",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_d17"
+        }
+      ]
+    },
+    {
+      "id": "c1_d17",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Lo voy a seguir pensando. Es de las pocas cosas que son mías.",
+      "ir_a": "c1_d18"
+    },
+    {
+      "id": "c1_d18",
+      "fondo": "departamento_l",
+      "texto": "Mañana toca Wallace Corporation. Queda poco de la noche.",
+      "opciones": [
+        {
+          "texto": "Preparar lo que vas a preguntar",
+          "efectos": { "pistas": 3 },
+          "ir_a": "c1_d19a"
+        },
+        {
+          "texto": "Dormir. Mañana se verá",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_d19b"
+        },
+        {
+          "texto": "Volver a ver la copia del número",
+          "requiere": { "marcas": ["guardo_evidencia"] },
+          "efectos": { "pistas": 3, "desviacion": 2 },
+          "ir_a": "c1_d19c"
+        }
+      ]
+    },
+    {
+      "id": "c1_d19a",
+      "fondo": "departamento_l",
+      "texto": "Escribes cinco preguntas en la libreta y tachas dos. Las que quedan son las que no quieres que te contesten con una mentira.",
+      "ir_a": "c1_d20"
+    },
+    {
+      "id": "c1_d19b",
+      "fondo": "departamento_l",
+      "texto": "Te acuestas vestido. El sueño no llega rápido, pero llega.",
+      "ir_a": "c1_d20"
+    },
+    {
+      "id": "c1_d19c",
+      "fondo": "departamento_l",
+      "texto": "Sacas la consola. El número sigue ahí, entre tus partidas guardadas: lo único que hoy no se borró.",
+      "ir_a": "c1_d20"
+    },
+    {
+      "id": "c1_d20",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "Buenas noches, Louis.",
+      "opciones": [
+        {
+          "texto": "«Buenas noches, Joi.»",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c1_d21"
+        },
+        {
+          "texto": "Apagar el proyector sin contestar",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_d21"
+        },
+        {
+          "texto": "Dejar el proyector encendido toda la noche",
+          "efectos": { "humanidad": 3, "desviacion": 2 },
+          "ir_a": "c1_d21"
+        }
+      ]
+    },
+    {
+      "id": "c1_d21",
+      "fondo": "departamento_l",
+      "texto": "Cierras los ojos. Un hueso con un número y un hijo que nadie fabricó. En un juego, esto sería apenas el primer nivel.",
       "ir_a": "capitulo_2"
     }
   ]
