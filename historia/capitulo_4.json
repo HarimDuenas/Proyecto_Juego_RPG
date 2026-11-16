@@ -1,0 +1,270 @@
+{
+  "titulo": "Capítulo 4. El recuerdo",
+  "inicio": "c4_a01",
+  "escenas": [
+    {
+      "id": "c4_a01",
+      "fondo": "cupula_stelline",
+      "texto": "La cúpula de la doctora Stelline está fuera de la ciudad, en un terreno blanco donde no crece nada. El aire huele a limpio y a encerrado.",
+      "ir_a": "c4_a02"
+    },
+    {
+      "id": "c4_a02",
+      "fondo": "cupula_stelline",
+      "texto": "En la entrada hay un intercomunicador y una cámara. Del otro lado, alguien espera que digas algo.",
+      "opciones": [
+        {
+          "texto": "Mostrar la placa y decir que es un caso oficial",
+          "efectos": { "lealtad": 1, "rastro": 2 },
+          "ir_a": "c4_a03"
+        },
+        {
+          "texto": "Decir que vienes a ver a la doctora Stelline",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_a03"
+        },
+        {
+          "texto": "Mirar la cúpula antes de anunciarte",
+          "efectos": { "desviacion": 1, "pistas": 1 },
+          "ir_a": "c4_a03"
+        }
+      ]
+    },
+    {
+      "id": "c4_a03",
+      "fondo": "cupula_stelline",
+      "texto": "La puerta se abre sola. Adentro todo es blanco, sin ventanas, y el único ruido es el de tus pasos.",
+      "ir_a": "c4_a04"
+    },
+    {
+      "id": "c4_a04",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "habla": "Ana",
+      "texto": "Usted debe ser el blade runner. Siéntese. No toque nada que no le haya dado.",
+      "opciones": [
+        {
+          "texto": "Decir que vienes por el caso de una replicante",
+          "efectos": { "lealtad": 1, "rastro": 1 },
+          "ir_a": "c4_a05"
+        },
+        {
+          "texto": "Preguntar cómo se fabrica un recuerdo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_a05"
+        },
+        {
+          "texto": "Sentarte y esperar",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_a05"
+        }
+      ]
+    },
+    {
+      "id": "c4_a05",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "habla": "Ana",
+      "texto": "Los recuerdos no se copian. Se construyen con lo que uno recuerda de haberlos vivido. Por eso duelen cuando están bien hechos.",
+      "ir_a": "c4_a06"
+    },
+    {
+      "id": "c4_a06",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "habla": "Ana",
+      "texto": "¿Qué necesita?",
+      "opciones": [
+        {
+          "texto": "Preguntar si un recuerdo puede ser real",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c4_a07"
+        },
+        {
+          "texto": "Preguntar quién le encarga los recuerdos",
+          "efectos": { "pistas": 1, "rastro": 1 },
+          "ir_a": "c4_a07"
+        },
+        {
+          "texto": "Preguntar si puede ver una cosa",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_a07"
+        }
+      ]
+    },
+    {
+      "id": "c4_a07",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "texto": "Ana deja la herramienta. Sus ojos se quedan en el caballo de madera que traes en la mano.",
+      "ir_a": "c4_a08"
+    },
+    {
+      "id": "c4_a08",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "texto": "El caballo queda entre los dos. Ana espera.",
+      "opciones": [
+        {
+          "texto": "Ponerlo en la mesa",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_a09a"
+        },
+        {
+          "texto": "Decirle que es tuyo",
+          "efectos": { "humanidad": 1, "desviacion": 1 },
+          "ir_a": "c4_a09b"
+        },
+        {
+          "texto": "Preguntarle qué ve",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_a09c"
+        }
+      ]
+    },
+    {
+      "id": "c4_a09a",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "habla": "Ana",
+      "texto": "Nadie diseña un recuerdo para que lo olviden. ¿Usted lo vivió?",
+      "ir_a": "c4_a10"
+    },
+    {
+      "id": "c4_a09b",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "habla": "Ana",
+      "texto": "Los casos no tienen recuerdos. Las personas sí.",
+      "ir_a": "c4_a10"
+    },
+    {
+      "id": "c4_a09c",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "habla": "Ana",
+      "texto": "Veo a un niño. Veo el miedo de estar solo. Y veo que alguien lo vivió de verdad.",
+      "ir_a": "c4_a10"
+    },
+    {
+      "id": "c4_a10",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "texto": "Ana sostiene el caballo con las dos manos. No parece una pieza de museo: parece algo que alguien usó hasta gastarlo.",
+      "opciones": [
+        {
+          "texto": "Preguntar si puede saber si es real",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c4_a11"
+        },
+        {
+          "texto": "Preguntar quién lo vivió",
+          "efectos": { "pistas": 1, "desviacion": 1 },
+          "ir_a": "c4_a11"
+        },
+        {
+          "texto": "Decirle que no importa",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_a11"
+        }
+      ]
+    },
+    {
+      "id": "c4_a11",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "habla": "Ana",
+      "texto": "Los recuerdos que hago llevan algo que no se puede falsificar: alguien tuvo que vivirlos primero.",
+      "ir_a": "c4_a12"
+    },
+    {
+      "id": "c4_a12",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "habla": "Ana",
+      "texto": "¿Qué más quiere saber?",
+      "opciones": [
+        {
+          "texto": "Preguntar si el recuerdo es real",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c4_a13"
+        },
+        {
+          "texto": "Preguntar para quién lo diseñó",
+          "efectos": { "pistas": 1, "rastro": 1 },
+          "ir_a": "c4_a13"
+        },
+        {
+          "texto": "Pedirle que no se lo cuente a nadie",
+          "efectos": { "desviacion": 1, "humanidad": 1 },
+          "ir_a": "c4_a13"
+        }
+      ]
+    },
+    {
+      "id": "c4_a13",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_llora",
+      "habla": "Ana",
+      "texto": "Es real. Alguien lo vivió.",
+      "ir_a": "c4_a14"
+    },
+    {
+      "id": "c4_a14",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_llora",
+      "texto": "Ana no aparta la vista del caballo. Tú tampoco.",
+      "opciones": [
+        {
+          "texto": "Darle las gracias",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_a15"
+        },
+        {
+          "texto": "Preguntarle quién era",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c4_a15"
+        },
+        {
+          "texto": "No decir nada",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_a15"
+        }
+      ]
+    },
+    {
+      "id": "c4_a15",
+      "fondo": "cupula_stelline",
+      "texto": "Ana te devuelve el caballo. Afuera vuelve a llover, y el blanco de la cúpula queda atrás como una luz que se apaga.",
+      "ir_a": "c4_a16"
+    },
+    {
+      "id": "c4_a16",
+      "fondo": "calle_anuncios",
+      "texto": "La prueba de línea base te espera al otro lado de la ciudad. Tienes el caballo en la mano y una pregunta que no te vas a poder sacar de encima.",
+      "opciones": [
+        {
+          "texto": "Llamar a Joshi y reportarte",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c4_a17"
+        },
+        {
+          "texto": "Ir directo a la prueba, sin llamar a nadie",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c4_a17"
+        },
+        {
+          "texto": "Quedarte un momento bajo la lluvia",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c4_a17"
+        }
+      ]
+    },
+    {
+      "id": "c4_a17",
+      "fondo": "calle_anuncios",
+      "texto": "La sala de línea base está al final del pasillo. Las preguntas empiezan en cuanto te sientas.",
+      "ir_a": "capitulo_5"
+    }
+  ]
+}
