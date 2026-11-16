@@ -35,13 +35,13 @@ Cada escena es un bloque como este dentro del JSON de su capítulo. El formato e
   "opciones": [
     {
       "texto": "Borrar todo, como ordena",
-      "efectos": { "lealtad": 5 },
+      "efectos": { "lealtad": 4 },
       "ir_a": "c1_oficina_04"
     },
     {
       "texto": "Guardar una prueba sin decirle",
       "requiere": { "min": { "humanidad": 40 } },
-      "efectos": { "desviacion": 5, "pistas": 3 },
+      "efectos": { "desviacion": 3, "pistas": 2 },
       "marca": "guardo_evidencia",
       "ir_a": "c1_oficina_05"
     }
@@ -50,7 +50,7 @@ Cada escena es un bloque como este dentro del JSON de su capítulo. El formato e
 ```
 
 - `id` empieza con el capítulo: `p_` para el prólogo y `c1_` a `c7_` para los capítulos.
-- `efectos` suma o resta a las estadísticas.
+- `efectos` suma o resta a las estadísticas. Los números son chicos: casi siempre 1, y lo que sube `lealtad` le baja lo mismo a `humanidad` cuando la decisión es entre obedecer y no obedecer. La tabla está en [02-arbol-de-decisiones.md](02-arbol-de-decisiones.md), en «Cuánto mueve cada decisión».
 - `requiere` hace que la opción solo aparezca si el jugador cumple lo que pide. Acepta cuatro cosas, todas opcionales: `min` (estadística de ese número o más), `max` (de ese número o menos), `marcas` (banderas que debe tener) y `sin_marcas` (banderas que no debe tener). Por ejemplo: `{ "min": { "humanidad": 60 }, "max": { "rastro": 40 }, "marcas": ["deckard_confia"] }`.
 - Una escena continúa de una sola forma: con `opciones`, con `ir_a` si solo avanza, o con `final` si ahí termina la partida.
 - Cada archivo de capítulo lleva arriba su `titulo`, el `inicio` (el `id` de su primera escena) y la lista de `escenas`.

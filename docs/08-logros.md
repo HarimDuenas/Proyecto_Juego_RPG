@@ -17,7 +17,7 @@ Los dos del prólogo ya funcionan. Los demás están **pendientes**: tienen nomb
 | # | Nombre | Cómo se gana | Capítulo | Estado |
 |---|---|---|---|---|
 | 1 | Hay para dos | Preguntar por el ajo, preguntar qué vio Sapper y apagar la estufa | Prólogo | Listo |
-| 2 | Sin novedad | Terminar el prólogo con `lealtad` de 78 o más | Prólogo | Listo |
+| 2 | Sin novedad | Terminar el prólogo con `lealtad` de 62 o más | Prólogo | Listo |
 | 3 | Última ficha | Jugar en la arcade las dos veces que L está en su departamento | 1 y 4 | Pendiente |
 | 4 | Ni una palabra | Ocultarle todo a Luv y salir de Wallace con `rastro` bajo | 2 | Pendiente |
 | 5 | Donde lo recordaba | Encontrar el caballo sin pedirle ayuda a Mister Cotton | 3 | Pendiente |
@@ -75,7 +75,7 @@ Si además lleva `en`, solo se revisa al llegar a esa escena. Sirve para los log
   "nombre": "Sin novedad",
   "descripcion": "Retiraste a Sapper Morton sin salirte del protocolo.",
   "en": "p_28",
-  "requiere": { "min": { "lealtad": 78 } }
+  "requiere": { "min": { "lealtad": 62 } }
 }
 ```
 
