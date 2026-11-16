@@ -104,7 +104,7 @@ Lo que más tiempo se lleva es escribir los capítulos: del 19 al 25 hay que esc
 | Juntos | Capítulo 7 y todos los finales | |
 | Assets | Los genera todos | Avisa si a sus capítulos les falta alguno |
 | Pruebas | Corre el validador antes de cada Pull Request | Juega cada capítulo terminado y anota lo que no se entiende o se rompe |
-| GitHub | Revisa y mergea los Pull Request | Trabaja en sus ramas y abre Pull Request |
+| GitHub | Trabaja en sus ramas, abre Pull Request y aprueba los de Edson | Trabaja en sus ramas, abre Pull Request y aprueba los de Enrique |
 
 El motor va primero porque sin él no se puede probar nada de lo demás. Por eso la fase 1 la hace una sola persona y es corta.
 
@@ -114,8 +114,10 @@ Enrique trabaja con Claude y Edson no, así que el código quedó cargado del la
 
 1. Nadie trabaja directo en `main`. `main` solo recibe cambios por Pull Request.
 2. Cada tarea va en su rama, con nombre `tipo/area/descripcion`. Por ejemplo `feat/historia/capitulo-4` o `fix/menu/boton-cargar`.
-3. Los commits llevan el formato `tipo(area): descripción`. Por ejemplo `feat(historia): add chapter 4 confrontation branch`.
-4. Al terminar se sube la rama y se abre el Pull Request. El otro lo revisa antes de mergear.
+3. Los commits llevan el formato `tipo(area): descripción`, con la descripción en español. Por ejemplo `feat(historia): Se agregó la llegada a la cúpula de Ana Stelline`.
+4. Al terminar se sube la rama y se abre el Pull Request. No se mergea hasta que el otro lo aprueba; con la aprobación, cualquiera de los dos puede mergear.
 5. Antes de empezar una tarea nueva: `git checkout main` y `git pull`.
 
 Los tipos que usamos: `feat` para algo nuevo, `fix` para un arreglo, `docs` para documentación, `test` para pruebas y `chore` para configuración.
+
+El paso a paso, con los comandos y qué hacer cuando algo sale mal, está en [07-como-trabajamos-en-github.md](07-como-trabajamos-en-github.md).
