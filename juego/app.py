@@ -18,7 +18,8 @@ class Aplicacion:
     def __init__(self):
         pygame.init()
         pygame.display.set_caption(config.TITULO)
-        self.ventana = pygame.display.set_mode((config.ANCHO, config.ALTO))
+        self.pantalla_completa = False
+        self.ventana = self._abrir_ventana()
         self.reloj = pygame.time.Clock()
         self.corriendo = True
 
@@ -30,6 +31,24 @@ class Aplicacion:
             self.pantalla = PantallaJuego(cargar_historia())
         except ErrorDeHistoria as error:
             self.aviso = str(error)
+
+    def _abrir_ventana(self):
+        """Abre la ventana en el modo que toca: ventana o pantalla completa.
+
+        El juego siempre se dibuja a 1280 x 720. Con SCALED, Pygame estira esa
+        imagen hasta llenar el monitor sin deformarla (si el monitor no es
+        16:9 deja franjas negras) y convierte solo la posición del ratón. Por
+        eso ninguna pantalla necesita saber en qué modo está.
+        """
+        banderas = pygame.SCALED
+        if self.pantalla_completa:
+            banderas |= pygame.FULLSCREEN
+        return pygame.display.set_mode((config.ANCHO, config.ALTO), banderas)
+
+    def cambiar_pantalla_completa(self):
+        """Pasa de ventana a pantalla completa, o de regreso."""
+        self.pantalla_completa = not self.pantalla_completa
+        self.ventana = self._abrir_ventana()
 
     def ejecutar(self, max_cuadros=None):
         """Corre el juego hasta que se cierra la ventana.
@@ -58,8 +77,19 @@ class Aplicacion:
                 self.corriendo = False
             elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
                 self.corriendo = False
+            elif self._pide_pantalla_completa(evento):
+                self.cambiar_pantalla_completa()
             elif self.pantalla:
                 self.pantalla.manejar_evento(evento)
+
+    def _pide_pantalla_completa(self, evento):
+        """F11 o Alt + Enter, que es lo que usan casi todos los juegos."""
+        if evento.type != pygame.KEYDOWN:
+            return False
+        if evento.key == pygame.K_F11:
+            return True
+        alt = getattr(evento, "mod", 0) & pygame.KMOD_ALT
+        return bool(alt) and evento.key in (pygame.K_RETURN, pygame.K_KP_ENTER)
 
     def _actualizar(self, dt):
         if self.pantalla:

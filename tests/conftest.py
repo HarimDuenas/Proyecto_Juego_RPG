@@ -95,11 +95,15 @@ def historia(carpeta_historia):
 
 
 @pytest.fixture(scope="session")
-def ventana():
-    """Una ventana invisible, para probar lo que dibuja con Pygame."""
+def _pygame():
     import pygame
 
     pygame.init()
-    superficie = pygame.display.set_mode((1280, 720))
-    yield superficie
+    yield pygame
     pygame.quit()
+
+
+@pytest.fixture
+def ventana(_pygame):
+    """Una ventana invisible, para probar lo que dibuja con Pygame."""
+    return _pygame.display.set_mode((1280, 720))

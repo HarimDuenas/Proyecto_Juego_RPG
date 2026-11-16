@@ -90,4 +90,11 @@ Al llegar a un final sale su imagen, su nombre y el texto de cierre. Si es la pr
 
 ## Tamaño de la ventana
 
-1280 × 720. Todas las imágenes se piden a ese tamaño. Ver [05-assets.md](05-assets.md).
+El juego tiene dos modos:
+
+- **Ventana**, de 1280 × 720. Es como abre.
+- **Pantalla completa.** Se cambia con **F11** o con **Alt + Enter**, y con las mismas teclas se regresa.
+
+El juego siempre se dibuja a 1280 × 720 y en pantalla completa esa imagen se estira hasta llenar el monitor, sin deformarse. En un monitor que no sea 16:9 quedan franjas negras a los lados o arriba y abajo. Por eso todas las imágenes se siguen pidiendo a 1280 × 720. Ver [05-assets.md](05-assets.md).
+
+**Pendiente para la fase 2:** que el modo también se pueda cambiar desde el menú y la pausa, y que el juego recuerde cuál se usó la última vez.
