@@ -4,15 +4,15 @@ Este archivo dice cómo se gana cada logro. Si quieres descubrirlos jugando, no 
 
 ## Qué son
 
-Son 22. Los 12 finales cuentan como logros y hay 10 más que se ganan por combinaciones de lo que hace el jugador a lo largo de la historia.
+Son 23. Los 12 finales cuentan como logros y hay 11 más que se ganan por combinaciones de lo que hace el jugador a lo largo de la historia.
 
 - **Son del jugador, no de la partida.** Se guardan en `guardado/progreso.json`, aparte de las ranuras. Empezar una partida nueva o reemplazar una ranura no los borra.
-- **El jugador no ve los que le faltan.** En la pantalla de Logros salen como «????», sin nombre ni pista. Lo único que se ve es el contador: «Logros 3 / 22».
+- **El jugador no ve los que le faltan.** En la pantalla de Logros salen como «????», sin nombre ni pista. Lo único que se ve es el contador: «Logros 3 / 23».
 - **Al ganar uno sale una ficha** al centro de la pantalla, en ese mismo instante. Más abajo se explica.
 
 ## La lista
 
-Los dos del prólogo y el del capítulo 2 ya funcionan. Los demás están **pendientes**: tienen nombre y frase, pero su condición se escribe cuando exista el capítulo. Lo que dice «Cómo se gana» en esos es la idea, no la regla final.
+Los del prólogo, el capítulo 2 y el capítulo 3 ya funcionan. Los demás están **pendientes**: tienen nombre y frase, pero su condición se escribe cuando exista el capítulo. Lo que dice «Cómo se gana» en esos es la idea, no la regla final.
 
 | # | Nombre | Cómo se gana | Capítulo | Estado |
 |---|---|---|---|---|
@@ -20,15 +20,16 @@ Los dos del prólogo y el del capítulo 2 ya funcionan. Los demás están **pend
 | 2 | Sin novedad | Terminar el prólogo con `lealtad` de 62 o más | Prólogo | Listo |
 | 3 | Última ficha | Jugar en la arcade las dos veces que L está en su departamento | 1 y 4 | Pendiente |
 | 4 | Ni una palabra | No decirle a Luv qué buscas y salir de Wallace con `rastro` de 4 o menos | 2 | Listo |
-| 5 | Donde lo recordaba | Encontrar el caballo sin pedirle ayuda a Mister Cotton | 3 | Pendiente |
-| 6 | Cuarenta y ocho horas | Decirle la verdad a Joshi después de fallar la prueba | 4 | Pendiente |
-| 7 | Un trago | Aceptar todo lo que Deckard ofrece en el hotel | 5 | Pendiente |
-| 8 | Dime Louis | Aceptar el nombre cada vez que Joi lo usa | 1, 4 y 6 | Pendiente |
-| 9 | Fantasma | Llegar al muro del mar con `rastro` de 20 o menos | 7 | Pendiente |
-| 10 | Todos los caminos | Tener los 12 logros de final | Todo el juego | Listo, pero depende de los finales |
-| 11 a 22 | Los 12 finales | Terminar la partida con ese final. Ver [03-finales.md](03-finales.md) | 7 | Esperan a que se escriban los finales |
+| 5 | Donde lo recordaba | Encontrar el caballo guiado solo por el recuerdo: sin pedirle ayuda a Mister Cotton, bajando a oscuras y con los ojos cerrados | 3 | Listo |
+| 6 | Sin un disparo | Cruzar el basurero sin usar violencia y sin que Luv despeje el camino | 3 | Listo |
+| 7 | Cuarenta y ocho horas | Decirle la verdad a Joshi después de fallar la prueba | 4 | Pendiente |
+| 8 | Un trago | Aceptar todo lo que Deckard ofrece en el hotel | 5 | Pendiente |
+| 9 | Dime Louis | Aceptar el nombre cada vez que Joi lo usa | 1, 4 y 6 | Pendiente |
+| 10 | Fantasma | Llegar al muro del mar con `rastro` de 20 o menos | 7 | Pendiente |
+| 11 | Todos los caminos | Tener los 12 logros de final | Todo el juego | Listo, pero depende de los finales |
+| 12 a 23 | Los 12 finales | Terminar la partida con ese final. Ver [03-finales.md](03-finales.md) | 7 | Esperan a que se escriban los finales |
 
-El logro 8 se llama «Dime Louis» y no «Louis» porque ya hay un final con ese nombre.
+El logro 9 se llama «Dime Louis» y no «Louis» porque ya hay un final con ese nombre.
 
 ### Marcas que ya dejan los capítulos escritos
 
@@ -43,7 +44,7 @@ Las que faltan llevarían el mismo nombre con su capítulo: `jugo_arcade_cap4`, 
 
 ## La ficha
 
-Cuando el jugador gana un logro, el juego se detiene y al centro aparece una ficha de expediente de la policía: el número de serie de L, el número de registro (cuántos lleva de 22), el nombre del logro, su frase y un sello de «DESBLOQUEADO» que cae encima.
+Cuando el jugador gana un logro, el juego se detiene y al centro aparece una ficha de expediente de la policía: el número de serie de L, el número de registro (cuántos lleva de 23), el nombre del logro, su frase y un sello de «DESBLOQUEADO» que cae encima.
 
 - Sale **en el momento**: justo después de la elección que completó el logro, no al final del capítulo.
 - Se cierra con Enter, con clic o sola a los 4 segundos. Durante el primer medio segundo no se puede cerrar, para que no se vaya con el mismo Enter con el que se eligió la opción.
@@ -87,7 +88,7 @@ Si además lleva `en`, solo se revisa al llegar a esa escena. Sirve para los log
 
 **`todos_los_finales`.** Se gana al tener todos los logros de final. Solo lo usa «Todos los caminos».
 
-**`pendiente`.** Todavía no tiene condición. Cuenta en el total de 22, pero no se puede ganar. Cuando se escriba su capítulo, se cambia `"pendiente": true` por su `requiere`.
+**`pendiente`.** Todavía no tiene condición. Cuenta en el total de 23, pero no se puede ganar. Cuando se escriba su capítulo, se cambia `"pendiente": true` por su `requiere`.
 
 ## Las marcas de los logros
 
@@ -115,14 +116,14 @@ Los nombres de los 12 finales para el campo `final` son: `la_nieve`, `louis`, `l
 
 La pantalla no tiene que calcular nada. La aplicación ya trae las dos cosas que necesita:
 
-- `app.logros`: la lista de los 22, en orden. Cada uno tiene `id`, `nombre` y `descripcion`.
+- `app.logros`: la lista de los 23, en orden. Cada uno tiene `id`, `nombre` y `descripcion`.
 - `app.logros_desbloqueados`: los `id` de los que el jugador ya tiene.
 
 Con eso, por cada logro de la lista: si su `id` está en los desbloqueados se muestra el nombre y la frase; si no, «????». El contador es cuántos hay en `app.logros_desbloqueados` y cuántos en `app.logros`.
 
 ## Qué revisa el validador
 
-`py -m juego.validador` dice cuántos logros ya se pueden ganar y cuántos hay, por ejemplo «Logros: 2 listos de 22». Además:
+`py -m juego.validador` dice cuántos logros ya se pueden ganar y cuántos hay, por ejemplo «Logros: 5 listos de 23». Además:
 
 - **Error:** un logro que se revisa en una escena que no existe, o un final de la historia que no tiene logro (casi siempre es un nombre mal escrito).
 - **Aviso:** logros pendientes, logros de finales que todavía no se escriben y marcas que ninguna opción deja todavía.

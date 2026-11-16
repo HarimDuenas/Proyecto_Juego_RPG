@@ -1,0 +1,1823 @@
+{
+  "titulo": "Capítulo 3. El caballo de madera",
+  "inicio": "c3_r01",
+  "escenas": [
+    {
+      "id": "c3_r01",
+      "fondo": "comisaria_oficina",
+      "texto": "La sala de registros de la comisaría está vacía a esta hora. Lo que sobrevivió al Apagón cabe en una sola terminal, y casi todo son huecos.",
+      "ir_a": "c3_r02"
+    },
+    {
+      "id": "c3_r02",
+      "fondo": "comisaria_oficina",
+      "texto": "Tecleas la fecha: 14 · 3 · 21. La terminal lo piensa un rato largo.",
+      "ir_a": "c3_r03"
+    },
+    {
+      "id": "c3_r03",
+      "fondo": "comisaria_oficina",
+      "texto": "Salen dos registros de nacimiento de ese día, uno junto al otro.",
+      "opciones": [
+        {
+          "texto": "Abrir el primero",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_r04"
+        },
+        {
+          "texto": "Compararlos antes de abrirlos",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c3_r04"
+        }
+      ]
+    },
+    {
+      "id": "c3_r04",
+      "fondo": "comisaria_oficina",
+      "texto": "Un niño y una niña. Misma fecha, mismo lugar. Y el mismo código genético, letra por letra.",
+      "ir_a": "c3_r05"
+    },
+    {
+      "id": "c3_r05",
+      "fondo": "comisaria_oficina",
+      "texto": "Dos personas no pueden tener el mismo código. Uno de los registros es copia del otro: alguien quiso que el rastro se partiera en dos.",
+      "opciones": [
+        {
+          "texto": "Anotar: uno de los dos es falso",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_r06a"
+        },
+        {
+          "texto": "Preguntarte quién sabía hacer esto",
+          "efectos": { "desviacion": 1, "pistas": 1 },
+          "ir_a": "c3_r06b"
+        },
+        {
+          "texto": "Reportarlo tal cual, sin sacar conclusiones",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_r06c"
+        }
+      ]
+    },
+    {
+      "id": "c3_r06a",
+      "fondo": "comisaria_oficina",
+      "texto": "Lo escribes y lo subrayas. Falta saber cuál.",
+      "ir_a": "c3_r07"
+    },
+    {
+      "id": "c3_r06b",
+      "fondo": "comisaria_oficina",
+      "texto": "Alguien con acceso a los registros de entonces. Un policía, por ejemplo.",
+      "ir_a": "c3_r07"
+    },
+    {
+      "id": "c3_r06c",
+      "fondo": "comisaria_oficina",
+      "texto": "Lo copias al reporte como está. Que las conclusiones las saque quien firma.",
+      "ir_a": "c3_r07"
+    },
+    {
+      "id": "c3_r07",
+      "fondo": "comisaria_oficina",
+      "texto": "La niña: muerta a los pocos años, de una enfermedad hereditaria. El niño: enviado a un orfanato de las afueras. Ahí se acaba el archivo.",
+      "opciones": [
+        {
+          "texto": "Buscar el orfanato",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_r08a"
+        },
+        {
+          "texto": "Buscar el acta de defunción de la niña",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c3_r08b"
+        },
+        {
+          "texto": "Leer otra vez la línea del niño",
+          "efectos": { "humanidad": 1, "desviacion": 1 },
+          "ir_a": "c3_r08c"
+        }
+      ]
+    },
+    {
+      "id": "c3_r08a",
+      "fondo": "comisaria_oficina",
+      "texto": "No tiene dirección. Tiene coordenadas.",
+      "ir_a": "c3_r09"
+    },
+    {
+      "id": "c3_r08b",
+      "fondo": "comisaria_oficina",
+      "texto": "No hay acta. Solo la palabra «fallecida», escrita a mano en el margen.",
+      "ir_a": "c3_r09"
+    },
+    {
+      "id": "c3_r08c",
+      "fondo": "comisaria_oficina",
+      "texto": "Un niño, un orfanato y la fecha de tu caballo. La lees tres veces.",
+      "ir_a": "c3_r09"
+    },
+    {
+      "id": "c3_r09",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "El orfanato quedó dentro del basurero más grande de la ciudad. La puerta se abre detrás de ti: es Joshi. «¿Qué tienes?»",
+      "opciones": [
+        {
+          "texto": "Enseñarle los dos registros",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_r10a"
+        },
+        {
+          "texto": "Decirle solo lo del orfanato",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_r10b"
+        }
+      ]
+    },
+    {
+      "id": "c3_r10a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi lee las dos columnas. «El mismo código. Alguien hizo una copia para despistar. Uno de estos dos no existió.»",
+      "ir_a": "c3_r11"
+    },
+    {
+      "id": "c3_r10b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Un orfanato en el basurero. Ya es más de lo que teníamos ayer.",
+      "ir_a": "c3_r11"
+    },
+    {
+      "id": "c3_r11",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Un niño. Entonces hoy tiene treinta años y no sabe lo que es. O lo sabe y se esconde.",
+      "opciones": [
+        {
+          "texto": "«O lo escondieron sin preguntarle.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_r12a"
+        },
+        {
+          "texto": "«Lo encuentro y lo sabremos.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_r12b"
+        }
+      ]
+    },
+    {
+      "id": "c3_r12a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Para lo que sigue da igual.",
+      "ir_a": "c3_r13"
+    },
+    {
+      "id": "c3_r12b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Eso quiero oír.",
+      "ir_a": "c3_r13"
+    },
+    {
+      "id": "c3_r13",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Estás raro desde ayer. ¿Pasó algo en esa granja que no esté en tu reporte?",
+      "opciones": [
+        {
+          "texto": "«Nada.»",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c3_r14a"
+        },
+        {
+          "texto": "«Dormí poco.»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_r14b"
+        },
+        {
+          "texto": "«La fecha me suena de algo. Todavía no sé de qué.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_r14c"
+        }
+      ]
+    },
+    {
+      "id": "c3_r14a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi te sostiene la mirada. No insiste. Tampoco te cree.",
+      "ir_a": "c3_r15"
+    },
+    {
+      "id": "c3_r14b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Pues duerme. Te necesito entero.",
+      "ir_a": "c3_r15"
+    },
+    {
+      "id": "c3_r14c",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Cuando lo sepas me lo dices. A mí primero.",
+      "ir_a": "c3_r15"
+    },
+    {
+      "id": "c3_r15",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Ve a ese orfanato. Y lleva el arma cargada: allá afuera la placa no sirve.",
+      "opciones": [
+        {
+          "texto": "Revisar el arma frente a ella",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_r16a"
+        },
+        {
+          "texto": "«Prefiero no usarla.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_r16b"
+        }
+      ]
+    },
+    {
+      "id": "c3_r16a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Cargador lleno, seguro puesto. Joshi asiente y sale.",
+      "ir_a": "c3_r17"
+    },
+    {
+      "id": "c3_r16b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Preferir es de humanos. Tú llévala.",
+      "ir_a": "c3_r17"
+    },
+    {
+      "id": "c3_r17",
+      "fondo": "comisaria_oficina",
+      "texto": "Antes de salir pasas por tu casillero. No cabe mucho en la chamarra.",
+      "opciones": [
+        {
+          "texto": "Llevar los créditos de tu bono, por si hay que pagar algo",
+          "efectos": { "pistas": 1 },
+          "marca": "lleva_creditos",
+          "ir_a": "c3_r18"
+        },
+        {
+          "texto": "Llevar munición extra",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_r18"
+        },
+        {
+          "texto": "Llevar la libreta y nada más",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_r18"
+        }
+      ]
+    },
+    {
+      "id": "c3_r18",
+      "fondo": "comisaria_oficina",
+      "texto": "El vehículo despega hacia el sur, donde se acaba la ciudad.",
+      "ir_a": "c3_b01"
+    },
+    {
+      "id": "c3_b01",
+      "fondo": "basurero",
+      "texto": "La ciudad se acaba de golpe y empieza la basura: barcos viejos, antenas, montañas de fierro hasta el horizonte. Aquí tiran lo que ya no sirve. También a la gente.",
+      "ir_a": "c3_b02"
+    },
+    {
+      "id": "c3_b02",
+      "fondo": "basurero",
+      "texto": "Algo golpea el vehículo desde abajo. Es un arpón con cable. Luego otro. Los controles se apagan.",
+      "ir_a": "c3_b03"
+    },
+    {
+      "id": "c3_b03",
+      "fondo": "basurero",
+      "texto": "Te están bajando a jalones. Tienes unos segundos.",
+      "opciones": [
+        {
+          "texto": "Tratar de soltar los cables con el propulsor",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b04a"
+        },
+        {
+          "texto": "Apagar el motor y dejarte bajar",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b04b"
+        }
+      ]
+    },
+    {
+      "id": "c3_b04a",
+      "fondo": "basurero",
+      "texto": "Sueltas uno. El otro aguanta. Bajas torcido y golpeado, pero bajas tú.",
+      "ir_a": "c3_b05"
+    },
+    {
+      "id": "c3_b04b",
+      "fondo": "basurero",
+      "texto": "Sin motor el vehículo se posa entre la chatarra casi sin daño. Abajo ya te esperan.",
+      "ir_a": "c3_b05"
+    },
+    {
+      "id": "c3_b05",
+      "fondo": "basurero",
+      "texto": "Te rodean antes de que abras la puerta. Son veinte, treinta: flacos, tapados con plásticos, con lanzas hechas de varilla. Viven de desarmar lo que cae.",
+      "opciones": [
+        {
+          "texto": "Salir con las manos a la vista",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b07"
+        },
+        {
+          "texto": "Salir con el arma en la mano, apuntando al piso",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b07"
+        },
+        {
+          "texto": "Disparar al aire para abrir espacio",
+          "efectos": { "humanidad": -1, "desviacion": 1 },
+          "marca": "violencia_basurero",
+          "ir_a": "c3_b06"
+        }
+      ]
+    },
+    {
+      "id": "c3_b06",
+      "fondo": "basurero",
+      "texto": "El disparo rebota en todo el fierro. Retroceden tres pasos y se quedan ahí, más juntos que antes.",
+      "ir_a": "c3_b07"
+    },
+    {
+      "id": "c3_b07",
+      "fondo": "basurero",
+      "habla": "Chatarrero",
+      "texto": "Aquí lo que cae es nuestro. El carro, lo que trae y el que lo trae.",
+      "opciones": [
+        {
+          "texto": "«Soy policía. Déjenme pasar.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b08a"
+        },
+        {
+          "texto": "«No vengo por ustedes. Busco el orfanato.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b08b"
+        },
+        {
+          "texto": "Tirar de un golpe al que tienes más cerca",
+          "efectos": { "humanidad": -2, "desviacion": 1 },
+          "marca": "violencia_basurero",
+          "ir_a": "c3_b08c"
+        }
+      ]
+    },
+    {
+      "id": "c3_b08a",
+      "fondo": "basurero",
+      "habla": "Chatarrero",
+      "texto": "Aquí no hay policía. Hay gente con cosas y gente sin cosas.",
+      "ir_a": "c3_b09"
+    },
+    {
+      "id": "c3_b08b",
+      "fondo": "basurero",
+      "habla": "Chatarrero",
+      "texto": "¿El de Cotton? Nadie va con Cotton por gusto.",
+      "ir_a": "c3_b09"
+    },
+    {
+      "id": "c3_b08c",
+      "fondo": "basurero",
+      "texto": "Lo doblas de un golpe y cae sobre el fierro. Los demás abren un hueco, pero ya ninguno baja la lanza.",
+      "ir_a": "c3_b09"
+    },
+    {
+      "id": "c3_b09",
+      "fondo": "basurero",
+      "habla": "Chatarrero",
+      "texto": "¿Y qué nos deja por el paso?",
+      "opciones": [
+        {
+          "texto": "Ofrecer los créditos de tu bono",
+          "requiere": { "marcas": ["lleva_creditos"] },
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_b10a"
+        },
+        {
+          "texto": "Ofrecer las celdas de energía del vehículo",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b10b"
+        },
+        {
+          "texto": "«Nada. Me dejan pasar.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b11"
+        },
+        {
+          "texto": "Dispararle a la lanza que tienes más cerca",
+          "efectos": { "humanidad": -1, "desviacion": 1 },
+          "marca": "violencia_basurero",
+          "ir_a": "c3_b10c"
+        }
+      ]
+    },
+    {
+      "id": "c3_b10a",
+      "fondo": "basurero",
+      "habla": "Chatarrero",
+      "texto": "Con esto comemos un mes. Pase, policía.",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b10b",
+      "fondo": "basurero",
+      "texto": "Te quedas sin reserva para el regreso. Ellos se quedan con luz para todo el invierno. Se abren.",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b10c",
+      "fondo": "basurero",
+      "texto": "La varilla sale volando en dos pedazos. Nadie grita. Se cierran más.",
+      "ir_a": "c3_b11"
+    },
+    {
+      "id": "c3_b11",
+      "fondo": "basurero",
+      "texto": "Se te echan encima. Alguien te jala la chamarra por detrás.",
+      "opciones": [
+        {
+          "texto": "Abrirte paso a golpes",
+          "efectos": { "humanidad": -2, "lealtad": 1 },
+          "marca": "violencia_basurero",
+          "ir_a": "c3_b12a"
+        },
+        {
+          "texto": "Quedarte quieto, sin soltar el arma ni levantarla",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b12"
+        },
+        {
+          "texto": "Pedir apoyo por el canal",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b12"
+        }
+      ]
+    },
+    {
+      "id": "c3_b12a",
+      "fondo": "basurero",
+      "texto": "Son muchos y ninguno sabe pelear. Dura poco. No te sientes mejor después.",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b12",
+      "fondo": "basurero",
+      "texto": "Nadie contesta por el canal y nadie se mueve. Los segundos pasan. Treinta lanzas y tú.",
+      "opciones": [
+        {
+          "texto": "Mirar hacia arriba: algo zumba",
+          "requiere": { "min": { "rastro": 12 } },
+          "efectos": { "pistas": 1 },
+          "marca": "luv_despejo_camino",
+          "ir_a": "c3_b12b"
+        },
+        {
+          "texto": "Bajar la voz y hablarle solo al que manda",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c3_b12c"
+        },
+        {
+          "texto": "Levantar el arma y disparar",
+          "efectos": { "humanidad": -2, "desviacion": 1 },
+          "marca": "violencia_basurero",
+          "ir_a": "c3_b12d"
+        }
+      ]
+    },
+    {
+      "id": "c3_b12b",
+      "fondo": "basurero",
+      "texto": "Tres explosiones secas, medidas, alrededor de ti. Cuando baja el polvo, los que quedan corren. Tú no disparaste. Alguien que te viene siguiendo, sí.",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b12c",
+      "fondo": "basurero",
+      "texto": "Le dices que buscas a un niño que estuvo aquí hace treinta años. Te ve un rato largo. «Este no es de los que disparan. Déjenlo.»",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b12d",
+      "fondo": "basurero",
+      "texto": "Uno cae. Los demás corren entre la chatarra y en un momento no queda nadie. El que cayó se queda donde cayó.",
+      "ir_a": "c3_b13"
+    },
+    {
+      "id": "c3_b13",
+      "fondo": "basurero",
+      "texto": "Caminas entre el fierro. Un niño te sigue a distancia, sin esconderse mucho.",
+      "opciones": [
+        {
+          "texto": "Preguntarle por dónde se llega al orfanato",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_b14"
+        },
+        {
+          "texto": "Caminar sin hablarle",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_b15"
+        }
+      ]
+    },
+    {
+      "id": "c3_b14",
+      "fondo": "basurero",
+      "habla": "Niño",
+      "texto": "Por donde sale el humo.",
+      "ir_a": "c3_b15"
+    },
+    {
+      "id": "c3_b15",
+      "fondo": "basurero",
+      "texto": "El niño no trae zapatos. Camina sobre fierro como tú sobre banqueta.",
+      "opciones": [
+        {
+          "texto": "Darle la mitad de tu ración",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_b16a"
+        },
+        {
+          "texto": "Decirle que se regrese",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_b16b"
+        }
+      ]
+    },
+    {
+      "id": "c3_b16a",
+      "fondo": "basurero",
+      "texto": "Se la come sin dejar de verte, por si se la quitas.",
+      "ir_a": "c3_b17"
+    },
+    {
+      "id": "c3_b16b",
+      "fondo": "basurero",
+      "texto": "No se regresa. Solo se queda un poco más atrás.",
+      "ir_a": "c3_b17"
+    },
+    {
+      "id": "c3_b17",
+      "fondo": "basurero",
+      "texto": "A tus espaldas el vehículo ya se ve chico. Sobre él, el cielo está del mismo gris de siempre.",
+      "opciones": [
+        {
+          "texto": "Revisar el cielo otra vez",
+          "requiere": { "marcas": ["luv_despejo_camino"] },
+          "efectos": { "pistas": 2 },
+          "ir_a": "c3_b18a"
+        },
+        {
+          "texto": "Marcar en la libreta el camino de regreso",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_b18b"
+        },
+        {
+          "texto": "No voltear",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_b18c"
+        }
+      ]
+    },
+    {
+      "id": "c3_b18a",
+      "fondo": "basurero",
+      "texto": "Hay un punto que no se mueve con las nubes. Te viene viendo desde que saliste de Wallace.",
+      "ir_a": "c3_b19"
+    },
+    {
+      "id": "c3_b18b",
+      "fondo": "basurero",
+      "texto": "Tres vueltas y una torre caída como referencia. Lo anotas.",
+      "ir_a": "c3_b19"
+    },
+    {
+      "id": "c3_b18c",
+      "fondo": "basurero",
+      "texto": "Lo que quedó atrás, quedó atrás.",
+      "ir_a": "c3_b19"
+    },
+    {
+      "id": "c3_b19",
+      "fondo": "basurero",
+      "texto": "El orfanato aparece al bajar una loma: una nave enorme, oxidada, con una chimenea que todavía echa humo.",
+      "opciones": [
+        {
+          "texto": "Entrar por la puerta principal",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_b20"
+        },
+        {
+          "texto": "Rodearla primero",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_b20"
+        }
+      ]
+    },
+    {
+      "id": "c3_b20",
+      "fondo": "basurero",
+      "texto": "Empujas la puerta. Pesa como la de un barco.",
+      "ir_a": "c3_o01"
+    },
+    {
+      "id": "c3_o01",
+      "fondo": "orfanato_interior",
+      "texto": "Adentro hay cientos de niños sentados en el piso, en filas, desarmando aparatos viejos con las manos. Nadie levanta la cabeza. El ruido es de uñas contra metal.",
+      "ir_a": "c3_o02"
+    },
+    {
+      "id": "c3_o02",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Un hombre flaco baja de una plataforma, apurado, limpiándose las manos en el pantalón. «¡Bienvenido! ¿Viene a comprar? Tengo de todas las edades.»",
+      "opciones": [
+        {
+          "texto": "«Policía. Vengo por un registro.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_o03a"
+        },
+        {
+          "texto": "«No se compran niños.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_o03b"
+        },
+        {
+          "texto": "Mirar a los niños antes de contestarle",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c3_o03c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o03a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Ah. Policía. Entonces viene a quitar, no a comprar.",
+      "ir_a": "c3_o04"
+    },
+    {
+      "id": "c3_o03b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Aquí se compra lo que hay. Y lo que hay son niños.",
+      "ir_a": "c3_o04"
+    },
+    {
+      "id": "c3_o03c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Ninguno pasa de doce años. Ninguno te mira. Aprendieron que mirar sale caro.",
+      "ir_a": "c3_o04"
+    },
+    {
+      "id": "c3_o04",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Son huérfanos. Yo les doy techo y trabajo. Sacan el níquel de las tarjetas viejas, y con eso se hacen las naves que se van a las colonias. Sin ellos no se va nadie.",
+      "opciones": [
+        {
+          "texto": "«¿Y ellos cuándo se van?»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_o05a"
+        },
+        {
+          "texto": "«No vine a revisar su negocio.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_o05b"
+        },
+        {
+          "texto": "Contar cuántos hay",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_o05c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o05a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Ellos no se van. Para eso están.",
+      "ir_a": "c3_o06"
+    },
+    {
+      "id": "c3_o05b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Qué alivio. Los que vienen a revisar siempre quieren su parte.",
+      "ir_a": "c3_o06"
+    },
+    {
+      "id": "c3_o05c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Dejas de contar en doscientos.",
+      "ir_a": "c3_o06"
+    },
+    {
+      "id": "c3_o06",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Le dices que buscas a un niño que estuvo aquí hace treinta años. «¿Treinta años? No guardo nada de tanto tiempo.»",
+      "opciones": [
+        {
+          "texto": "«Sí guarda. Enséñemelo.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_o07a"
+        },
+        {
+          "texto": "«Nadie tiene por qué saber que hablamos.»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_o07b"
+        },
+        {
+          "texto": "Agarrarlo de la ropa y repetir la pregunta",
+          "efectos": { "humanidad": -2, "desviacion": 1 },
+          "ir_a": "c3_o07c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o07a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Bueno... hay unos libros. Viejos. Sígame.",
+      "ir_a": "c3_o08"
+    },
+    {
+      "id": "c3_o07b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Eso suena mejor. Hay unos libros. Sígame.",
+      "ir_a": "c3_o08"
+    },
+    {
+      "id": "c3_o07c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "¡Está bien, está bien! Los libros. Tengo libros. Suélteme.",
+      "ir_a": "c3_o08"
+    },
+    {
+      "id": "c3_o08",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Te lleva a un cuarto con libros de registro del tamaño de una mesa. «Aquí está todo. Cada niño que entró, con su fecha.»",
+      "opciones": [
+        {
+          "texto": "Buscar tú mismo el año",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_o09a"
+        },
+        {
+          "texto": "Pedirle que lo busque él",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_o09b"
+        }
+      ]
+    },
+    {
+      "id": "c3_o09a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Pasas las hojas con cuidado. El papel se deshace en las orillas.",
+      "ir_a": "c3_o10"
+    },
+    {
+      "id": "c3_o09b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Cotton pasa las hojas mojándose el dedo. Se detiene. Se le va el color.",
+      "ir_a": "c3_o10"
+    },
+    {
+      "id": "c3_o10",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "El libro de ese año está. Las hojas de esos meses, no. Las arrancaron: quedan las orillas pegadas al lomo.",
+      "opciones": [
+        {
+          "texto": "Preguntarle quién las arrancó",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_o11a"
+        },
+        {
+          "texto": "Revisar las orillas que quedaron",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c3_o11b"
+        },
+        {
+          "texto": "Cerrar el libro",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_o11c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o11a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "¡Yo no! Así estaban cuando compré el lugar. Alguien no quería que se supiera quién pasó por aquí.",
+      "ir_a": "c3_o12"
+    },
+    {
+      "id": "c3_o11b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "En una orilla quedó media palabra a lápiz y un número de cama: 21.",
+      "ir_a": "c3_o12"
+    },
+    {
+      "id": "c3_o11c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Lo cierras despacio. Otro rastro borrado a mano, igual que el de Rachael.",
+      "ir_a": "c3_o12"
+    },
+    {
+      "id": "c3_o12",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "¿Qué hizo ese niño? ¿Por qué lo busca la policía después de tanto tiempo?",
+      "opciones": [
+        {
+          "texto": "«No hizo nada.»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_o13a"
+        },
+        {
+          "texto": "«Eso no le importa.»",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_o13b"
+        },
+        {
+          "texto": "«Nació.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c3_o13c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o13a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Entonces es peor. A los que no hacen nada los buscan más.",
+      "ir_a": "c3_o14"
+    },
+    {
+      "id": "c3_o13b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "No, no, claro. Yo nada más pregunto.",
+      "ir_a": "c3_o14"
+    },
+    {
+      "id": "c3_o13c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Todos nacieron. Mire cuántos.",
+      "ir_a": "c3_o14"
+    },
+    {
+      "id": "c3_o14",
+      "fondo": "orfanato_interior",
+      "texto": "De regreso en la nave, una niña de las filas te está viendo. Tiene en la mano un juguete hecho de alambre.",
+      "opciones": [
+        {
+          "texto": "Acercarte a verla",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_o15a"
+        },
+        {
+          "texto": "Seguir con Cotton",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_o15b"
+        }
+      ]
+    },
+    {
+      "id": "c3_o15a",
+      "fondo": "orfanato_interior",
+      "texto": "Esconde el juguete detrás de ella. Aquí lo que es de uno se esconde. Eso lo sabes.",
+      "ir_a": "c3_o16"
+    },
+    {
+      "id": "c3_o15b",
+      "fondo": "orfanato_interior",
+      "texto": "Sigues caminando. Sientes que te ve hasta que das la vuelta.",
+      "ir_a": "c3_o16"
+    },
+    {
+      "id": "c3_o16",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Algo de este lugar te resulta conocido. La forma del techo. El eco.",
+      "opciones": [
+        {
+          "texto": "Preguntarle a Cotton qué había antes aquí",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_o17a"
+        },
+        {
+          "texto": "Quedarte callado, mirando el techo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_o17b"
+        }
+      ]
+    },
+    {
+      "id": "c3_o17a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Una fundición. Los hornos siguen abajo. Ya no sirven, pero los niños no bajan: les dan miedo.",
+      "ir_a": "c3_o18"
+    },
+    {
+      "id": "c3_o17b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Las vigas. Las has visto así, desde abajo, corriendo. «Era una fundición», dice Cotton sin que le preguntes. «Los hornos siguen abajo.»",
+      "ir_a": "c3_o18"
+    },
+    {
+      "id": "c3_o18",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Hornos. La palabra te baja por la espalda.",
+      "opciones": [
+        {
+          "texto": "Pedirle a Cotton que te lleve",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "marca": "pidio_ayuda_cotton",
+          "ir_a": "c3_o19a"
+        },
+        {
+          "texto": "Decirle que te espere aquí y buscar tú el camino",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c3_o19b"
+        },
+        {
+          "texto": "Preguntarle por dónde se baja",
+          "efectos": { "pistas": 1 },
+          "marca": "pidio_ayuda_cotton",
+          "ir_a": "c3_o19c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o19a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "¿A los hornos? Sígame. Pero ahí abajo no hay nada.",
+      "ir_a": "c3_o20"
+    },
+    {
+      "id": "c3_o19b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "No necesitas que te lleve. Tus pies ya saben.",
+      "ir_a": "c3_o20"
+    },
+    {
+      "id": "c3_o19c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Por la escalera del fondo, a la izquierda. Cuidado con el piso.",
+      "ir_a": "c3_o20"
+    },
+    {
+      "id": "c3_o20",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Cotton te detiene del brazo. «Si encuentra algo que valga, es mío. Lo que hay en mi orfanato es mío.»",
+      "opciones": [
+        {
+          "texto": "Quitarte su mano de encima",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_o21a"
+        },
+        {
+          "texto": "«Lo que busco no vale nada.»",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c3_o21b"
+        },
+        {
+          "texto": "Empujarlo contra la pared",
+          "efectos": { "humanidad": -2, "desviacion": 1 },
+          "ir_a": "c3_o21c"
+        }
+      ]
+    },
+    {
+      "id": "c3_o21a",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Te suelta antes de que termines el movimiento.",
+      "ir_a": "c3_o22"
+    },
+    {
+      "id": "c3_o21b",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "habla": "Mister Cotton",
+      "texto": "Eso dicen todos los que encuentran algo.",
+      "ir_a": "c3_o22"
+    },
+    {
+      "id": "c3_o21c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Pega contra la lámina y se queda ahí, con las manos arriba. Los niños ni voltean. Lo han visto antes.",
+      "ir_a": "c3_o22"
+    },
+    {
+      "id": "c3_o22",
+      "fondo": "orfanato_interior",
+      "texto": "Cruzas la nave hacia el fondo. Los niños voltean cuando pasas. Es la primera vez que levantan la cabeza.",
+      "opciones": [
+        {
+          "texto": "Devolverles la mirada",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_o23a"
+        },
+        {
+          "texto": "Mirar al frente",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_o23b"
+        }
+      ]
+    },
+    {
+      "id": "c3_o23a",
+      "fondo": "orfanato_interior",
+      "texto": "Uno te sonríe con los dientes que tiene. No sabes qué hacer con eso.",
+      "ir_a": "c3_o24"
+    },
+    {
+      "id": "c3_o23b",
+      "fondo": "orfanato_interior",
+      "texto": "No vienes por ellos. Te lo repites hasta la escalera.",
+      "ir_a": "c3_o24"
+    },
+    {
+      "id": "c3_o24",
+      "fondo": "orfanato_interior",
+      "texto": "La escalera baja a oscuras.",
+      "opciones": [
+        {
+          "texto": "Encender la luz del escáner",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_o25a"
+        },
+        {
+          "texto": "Bajar a oscuras: te sabes el camino",
+          "efectos": { "desviacion": 2 },
+          "marca": "bajo_a_oscuras",
+          "ir_a": "c3_o25b"
+        }
+      ]
+    },
+    {
+      "id": "c3_o25a",
+      "fondo": "orfanato_interior",
+      "texto": "La luz alcanza diez escalones. Abajo hay más.",
+      "ir_a": "c3_h01"
+    },
+    {
+      "id": "c3_o25b",
+      "fondo": "orfanato_interior",
+      "texto": "Diecinueve escalones. No los cuentas: ya sabías que eran diecinueve.",
+      "ir_a": "c3_h01"
+    },
+    {
+      "id": "c3_h01",
+      "fondo": "orfanato_horno",
+      "texto": "Abajo están los hornos: una fila de bocas de fierro, apagadas hace décadas, a los dos lados de un pasillo. Es el pasillo por el que corres en tu recuerdo.",
+      "ir_a": "c3_h02"
+    },
+    {
+      "id": "c3_h02",
+      "fondo": "orfanato_horno",
+      "texto": "Todo es más chico de lo que recordabas. O tú eras más chico.",
+      "opciones": [
+        {
+          "texto": "Caminar despacio, contando los hornos",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h03a"
+        },
+        {
+          "texto": "Cerrar los ojos y dejar que el recuerdo te lleve",
+          "efectos": { "humanidad": 1, "desviacion": 1 },
+          "marca": "siguio_el_recuerdo",
+          "ir_a": "c3_h03b"
+        }
+      ]
+    },
+    {
+      "id": "c3_h03a",
+      "fondo": "orfanato_horno",
+      "texto": "Uno, dos, tres. En el séptimo se te olvida seguir contando.",
+      "ir_a": "c3_h04"
+    },
+    {
+      "id": "c3_h03b",
+      "fondo": "orfanato_horno",
+      "texto": "Con los ojos cerrados el pasillo se alarga y se llena de pasos.",
+      "ir_a": "c3_h04"
+    },
+    {
+      "id": "c3_h04",
+      "fondo": "orfanato_horno",
+      "texto": "En el recuerdo vienen detrás de ti. Cuatro, cinco niños más grandes. Los oyes.",
+      "opciones": [
+        {
+          "texto": "Voltear",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_h05a"
+        },
+        {
+          "texto": "No voltear",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_h05b"
+        }
+      ]
+    },
+    {
+      "id": "c3_h05a",
+      "fondo": "orfanato_horno",
+      "texto": "No hay nadie. Solo el pasillo y tu respiración.",
+      "ir_a": "c3_h06"
+    },
+    {
+      "id": "c3_h05b",
+      "fondo": "orfanato_horno",
+      "texto": "Sabes que no hay nadie. Lo sabes y aun así te cuesta.",
+      "ir_a": "c3_h06"
+    },
+    {
+      "id": "c3_h06",
+      "fondo": "orfanato_horno",
+      "texto": "Das vuelta a la derecha sin pensarlo. En el recuerdo también das vuelta a la derecha.",
+      "opciones": [
+        {
+          "texto": "Seguir",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h08"
+        },
+        {
+          "texto": "Detenerte y recitar tu línea base",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_h07"
+        }
+      ]
+    },
+    {
+      "id": "c3_h07",
+      "fondo": "orfanato_horno",
+      "habla": "L",
+      "texto": "Una línea recta sobre una hoja en blanco. Un punto sobre la línea. El punto no se mueve.",
+      "ir_a": "c3_h08"
+    },
+    {
+      "id": "c3_h08",
+      "fondo": "orfanato_horno",
+      "texto": "Hay un horno más bajo que los otros, con la compuerta floja.",
+      "opciones": [
+        {
+          "texto": "Ir directo a ese",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h10"
+        },
+        {
+          "texto": "Revisar primero los de junto, para estar seguro",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_h09"
+        }
+      ]
+    },
+    {
+      "id": "c3_h09",
+      "fondo": "orfanato_horno",
+      "texto": "Vacíos. Ceniza y nada. Ya lo sabías.",
+      "ir_a": "c3_h10"
+    },
+    {
+      "id": "c3_h10",
+      "fondo": "orfanato_horno",
+      "texto": "La compuerta rechina igual que entonces.",
+      "opciones": [
+        {
+          "texto": "Meter la mano",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c3_h11a"
+        },
+        {
+          "texto": "Alumbrar primero",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h11b"
+        }
+      ]
+    },
+    {
+      "id": "c3_h11a",
+      "fondo": "orfanato_horno",
+      "texto": "Ceniza fría hasta la muñeca.",
+      "ir_a": "c3_h12"
+    },
+    {
+      "id": "c3_h11b",
+      "fondo": "orfanato_horno",
+      "texto": "La luz muestra ceniza y, al fondo, a la izquierda, un bulto que no es ceniza.",
+      "ir_a": "c3_h12"
+    },
+    {
+      "id": "c3_h12",
+      "fondo": "orfanato_horno",
+      "texto": "Tu mano busca al fondo, a la izquierda, donde la pared hace una orilla. Ahí.",
+      "opciones": [
+        {
+          "texto": "Sacarlo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h13"
+        },
+        {
+          "texto": "Dejar la mano ahí un momento, sin sacarlo",
+          "efectos": { "humanidad": 1, "desviacion": 1 },
+          "ir_a": "c3_h13"
+        }
+      ]
+    },
+    {
+      "id": "c3_h13",
+      "fondo": "orfanato_horno",
+      "texto": "Es un bulto envuelto en trapo. Pesa lo que pesa un juguete.",
+      "ir_a": "c3_h14"
+    },
+    {
+      "id": "c3_h14",
+      "fondo": "orfanato_horno",
+      "texto": "Hay que desenvolverlo.",
+      "opciones": [
+        {
+          "texto": "Despacio",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c3_h15"
+        },
+        {
+          "texto": "De un jalón",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_h15"
+        }
+      ]
+    },
+    {
+      "id": "c3_h15",
+      "fondo": "orfanato_horno",
+      "texto": "Un caballo de madera, chico, tallado a mano. Le falta un pedazo de oreja. Es el tuyo.",
+      "ir_a": "c3_h16"
+    },
+    {
+      "id": "c3_h16",
+      "fondo": "orfanato_horno",
+      "texto": "Queda voltearlo.",
+      "opciones": [
+        {
+          "texto": "Leer lo que tiene debajo",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c3_h17"
+        },
+        {
+          "texto": "No voltearlo todavía",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_h16b"
+        }
+      ]
+    },
+    {
+      "id": "c3_h16b",
+      "fondo": "orfanato_horno",
+      "texto": "Lo sostienes de pie en la palma. Aguantas un minuto. Luego lo volteas.",
+      "ir_a": "c3_h17"
+    },
+    {
+      "id": "c3_h17",
+      "fondo": "orfanato_horno",
+      "texto": "Tallado con navaja, debajo de la panza: 14 · 3 · 21.",
+      "ir_a": "c3_h18"
+    },
+    {
+      "id": "c3_h18",
+      "fondo": "orfanato_horno",
+      "texto": "No es un recuerdo inventado. Pasó. Alguien corrió por este pasillo y escondió esto, y tú lo tienes en la cabeza como si hubieras sido tú.",
+      "opciones": [
+        {
+          "texto": "«Entonces el niño soy yo.»",
+          "efectos": { "humanidad": 2, "lealtad": -2, "desviacion": 2 },
+          "ir_a": "c3_h19a"
+        },
+        {
+          "texto": "«Entonces alguien lo vivió y me lo pusieron a mí.»",
+          "efectos": { "humanidad": -2, "lealtad": 2 },
+          "ir_a": "c3_h19b"
+        },
+        {
+          "texto": "No decir nada",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_h19c"
+        }
+      ]
+    },
+    {
+      "id": "c3_h19a",
+      "fondo": "orfanato_horno",
+      "texto": "Lo dices en voz alta, entre los hornos. Nadie te corrige.",
+      "ir_a": "c3_h20"
+    },
+    {
+      "id": "c3_h19b",
+      "fondo": "orfanato_horno",
+      "texto": "Es la explicación que cabe en el reglamento. Te la repites. No termina de cerrar.",
+      "ir_a": "c3_h20"
+    },
+    {
+      "id": "c3_h19c",
+      "fondo": "orfanato_horno",
+      "texto": "Hay cosas que si no se dicen todavía no son.",
+      "ir_a": "c3_h20"
+    },
+    {
+      "id": "c3_h20",
+      "fondo": "orfanato_horno",
+      "texto": "Tienes el caballo en la mano. No puede quedarse aquí.",
+      "opciones": [
+        {
+          "texto": "Guardarlo en la chamarra",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c3_h21a"
+        },
+        {
+          "texto": "Registrarlo como evidencia",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_h21b"
+        },
+        {
+          "texto": "Enseñárselo a Cotton",
+          "requiere": { "marcas": ["pidio_ayuda_cotton"] },
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_h21c"
+        }
+      ]
+    },
+    {
+      "id": "c3_h21a",
+      "fondo": "orfanato_horno",
+      "texto": "Junto a la consola. Es lo segundo que traes que es tuyo.",
+      "ir_a": "c3_h22"
+    },
+    {
+      "id": "c3_h21b",
+      "fondo": "orfanato_horno",
+      "texto": "Bolsa, etiqueta, número. Te tiembla un poco la letra.",
+      "ir_a": "c3_h22"
+    },
+    {
+      "id": "c3_h21c",
+      "fondo": "orfanato_horno",
+      "personaje": "cotton_neutral",
+      "texto": "¿Eso? Madera. Madera de la de antes. Con eso se compra un caballo de verdad. Démelo. No se lo das.",
+      "ir_a": "c3_h22"
+    },
+    {
+      "id": "c3_h22",
+      "fondo": "orfanato_horno",
+      "texto": "Te sientas en el piso del pasillo, con la espalda en un horno.",
+      "opciones": [
+        {
+          "texto": "Quedarte un rato",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_h23a"
+        },
+        {
+          "texto": "Levantarte: hay que reportar",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_h23b"
+        }
+      ]
+    },
+    {
+      "id": "c3_h23a",
+      "fondo": "orfanato_horno",
+      "texto": "Diez minutos. Es la primera vez que te sientas en un lugar donde ya habías estado.",
+      "ir_a": "c3_h24"
+    },
+    {
+      "id": "c3_h23b",
+      "fondo": "orfanato_horno",
+      "texto": "Te levantas y te sacudes la ceniza. El reporte no se escribe solo.",
+      "ir_a": "c3_h24"
+    },
+    {
+      "id": "c3_h24",
+      "fondo": "orfanato_interior",
+      "texto": "Arriba los niños siguen trabajando. La niña del alambre ya no te mira.",
+      "opciones": [
+        {
+          "texto": "Dejarle tu ración junto a su lugar",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_h25a"
+        },
+        {
+          "texto": "Salir sin detenerte",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_h25b"
+        },
+        {
+          "texto": "Decirle a Cotton que vas a mandar una inspección",
+          "efectos": { "humanidad": 1, "lealtad": 1 },
+          "ir_a": "c3_h25c"
+        }
+      ]
+    },
+    {
+      "id": "c3_h25a",
+      "fondo": "orfanato_interior",
+      "texto": "No la toca mientras estás ahí. Cuando llegas a la puerta ya no está en el piso.",
+      "ir_a": "c3_v01"
+    },
+    {
+      "id": "c3_h25b",
+      "fondo": "orfanato_interior",
+      "texto": "La puerta pesa menos de salida.",
+      "ir_a": "c3_v01"
+    },
+    {
+      "id": "c3_h25c",
+      "fondo": "orfanato_interior",
+      "personaje": "cotton_neutral",
+      "texto": "Cotton se ríe con toda la boca. «Mande. Llevan veinte años sin venir.»",
+      "ir_a": "c3_v01"
+    },
+    {
+      "id": "c3_v01",
+      "fondo": "basurero",
+      "texto": "Sales del orfanato. Afuera está oscureciendo y el humo de la chimenea sube derecho, sin viento.",
+      "ir_a": "c3_v02"
+    },
+    {
+      "id": "c3_v02",
+      "fondo": "basurero",
+      "texto": "Caminas de regreso al vehículo. Esta vez nadie te sale al paso.",
+      "opciones": [
+        {
+          "texto": "Revisar el caballo otra vez con lo que queda de luz",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_v03a"
+        },
+        {
+          "texto": "No sacarlo más",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_v03b"
+        }
+      ]
+    },
+    {
+      "id": "c3_v03a",
+      "fondo": "basurero",
+      "texto": "Es madera de verdad. Hace treinta años ya casi no había árboles. Quien lo talló gastó una fortuna en un juguete.",
+      "ir_a": "c3_v04"
+    },
+    {
+      "id": "c3_v03b",
+      "fondo": "basurero",
+      "texto": "Lo sientes de todos modos, contra las costillas, a cada paso.",
+      "ir_a": "c3_v04"
+    },
+    {
+      "id": "c3_v04",
+      "fondo": "basurero",
+      "texto": "El vehículo prende al tercer intento. Tienes una hora de vuelo.",
+      "opciones": [
+        {
+          "texto": "Pensar en la niña del otro registro",
+          "efectos": { "humanidad": 1, "lealtad": -1, "pistas": 1 },
+          "ir_a": "c3_v05a"
+        },
+        {
+          "texto": "Pensar en qué vas a reportar",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_v05b"
+        },
+        {
+          "texto": "No pensar: ver la lluvia",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_v05c"
+        }
+      ]
+    },
+    {
+      "id": "c3_v05a",
+      "fondo": "basurero",
+      "texto": "Dos registros iguales. Una niña que muere sin acta. Si el niño eres tú, ¿quién era ella?",
+      "ir_a": "c3_v06"
+    },
+    {
+      "id": "c3_v05b",
+      "fondo": "basurero",
+      "texto": "Orfanato, registro incompleto, sin más pistas. Eso se puede escribir. Lo otro no.",
+      "ir_a": "c3_v06"
+    },
+    {
+      "id": "c3_v05c",
+      "fondo": "basurero",
+      "texto": "Las gotas corren hacia atrás por el vidrio. Todas llegan al mismo lugar.",
+      "ir_a": "c3_v06"
+    },
+    {
+      "id": "c3_v06",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Te tardaste. ¿Qué había en ese orfanato?",
+      "opciones": [
+        {
+          "texto": "«Niños. Y un registro con las hojas arrancadas.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_v07a"
+        },
+        {
+          "texto": "«Nada que sirva.»",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c3_v07b"
+        }
+      ]
+    },
+    {
+      "id": "c3_v07a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Hojas arrancadas. Alguien lleva treinta años limpiando detrás de ese niño.",
+      "ir_a": "c3_v08"
+    },
+    {
+      "id": "c3_v07b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Un viaje al basurero por nada. No te creo, pero sigue.",
+      "ir_a": "c3_v08"
+    },
+    {
+      "id": "c3_v08",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Entonces ahí se acaba el rastro.",
+      "opciones": [
+        {
+          "texto": "«Todavía no.»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_v09a"
+        },
+        {
+          "texto": "Esperar a ver qué decide ella",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_v09b"
+        }
+      ]
+    },
+    {
+      "id": "c3_v09a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi levanta la vista. Es lo que estaba esperando oír, y no le gusta.",
+      "ir_a": "c3_v10"
+    },
+    {
+      "id": "c3_v09b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi no decide nada. Te mira a ti, que es peor.",
+      "ir_a": "c3_v10"
+    },
+    {
+      "id": "c3_v10",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Te lo voy a preguntar una sola vez. En esta oficina te pedí un recuerdo de niño y desde entonces andas distinto. ¿Tiene algo que ver con este caso?",
+      "opciones": [
+        {
+          "texto": "Decirle la verdad: el caballo existe y lo encontraste",
+          "efectos": { "lealtad": 4 },
+          "marca": "reporto_recuerdo",
+          "ir_a": "c3_v11a"
+        },
+        {
+          "texto": "Guardártelo",
+          "efectos": { "desviacion": 3 },
+          "marca": "callo_recuerdo",
+          "ir_a": "c3_v11b"
+        }
+      ]
+    },
+    {
+      "id": "c3_v11a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "L",
+      "texto": "El caballo de madera existe. Estaba en un horno de ese orfanato, donde lo recuerdo. Tiene la fecha del árbol.",
+      "ir_a": "c3_v12a"
+    },
+    {
+      "id": "c3_v12a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi se sienta. Es la primera vez que la ves sentarse a media conversación.",
+      "ir_a": "c3_v13"
+    },
+    {
+      "id": "c3_v11b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "L",
+      "texto": "No. Es un recuerdo como cualquiera.",
+      "ir_a": "c3_v12b"
+    },
+    {
+      "id": "c3_v12b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "No te tiembla nada al decirlo. No es una mentira completa: es callar con palabras.",
+      "ir_a": "c3_v13"
+    },
+    {
+      "id": "c3_v13",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Hay una persona que sabe distinguir un recuerdo que pasó de uno fabricado: la que los hace. La doctora Ana Stelline.",
+      "opciones": [
+        {
+          "texto": "Pedirle permiso a Joshi para ir a verla",
+          "requiere": { "marcas": ["reporto_recuerdo"] },
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_v14a"
+        },
+        {
+          "texto": "Decidir que vas a ir, sin avisar",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c3_v14b"
+        },
+        {
+          "texto": "Anotar su nombre y dejarlo para mañana",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_v14c"
+        }
+      ]
+    },
+    {
+      "id": "c3_v14a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Ve. Y lo que te diga me lo dices a mí antes que a nadie. Antes que a ti mismo, si se puede.",
+      "ir_a": "c3_v15"
+    },
+    {
+      "id": "c3_v14b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "No lo dices. Lo decides ahí parado, frente a ella, sin mover la cara.",
+      "ir_a": "c3_v15"
+    },
+    {
+      "id": "c3_v14c",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Stelline. Lo escribes debajo de «caballo», que esta vez no tachas.",
+      "ir_a": "c3_v15"
+    },
+    {
+      "id": "c3_v15",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Vete a dormir. Y L: lo que sea que traes en la chamarra, no lo quiero ver en mi oficina.",
+      "opciones": [
+        {
+          "texto": "Dejar el caballo sobre su escritorio",
+          "efectos": { "humanidad": -2, "lealtad": 2 },
+          "ir_a": "c3_v16a"
+        },
+        {
+          "texto": "Salir con el caballo en la chamarra",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c3_v16b"
+        }
+      ]
+    },
+    {
+      "id": "c3_v16a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi lo ve sin tocarlo. «Llévatelo. Si se queda aquí, existe.»",
+      "ir_a": "c3_v17"
+    },
+    {
+      "id": "c3_v16b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Sales. No te detiene.",
+      "ir_a": "c3_v17"
+    },
+    {
+      "id": "c3_v17",
+      "fondo": "calle_anuncios",
+      "texto": "Afuera llueve. Traes en la chamarra algo que es tuyo desde antes de que te fabricaran, y eso no puede ser.",
+      "opciones": [
+        {
+          "texto": "Apretarlo dentro de la bolsa",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_v18a"
+        },
+        {
+          "texto": "Recitar la línea base camino a casa",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_v18b"
+        },
+        {
+          "texto": "Caminar y ya",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_v18c"
+        }
+      ]
+    },
+    {
+      "id": "c3_v18a",
+      "fondo": "calle_anuncios",
+      "texto": "La oreja rota te queda justo bajo el pulgar.",
+      "ir_a": "c3_v19"
+    },
+    {
+      "id": "c3_v18b",
+      "fondo": "calle_anuncios",
+      "texto": "El punto no se mueve. Lo dices seis cuadras seguidas. El punto se mueve.",
+      "ir_a": "c3_v19"
+    },
+    {
+      "id": "c3_v18c",
+      "fondo": "calle_anuncios",
+      "texto": "Seis cuadras. No recuerdas ninguna.",
+      "ir_a": "c3_v19"
+    },
+    {
+      "id": "c3_v19",
+      "fondo": "calle_anuncios",
+      "texto": "Mañana, la doctora Stelline. En un juego habrías guardado la partida aquí: lo que sigue no tiene regreso.",
+      "ir_a": "capitulo_4"
+    }
+  ]
+}
