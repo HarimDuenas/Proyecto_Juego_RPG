@@ -1654,7 +1654,7 @@
         {
           "texto": "Ir directo al árbol",
           "efectos": { "pistas": 1 },
-          "ir_a": "capitulo_3"
+          "ir_a": "c2_t01"
         },
         {
           "texto": "Revisar primero las huellas alrededor",
@@ -1667,6 +1667,326 @@
       "id": "c2_g21",
       "fondo": "granja_exterior",
       "texto": "Hay huellas que no son tuyas ni del equipo forense. Alguien vino después. Pies chicos, paso corto, sin prisa.",
+      "ir_a": "c2_t01"
+    },
+    {
+      "id": "c2_t01",
+      "fondo": "arbol_seco",
+      "texto": "El hoyo donde estaba el baúl sigue abierto. Las raíces quedaron al aire, blancas, como otro juego de huesos.",
+      "ir_a": "c2_t02"
+    },
+    {
+      "id": "c2_t02",
+      "fondo": "arbol_seco",
+      "texto": "El árbol aguanta de pie por los cables. Nada más.",
+      "opciones": [
+        {
+          "texto": "Bajar al hoyo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_t03a"
+        },
+        {
+          "texto": "Tocar el tronco",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c2_t03b"
+        }
+      ]
+    },
+    {
+      "id": "c2_t03a",
+      "fondo": "arbol_seco",
+      "texto": "Bajas con cuidado. La tierra todavía está suelta.",
+      "ir_a": "c2_t04"
+    },
+    {
+      "id": "c2_t03b",
+      "fondo": "arbol_seco",
+      "texto": "Está seco y frío. Alguien lo amarró para que durara más que él. Luego bajas al hoyo.",
+      "ir_a": "c2_t04"
+    },
+    {
+      "id": "c2_t04",
+      "fondo": "arbol_seco",
+      "texto": "En una raíz gruesa, donde nadie la vería sin escarbar, hay algo tallado con navaja.",
+      "opciones": [
+        {
+          "texto": "Limpiarlo con la mano",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c2_t05a"
+        },
+        {
+          "texto": "Alumbrarlo con el escáner",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_t05b"
+        }
+      ]
+    },
+    {
+      "id": "c2_t05a",
+      "fondo": "arbol_seco",
+      "texto": "Quitas la tierra con los dedos. Los cortes son viejos; la madera ya se cerró alrededor.",
+      "ir_a": "c2_t06"
+    },
+    {
+      "id": "c2_t05b",
+      "fondo": "arbol_seco",
+      "texto": "La luz del escáner saca los cortes de la sombra, uno por uno.",
+      "ir_a": "c2_t06"
+    },
+    {
+      "id": "c2_t06",
+      "fondo": "arbol_seco",
+      "texto": "Son números. Una fecha: 14 · 3 · 21.",
+      "opciones": [
+        {
+          "texto": "Leerla en voz alta",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c2_t07a"
+        },
+        {
+          "texto": "Fotografiarla",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_t07b"
+        },
+        {
+          "texto": "Pasar el dedo por los números",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c2_t07c"
+        }
+      ]
+    },
+    {
+      "id": "c2_t07a",
+      "fondo": "arbol_seco",
+      "texto": "«Catorce, tres, veintiuno.» Tu voz suena rara aquí abajo.",
+      "ir_a": "c2_t08"
+    },
+    {
+      "id": "c2_t07b",
+      "fondo": "arbol_seco",
+      "texto": "Tres tomas, con escala. Es lo que haría cualquiera.",
+      "ir_a": "c2_t08"
+    },
+    {
+      "id": "c2_t07c",
+      "fondo": "arbol_seco",
+      "texto": "El uno, el cuatro. Quien los talló apretó más al final.",
+      "ir_a": "c2_t08"
+    },
+    {
+      "id": "c2_t08",
+      "fondo": "arbol_seco",
+      "texto": "Conoces esa fecha. No sabes de dónde. La has visto escrita igual, con la misma navaja torpe.",
+      "opciones": [
+        {
+          "texto": "Hacer memoria",
+          "efectos": { "desviacion": 1, "pistas": 1 },
+          "ir_a": "c2_t09a"
+        },
+        {
+          "texto": "Decirte que es una coincidencia",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_t09b"
+        }
+      ]
+    },
+    {
+      "id": "c2_t09a",
+      "fondo": "arbol_seco",
+      "texto": "No tienes que buscar mucho. Viene sola.",
+      "ir_a": "c2_t10"
+    },
+    {
+      "id": "c2_t09b",
+      "fondo": "arbol_seco",
+      "texto": "Te lo dices dos veces. A la tercera ya no te lo crees.",
+      "ir_a": "c2_t10"
+    },
+    {
+      "id": "c2_t10",
+      "fondo": "arbol_seco",
+      "texto": "El caballo de madera. En tu recuerdo, debajo del caballo, hay una fecha tallada. Catorce, tres, veintiuno.",
+      "opciones": [
+        {
+          "texto": "Revisar la raíz otra vez: no puede ser",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_t11a"
+        },
+        {
+          "texto": "Sentarte en el borde del hoyo",
+          "efectos": { "humanidad": 1, "desviacion": 1 },
+          "ir_a": "c2_t11b"
+        }
+      ]
+    },
+    {
+      "id": "c2_t11a",
+      "fondo": "arbol_seco",
+      "texto": "Es la misma. Los mismos números, en el mismo orden.",
+      "ir_a": "c2_t12"
+    },
+    {
+      "id": "c2_t11b",
+      "fondo": "arbol_seco",
+      "texto": "Te sientas con los pies colgando sobre la tierra abierta. No hay prisa. La fecha no se va a ir.",
+      "ir_a": "c2_t12"
+    },
+    {
+      "id": "c2_t12",
+      "fondo": "arbol_seco",
+      "texto": "Los recuerdos de un replicante son de otra persona, o de nadie. Te los ponen para que estés tranquilo. No deberían coincidir con nada del mundo.",
+      "opciones": [
+        {
+          "texto": "«Es un recuerdo implantado. Punto.»",
+          "efectos": { "humanidad": -2, "lealtad": 2 },
+          "ir_a": "c2_t13a"
+        },
+        {
+          "texto": "«¿Y si no me lo pusieron?»",
+          "efectos": { "humanidad": 2, "lealtad": -2, "desviacion": 2 },
+          "ir_a": "c2_t13b"
+        }
+      ]
+    },
+    {
+      "id": "c2_t13a",
+      "fondo": "arbol_seco",
+      "texto": "Lo dices como en la prueba: rápido y sin pensar. Esta vez no hay cámara que te lo apruebe.",
+      "ir_a": "c2_t14"
+    },
+    {
+      "id": "c2_t13b",
+      "fondo": "arbol_seco",
+      "texto": "Lo dices en voz baja, para que no cuente. Cuenta de todos modos.",
+      "ir_a": "c2_t14"
+    },
+    {
+      "id": "c2_t14",
+      "fondo": "arbol_seco",
+      "texto": "Tienes el pulso arriba. Hay una manera aprobada de bajarlo.",
+      "opciones": [
+        {
+          "texto": "Recitar tu línea base hasta calmarte",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_t15a"
+        },
+        {
+          "texto": "No recitar nada",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c2_t15b"
+        }
+      ]
+    },
+    {
+      "id": "c2_t15a",
+      "fondo": "arbol_seco",
+      "habla": "L",
+      "texto": "Una línea recta sobre una hoja en blanco. Un punto sobre la línea. El punto no se mueve.",
+      "ir_a": "c2_t16"
+    },
+    {
+      "id": "c2_t15b",
+      "fondo": "arbol_seco",
+      "texto": "Dejas que el pulso haga lo que quiera. Tarda en bajar. Es tuyo.",
+      "ir_a": "c2_t16"
+    },
+    {
+      "id": "c2_t16",
+      "fondo": "arbol_seco",
+      "texto": "El canal. Joshi otra vez: «Llevas dos horas ahí. ¿Qué encontraste?»",
+      "opciones": [
+        {
+          "texto": "«Una fecha tallada en la raíz: 14, 3, 21.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_t17"
+        },
+        {
+          "texto": "«Una fecha. Te la mando cuando llegue.»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c2_t17"
+        }
+      ]
+    },
+    {
+      "id": "c2_t17",
+      "fondo": "arbol_seco",
+      "habla": "Joshi",
+      "texto": "Si es un nacimiento, alguien lo registró o alguien lo escondió. Mañana revisas orfanatos.",
+      "ir_a": "c2_t18"
+    },
+    {
+      "id": "c2_t18",
+      "fondo": "arbol_seco",
+      "texto": "Está oscureciendo. El hoyo sigue abierto a tus pies.",
+      "opciones": [
+        {
+          "texto": "Taparlo con tierra antes de irte",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_t19a"
+        },
+        {
+          "texto": "Dejarlo abierto: es escena del caso",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_t19b"
+        }
+      ]
+    },
+    {
+      "id": "c2_t19a",
+      "fondo": "arbol_seco",
+      "texto": "Tardas veinte minutos con la pala de Morton. La raíz con la fecha queda otra vez donde nadie la ve.",
+      "ir_a": "c2_t20"
+    },
+    {
+      "id": "c2_t19b",
+      "fondo": "arbol_seco",
+      "texto": "Lo dejas como está. Mañana lloverá adentro.",
+      "ir_a": "c2_t20"
+    },
+    {
+      "id": "c2_t20",
+      "fondo": "arbol_seco",
+      "texto": "El vehículo despega solo. Tienes cuarenta minutos de vuelo y nada que hacer con las manos.",
+      "opciones": [
+        {
+          "texto": "Sacar la consola para no pensar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c2_t21a"
+        },
+        {
+          "texto": "Escribir en la libreta todo lo de hoy",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_t21b"
+        },
+        {
+          "texto": "Mirar por la ventana",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c2_t21c"
+        }
+      ]
+    },
+    {
+      "id": "c2_t21a",
+      "fondo": "arbol_seco",
+      "texto": "No pasas de la primera pantalla. Es la primera vez que un juego no te alcanza.",
+      "ir_a": "c2_t22"
+    },
+    {
+      "id": "c2_t21b",
+      "fondo": "arbol_seco",
+      "texto": "Rachael. Deckard. Un zapato. Una fecha. Abajo de la fecha escribes «caballo» y lo tachas.",
+      "ir_a": "c2_t22"
+    },
+    {
+      "id": "c2_t21c",
+      "fondo": "arbol_seco",
+      "texto": "Los invernaderos se acaban y empieza la ciudad. Desde arriba no se nota quién nació y quién no.",
+      "ir_a": "c2_t22"
+    },
+    {
+      "id": "c2_t22",
+      "fondo": "arbol_seco",
+      "texto": "Catorce, tres, veintiuno. Mañana, los orfanatos.",
       "ir_a": "capitulo_3"
     }
   ]
