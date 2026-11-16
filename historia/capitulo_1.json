@@ -355,6 +355,365 @@
       "id": "c1_m24",
       "fondo": "morgue",
       "texto": "Subes las escaleras detrás de ella.",
+      "ir_a": "c1_o01"
+    },
+    {
+      "id": "c1_o01",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "La oficina de Joshi tiene una sola ventana y del otro lado siempre está lloviendo. Cierra la puerta ella misma.",
+      "ir_a": "c1_o02"
+    },
+    {
+      "id": "c1_o02",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "El mundo está parado sobre un muro. De un lado ellos, del otro ustedes. Si se sabe que una replicante tuvo un hijo, ese muro se cae.",
+      "ir_a": "c1_o03"
+    },
+    {
+      "id": "c1_o03",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Y cuando se caiga no va a haber guerra. Va a haber matanza. ¿Me entiendes?",
+      "opciones": [
+        {
+          "texto": "«Entiendo.»",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "c1_o05"
+        },
+        {
+          "texto": "«¿Matanza de quién?»",
+          "efectos": { "humanidad": 3, "desviacion": 2 },
+          "ir_a": "c1_o04"
+        }
+      ]
+    },
+    {
+      "id": "c1_o04",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "De los dos lados. Empezando por el tuyo.",
+      "ir_a": "c1_o05"
+    },
+    {
+      "id": "c1_o05",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Ese hijo existe, o existió. Si está vivo tiene unos treinta años. Quiero que lo encuentres.",
+      "opciones": [
+        {
+          "texto": "Preguntar qué haces cuando lo encuentres",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c1_o06a"
+        },
+        {
+          "texto": "Esperar a que termine la orden",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_o06b"
+        }
+      ]
+    },
+    {
+      "id": "c1_o06a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Lo retiras. Como a cualquier otro.",
+      "ir_a": "c1_o07"
+    },
+    {
+      "id": "c1_o06b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Lo encuentras y lo retiras. Sin ruido.",
+      "ir_a": "c1_o07"
+    },
+    {
+      "id": "c1_o07",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Nunca has retirado a alguien que nació. Todos los que has retirado salieron de una fábrica, igual que tú. Joshi nota que tardas en contestar. «¿Algún problema?»",
+      "opciones": [
+        {
+          "texto": "«Ninguno.»",
+          "efectos": { "lealtad": 4, "humanidad": -2 },
+          "ir_a": "c1_o08a"
+        },
+        {
+          "texto": "«Nunca he retirado a alguien que nació.»",
+          "efectos": { "humanidad": 4, "desviacion": 2 },
+          "ir_a": "c1_o08b"
+        },
+        {
+          "texto": "«No. Solo quiero saber qué estoy borrando antes de borrarlo.»",
+          "efectos": { "humanidad": 2, "pistas": 2 },
+          "ir_a": "c1_o08d"
+        }
+      ]
+    },
+    {
+      "id": "c1_o08a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Bien. Por eso te lo encargo a ti.",
+      "ir_a": "c1_o09"
+    },
+    {
+      "id": "c1_o08b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "¿Y qué diferencia hay?",
+      "ir_a": "c1_o08c"
+    },
+    {
+      "id": "c1_o08c",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "L",
+      "texto": "No sé. Por eso lo digo.",
+      "ir_a": "c1_o09"
+    },
+    {
+      "id": "c1_o08d",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Vas a borrar un problema. Con eso te basta.",
+      "ir_a": "c1_o09"
+    },
+    {
+      "id": "c1_o09",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Empieza por aquí. El reporte de la morgue, el registro de la granja, lo que traiga tu escáner: bórralo todo. Esto no pasó.",
+      "opciones": [
+        {
+          "texto": "Borrar todo, como ordena",
+          "efectos": { "lealtad": 6 },
+          "ir_a": "c1_o10a"
+        },
+        {
+          "texto": "Borrar todo, menos una copia del número de serie",
+          "efectos": { "desviacion": 6, "pistas": 4 },
+          "marca": "guardo_evidencia",
+          "ir_a": "c1_o10b"
+        }
+      ]
+    },
+    {
+      "id": "c1_o10a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Lo borras ahí mismo, frente a ella. Son tres archivos. Tardan menos en desaparecer que en abrirse.",
+      "ir_a": "c1_o11"
+    },
+    {
+      "id": "c1_o10b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Borras los tres archivos frente a ella. La copia del número se queda en tu consola portátil, entre partidas guardadas. Ahí nadie revisa.",
+      "ir_a": "c1_o11"
+    },
+    {
+      "id": "c1_o11",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Antes de que te vayas. Cuéntame algo tuyo. Un recuerdo de cuando eras niño.",
+      "opciones": [
+        {
+          "texto": "Contarle el del caballo de madera",
+          "efectos": { "humanidad": 3 },
+          "ir_a": "c1_o12a"
+        },
+        {
+          "texto": "«No fui niño. Lo que tengo me lo pusieron.»",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_o12b"
+        }
+      ]
+    },
+    {
+      "id": "c1_o12a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Se lo cuentas despacio, como quien lee algo que no escribió.",
+      "ir_a": "c1_o13"
+    },
+    {
+      "id": "c1_o12b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "No se lo cuentas. Pero el recuerdo llega solo, como siempre que alguien pregunta.",
+      "ir_a": "c1_o13"
+    },
+    {
+      "id": "c1_o13",
+      "fondo": "comisaria_oficina",
+      "texto": "Tienes un caballo de madera, chico, tallado a mano. Unos niños más grandes te lo quieren quitar. Corres por una nave llena de hornos apagados.",
+      "ir_a": "c1_o14"
+    },
+    {
+      "id": "c1_o14",
+      "fondo": "comisaria_oficina",
+      "texto": "Lo escondes dentro de un horno, entre la ceniza. Te alcanzan y te pegan entre todos. No dices dónde está.",
+      "ir_a": "c1_o15"
+    },
+    {
+      "id": "c1_o15",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Tienes prueba de línea base a las seis. Después de un día así, quiero verla limpia.",
+      "opciones": [
+        {
+          "texto": "«Va a salir limpia.»",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_o17"
+        },
+        {
+          "texto": "«Va a salir como salga.»",
+          "efectos": { "desviacion": 2, "humanidad": 2 },
+          "ir_a": "c1_o16"
+        }
+      ]
+    },
+    {
+      "id": "c1_o16",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_enojada",
+      "habla": "Joshi",
+      "texto": "Esa respuesta ya es una desviación. Cuídate.",
+      "ir_a": "c1_o17"
+    },
+    {
+      "id": "c1_o17",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Falta saber por dónde empezar. Joshi espera, con las manos sobre el escritorio.",
+      "opciones": [
+        {
+          "texto": "Preguntarle por dónde quiere que empieces",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_o18a"
+        },
+        {
+          "texto": "Decirle por dónde vas a empezar",
+          "efectos": { "pistas": 3 },
+          "ir_a": "c1_o18b"
+        }
+      ]
+    },
+    {
+      "id": "c1_o18a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Por donde empieza todo lo de ustedes. Wallace Corporation guarda lo que quedó de los archivos viejos. Mañana vas.",
+      "ir_a": "c1_o19"
+    },
+    {
+      "id": "c1_o18b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "L",
+      "texto": "Por el número de serie. Wallace Corporation guarda lo que quedó de los archivos de antes del Apagón.",
+      "ir_a": "c1_o18c"
+    },
+    {
+      "id": "c1_o18c",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Mañana. Hoy, la prueba.",
+      "ir_a": "c1_o19"
+    },
+    {
+      "id": "c1_o19",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Y de esto no hablas con nadie. Tampoco con esa cosa que tienes en tu casa.",
+      "opciones": [
+        {
+          "texto": "«Se llama Joi.»",
+          "efectos": { "humanidad": 4, "lealtad": -2 },
+          "ir_a": "c1_o20a"
+        },
+        {
+          "texto": "«Con nadie.»",
+          "efectos": { "lealtad": 3 },
+          "ir_a": "c1_o20b"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c1_o20c"
+        }
+      ]
+    },
+    {
+      "id": "c1_o20a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_enojada",
+      "habla": "Joshi",
+      "texto": "No me importa cómo se llame. Es un producto, y los productos guardan todo lo que oyen.",
+      "ir_a": "c1_o21"
+    },
+    {
+      "id": "c1_o20b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Eso espero.",
+      "ir_a": "c1_o21"
+    },
+    {
+      "id": "c1_o20c",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi deja pasar el silencio. Lo apunta en algún lado, sin escribirlo.",
+      "ir_a": "c1_o21"
+    },
+    {
+      "id": "c1_o21",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Ya tienes la mano en la puerta cuando ella dice tu letra. «L. No me hagas arrepentirme de habértelo dado a ti.»",
+      "opciones": [
+        {
+          "texto": "Asentir y salir",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c1_o23"
+        },
+        {
+          "texto": "«Teniente. ¿Y si el hijo no sabe lo que es?»",
+          "efectos": { "humanidad": 3, "pistas": 2 },
+          "ir_a": "c1_o22"
+        }
+      ]
+    },
+    {
+      "id": "c1_o22",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Entonces va a ser más fácil. Vete.",
+      "ir_a": "c1_o23"
+    },
+    {
+      "id": "c1_o23",
+      "fondo": "comisaria_oficina",
+      "texto": "Sales. En el pasillo nadie te mira, que es la forma en que aquí te miran.",
       "ir_a": "capitulo_2"
     }
   ]
