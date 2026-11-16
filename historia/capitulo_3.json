@@ -1485,19 +1485,338 @@
       "id": "c3_h25a",
       "fondo": "orfanato_interior",
       "texto": "No la toca mientras estás ahí. Cuando llegas a la puerta ya no está en el piso.",
-      "ir_a": "capitulo_4"
+      "ir_a": "c3_v01"
     },
     {
       "id": "c3_h25b",
       "fondo": "orfanato_interior",
       "texto": "La puerta pesa menos de salida.",
-      "ir_a": "capitulo_4"
+      "ir_a": "c3_v01"
     },
     {
       "id": "c3_h25c",
       "fondo": "orfanato_interior",
       "personaje": "cotton_neutral",
       "texto": "Cotton se ríe con toda la boca. «Mande. Llevan veinte años sin venir.»",
+      "ir_a": "c3_v01"
+    },
+    {
+      "id": "c3_v01",
+      "fondo": "basurero",
+      "texto": "Sales del orfanato. Afuera está oscureciendo y el humo de la chimenea sube derecho, sin viento.",
+      "ir_a": "c3_v02"
+    },
+    {
+      "id": "c3_v02",
+      "fondo": "basurero",
+      "texto": "Caminas de regreso al vehículo. Esta vez nadie te sale al paso.",
+      "opciones": [
+        {
+          "texto": "Revisar el caballo otra vez con lo que queda de luz",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_v03a"
+        },
+        {
+          "texto": "No sacarlo más",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_v03b"
+        }
+      ]
+    },
+    {
+      "id": "c3_v03a",
+      "fondo": "basurero",
+      "texto": "Es madera de verdad. Hace treinta años ya casi no había árboles. Quien lo talló gastó una fortuna en un juguete.",
+      "ir_a": "c3_v04"
+    },
+    {
+      "id": "c3_v03b",
+      "fondo": "basurero",
+      "texto": "Lo sientes de todos modos, contra las costillas, a cada paso.",
+      "ir_a": "c3_v04"
+    },
+    {
+      "id": "c3_v04",
+      "fondo": "basurero",
+      "texto": "El vehículo prende al tercer intento. Tienes una hora de vuelo.",
+      "opciones": [
+        {
+          "texto": "Pensar en la niña del otro registro",
+          "efectos": { "humanidad": 1, "lealtad": -1, "pistas": 1 },
+          "ir_a": "c3_v05a"
+        },
+        {
+          "texto": "Pensar en qué vas a reportar",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_v05b"
+        },
+        {
+          "texto": "No pensar: ver la lluvia",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_v05c"
+        }
+      ]
+    },
+    {
+      "id": "c3_v05a",
+      "fondo": "basurero",
+      "texto": "Dos registros iguales. Una niña que muere sin acta. Si el niño eres tú, ¿quién era ella?",
+      "ir_a": "c3_v06"
+    },
+    {
+      "id": "c3_v05b",
+      "fondo": "basurero",
+      "texto": "Orfanato, registro incompleto, sin más pistas. Eso se puede escribir. Lo otro no.",
+      "ir_a": "c3_v06"
+    },
+    {
+      "id": "c3_v05c",
+      "fondo": "basurero",
+      "texto": "Las gotas corren hacia atrás por el vidrio. Todas llegan al mismo lugar.",
+      "ir_a": "c3_v06"
+    },
+    {
+      "id": "c3_v06",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Te tardaste. ¿Qué había en ese orfanato?",
+      "opciones": [
+        {
+          "texto": "«Niños. Y un registro con las hojas arrancadas.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_v07a"
+        },
+        {
+          "texto": "«Nada que sirva.»",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c3_v07b"
+        }
+      ]
+    },
+    {
+      "id": "c3_v07a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Hojas arrancadas. Alguien lleva treinta años limpiando detrás de ese niño.",
+      "ir_a": "c3_v08"
+    },
+    {
+      "id": "c3_v07b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Un viaje al basurero por nada. No te creo, pero sigue.",
+      "ir_a": "c3_v08"
+    },
+    {
+      "id": "c3_v08",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Entonces ahí se acaba el rastro.",
+      "opciones": [
+        {
+          "texto": "«Todavía no.»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_v09a"
+        },
+        {
+          "texto": "Esperar a ver qué decide ella",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_v09b"
+        }
+      ]
+    },
+    {
+      "id": "c3_v09a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi levanta la vista. Es lo que estaba esperando oír, y no le gusta.",
+      "ir_a": "c3_v10"
+    },
+    {
+      "id": "c3_v09b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi no decide nada. Te mira a ti, que es peor.",
+      "ir_a": "c3_v10"
+    },
+    {
+      "id": "c3_v10",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Te lo voy a preguntar una sola vez. En esta oficina te pedí un recuerdo de niño y desde entonces andas distinto. ¿Tiene algo que ver con este caso?",
+      "opciones": [
+        {
+          "texto": "Decirle la verdad: el caballo existe y lo encontraste",
+          "efectos": { "lealtad": 4 },
+          "marca": "reporto_recuerdo",
+          "ir_a": "c3_v11a"
+        },
+        {
+          "texto": "Guardártelo",
+          "efectos": { "desviacion": 3 },
+          "marca": "callo_recuerdo",
+          "ir_a": "c3_v11b"
+        }
+      ]
+    },
+    {
+      "id": "c3_v11a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "L",
+      "texto": "El caballo de madera existe. Estaba en un horno de ese orfanato, donde lo recuerdo. Tiene la fecha del árbol.",
+      "ir_a": "c3_v12a"
+    },
+    {
+      "id": "c3_v12a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi se sienta. Es la primera vez que la ves sentarse a media conversación.",
+      "ir_a": "c3_v13"
+    },
+    {
+      "id": "c3_v11b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "L",
+      "texto": "No. Es un recuerdo como cualquiera.",
+      "ir_a": "c3_v12b"
+    },
+    {
+      "id": "c3_v12b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "No te tiembla nada al decirlo. No es una mentira completa: es callar con palabras.",
+      "ir_a": "c3_v13"
+    },
+    {
+      "id": "c3_v13",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Hay una persona que sabe distinguir un recuerdo que pasó de uno fabricado: la que los hace. La doctora Ana Stelline.",
+      "opciones": [
+        {
+          "texto": "Pedirle permiso a Joshi para ir a verla",
+          "requiere": { "marcas": ["reporto_recuerdo"] },
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c3_v14a"
+        },
+        {
+          "texto": "Decidir que vas a ir, sin avisar",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c3_v14b"
+        },
+        {
+          "texto": "Anotar su nombre y dejarlo para mañana",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c3_v14c"
+        }
+      ]
+    },
+    {
+      "id": "c3_v14a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Ve. Y lo que te diga me lo dices a mí antes que a nadie. Antes que a ti mismo, si se puede.",
+      "ir_a": "c3_v15"
+    },
+    {
+      "id": "c3_v14b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "No lo dices. Lo decides ahí parado, frente a ella, sin mover la cara.",
+      "ir_a": "c3_v15"
+    },
+    {
+      "id": "c3_v14c",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Stelline. Lo escribes debajo de «caballo», que esta vez no tachas.",
+      "ir_a": "c3_v15"
+    },
+    {
+      "id": "c3_v15",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Vete a dormir. Y L: lo que sea que traes en la chamarra, no lo quiero ver en mi oficina.",
+      "opciones": [
+        {
+          "texto": "Dejar el caballo sobre su escritorio",
+          "efectos": { "humanidad": -2, "lealtad": 2 },
+          "ir_a": "c3_v16a"
+        },
+        {
+          "texto": "Salir con el caballo en la chamarra",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c3_v16b"
+        }
+      ]
+    },
+    {
+      "id": "c3_v16a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi lo ve sin tocarlo. «Llévatelo. Si se queda aquí, existe.»",
+      "ir_a": "c3_v17"
+    },
+    {
+      "id": "c3_v16b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Sales. No te detiene.",
+      "ir_a": "c3_v17"
+    },
+    {
+      "id": "c3_v17",
+      "fondo": "calle_anuncios",
+      "texto": "Afuera llueve. Traes en la chamarra algo que es tuyo desde antes de que te fabricaran, y eso no puede ser.",
+      "opciones": [
+        {
+          "texto": "Apretarlo dentro de la bolsa",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c3_v18a"
+        },
+        {
+          "texto": "Recitar la línea base camino a casa",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c3_v18b"
+        },
+        {
+          "texto": "Caminar y ya",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c3_v18c"
+        }
+      ]
+    },
+    {
+      "id": "c3_v18a",
+      "fondo": "calle_anuncios",
+      "texto": "La oreja rota te queda justo bajo el pulgar.",
+      "ir_a": "c3_v19"
+    },
+    {
+      "id": "c3_v18b",
+      "fondo": "calle_anuncios",
+      "texto": "El punto no se mueve. Lo dices seis cuadras seguidas. El punto se mueve.",
+      "ir_a": "c3_v19"
+    },
+    {
+      "id": "c3_v18c",
+      "fondo": "calle_anuncios",
+      "texto": "Seis cuadras. No recuerdas ninguna.",
+      "ir_a": "c3_v19"
+    },
+    {
+      "id": "c3_v19",
+      "fondo": "calle_anuncios",
+      "texto": "Mañana, la doctora Stelline. En un juego habrías guardado la partida aquí: lo que sigue no tiene regreso.",
       "ir_a": "capitulo_4"
     }
   ]
