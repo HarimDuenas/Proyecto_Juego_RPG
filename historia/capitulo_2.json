@@ -1,0 +1,334 @@
+{
+  "titulo": "Capítulo 2. Los archivos",
+  "inicio": "c2_w01",
+  "escenas": [
+    {
+      "id": "c2_w01",
+      "fondo": "wallace_archivos",
+      "texto": "Wallace Corporation ocupa lo que antes fue de otra empresa, y lo que fue de esa otra empresa ocupaba media ciudad. Desde el vehículo no se ve dónde termina el edificio.",
+      "ir_a": "c2_w02"
+    },
+    {
+      "id": "c2_w02",
+      "fondo": "wallace_archivos",
+      "texto": "Adentro no hay ventanas. La luz sale del agua: hay estanques bajo el piso y el reflejo se mueve despacio por las paredes.",
+      "ir_a": "c2_w03"
+    },
+    {
+      "id": "c2_w03",
+      "fondo": "wallace_archivos",
+      "texto": "En la entrada un lector te pide identificarte. Acepta una placa o un número de serie.",
+      "opciones": [
+        {
+          "texto": "Pasar la placa de policía",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_w04a"
+        },
+        {
+          "texto": "Dar tu número de serie",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c2_w04b"
+        }
+      ]
+    },
+    {
+      "id": "c2_w04a",
+      "fondo": "wallace_archivos",
+      "texto": "El lector acepta la placa. Para el edificio eres un policía más.",
+      "ir_a": "c2_w05"
+    },
+    {
+      "id": "c2_w04b",
+      "fondo": "wallace_archivos",
+      "texto": "El lector lee tu serie y tarda un poco más de lo normal. Aquí te fabricaron: el edificio te reconoce.",
+      "ir_a": "c2_w05"
+    },
+    {
+      "id": "c2_w05",
+      "fondo": "wallace_archivos",
+      "habla": "Archivista",
+      "texto": "¿Policía? Hace mucho que no viene nadie por archivos viejos. ¿Qué busca?",
+      "opciones": [
+        {
+          "texto": "«Un número de serie anterior al Apagón.»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_w06a"
+        },
+        {
+          "texto": "«Es asunto oficial.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_w06b"
+        }
+      ]
+    },
+    {
+      "id": "c2_w06a",
+      "fondo": "wallace_archivos",
+      "habla": "Archivista",
+      "texto": "De antes del Apagón queda muy poco. Lo que no se borró ese día se fue echando a perder después. Pero démelo.",
+      "ir_a": "c2_w07"
+    },
+    {
+      "id": "c2_w06b",
+      "fondo": "wallace_archivos",
+      "habla": "Archivista",
+      "texto": "Aquí todo es asunto oficial de alguien. Deme el número y vemos.",
+      "ir_a": "c2_w07"
+    },
+    {
+      "id": "c2_w07",
+      "fondo": "wallace_archivos",
+      "texto": "Se lo das. El archivista lo teclea, espera, y le cambia la cara: deja de verte a ti y ve la pantalla. «Esto no lo atiendo yo. Espere aquí.»",
+      "opciones": [
+        {
+          "texto": "Esperar donde te dijo",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_w08a"
+        },
+        {
+          "texto": "Asomarte a su pantalla en cuanto se va",
+          "efectos": { "pistas": 2, "rastro": 2 },
+          "ir_a": "c2_w08b"
+        },
+        {
+          "texto": "Preguntarle qué vio",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_w08c"
+        }
+      ]
+    },
+    {
+      "id": "c2_w08a",
+      "fondo": "wallace_archivos",
+      "texto": "Te quedas de pie junto al mostrador, con las manos a la vista.",
+      "ir_a": "c2_w09"
+    },
+    {
+      "id": "c2_w08b",
+      "fondo": "wallace_archivos",
+      "texto": "La pantalla dice una sola cosa: «Registro restringido. Avisar a dirección.» Arriba, una cámara gira hacia ti.",
+      "ir_a": "c2_w09"
+    },
+    {
+      "id": "c2_w08c",
+      "fondo": "wallace_archivos",
+      "habla": "Archivista",
+      "texto": "Nada que yo deba decirle. Con permiso.",
+      "ir_a": "c2_w09"
+    },
+    {
+      "id": "c2_w09",
+      "fondo": "wallace_archivos",
+      "texto": "Te dejan solo veinte minutos. En la pared hay modelos antiguos en vitrinas, como en un museo: los primeros, los que se rebelaron, los que mandaron retirar a todos.",
+      "opciones": [
+        {
+          "texto": "Recorrer las vitrinas",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c2_w10a"
+        },
+        {
+          "texto": "Quedarte sentado, sin tocar nada",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_w10b"
+        },
+        {
+          "texto": "Revisar por dónde se sale de aquí",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_w10c"
+        }
+      ]
+    },
+    {
+      "id": "c2_w10a",
+      "fondo": "wallace_archivos",
+      "texto": "Uno tiene la misma cara que alguien que retiraste hace dos años. No era él. Era su modelo.",
+      "ir_a": "c2_w11"
+    },
+    {
+      "id": "c2_w10b",
+      "fondo": "wallace_archivos",
+      "texto": "Veinte minutos sentado. Alguien te está viendo esperar, y lo sabes.",
+      "ir_a": "c2_w11"
+    },
+    {
+      "id": "c2_w10c",
+      "fondo": "wallace_archivos",
+      "texto": "Dos salidas y una cámara por pasillo. Lo anotas, por costumbre.",
+      "ir_a": "c2_w11"
+    },
+    {
+      "id": "c2_w11",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Llega una mujer de traje blanco, sin prisa. No trae gafete; no lo necesita. «Agente. Soy Luv. El señor Wallace me pidió atenderlo en persona.»",
+      "opciones": [
+        {
+          "texto": "Presentarte con tu número de serie",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_w12a"
+        },
+        {
+          "texto": "«¿En persona? Es solo un número viejo.»",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_w12b"
+        },
+        {
+          "texto": "Preguntarle si ella también es replicante",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_w12c"
+        }
+      ]
+    },
+    {
+      "id": "c2_w12a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Lo sé. Lo leí cuando entró.",
+      "ir_a": "c2_w13"
+    },
+    {
+      "id": "c2_w12b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Para el señor Wallace no hay números viejos. Todos son suyos.",
+      "ir_a": "c2_w13"
+    },
+    {
+      "id": "c2_w12c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "La mejor que se ha hecho. El nombre me lo puso él mismo.",
+      "ir_a": "c2_w13"
+    },
+    {
+      "id": "c2_w13",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Antes de bajar necesito saber una cosa. ¿Quién más en su comisaría conoce ese número?",
+      "opciones": [
+        {
+          "texto": "«Eso es parte de la investigación.»",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_w14a"
+        },
+        {
+          "texto": "«Mi teniente.»",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c2_w14b"
+        },
+        {
+          "texto": "«Nadie más.»",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c2_w14c"
+        }
+      ]
+    },
+    {
+      "id": "c2_w14a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Claro. Tenía que preguntar.",
+      "ir_a": "c2_w15"
+    },
+    {
+      "id": "c2_w14b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "La teniente Joshi. La conocemos.",
+      "ir_a": "c2_w15"
+    },
+    {
+      "id": "c2_w14c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Luv sonríe apenas. No te creyó, y no le importa que lo notes.",
+      "ir_a": "c2_w15"
+    },
+    {
+      "id": "c2_w15",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Luv camina delante de ti por un pasillo largo. No voltea a ver si la sigues.",
+      "opciones": [
+        {
+          "texto": "Seguirla en silencio",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c2_w17"
+        },
+        {
+          "texto": "Preguntarle cuánto sobrevivió al Apagón",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c2_w16"
+        }
+      ]
+    },
+    {
+      "id": "c2_w16",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Casi nada. Fueron diez días a oscuras. Los bancos de memoria se dañaron, y lo que había en papel la gente lo quemó para calentarse.",
+      "ir_a": "c2_w17"
+    },
+    {
+      "id": "c2_w17",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Los archivos de antes eran de la empresa anterior. El señor Wallace compró lo que quedó. A la gente se le olvida que sin él no existiría ninguno de nosotros.",
+      "opciones": [
+        {
+          "texto": "«Sin él no habría a quién retirar.»",
+          "efectos": { "humanidad": 1, "lealtad": -1, "desviacion": 1 },
+          "ir_a": "c2_w18a"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "humanidad": -1, "lealtad": 1 },
+          "ir_a": "c2_w18b"
+        },
+        {
+          "texto": "«¿Usted le está agradecida?»",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c2_w18c"
+        }
+      ]
+    },
+    {
+      "id": "c2_w18a",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Tiene sentido del humor. Eso no venía en su ficha.",
+      "ir_a": "c2_w19"
+    },
+    {
+      "id": "c2_w18b",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Luv espera un segundo a que digas algo. Luego sigue caminando.",
+      "ir_a": "c2_w19"
+    },
+    {
+      "id": "c2_w18c",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Yo no le agradezco. Le sirvo. Es más que agradecer.",
+      "ir_a": "c2_w19"
+    },
+    {
+      "id": "c2_w19",
+      "fondo": "wallace_archivos",
+      "personaje": "luv_neutral",
+      "texto": "Bajan en un elevador sin botones. Se abre a una sala que no tiene fondo, con estantes hasta donde alcanza la luz.",
+      "ir_a": "capitulo_3"
+    }
+  ]
+}
