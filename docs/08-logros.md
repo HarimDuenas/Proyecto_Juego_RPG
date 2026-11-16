@@ -12,14 +12,14 @@ Son 22. Los 12 finales cuentan como logros y hay 10 más que se ganan por combin
 
 ## La lista
 
-Los dos del prólogo ya funcionan. Los demás están **pendientes**: tienen nombre y frase, pero su condición se escribe cuando exista el capítulo. Lo que dice «Cómo se gana» en esos es la idea, no la regla final.
+Los dos del prólogo y el del capítulo 2 ya funcionan. Los demás están **pendientes**: tienen nombre y frase, pero su condición se escribe cuando exista el capítulo. Lo que dice «Cómo se gana» en esos es la idea, no la regla final.
 
 | # | Nombre | Cómo se gana | Capítulo | Estado |
 |---|---|---|---|---|
 | 1 | Hay para dos | Preguntar por el ajo, preguntar qué vio Sapper y apagar la estufa | Prólogo | Listo |
 | 2 | Sin novedad | Terminar el prólogo con `lealtad` de 62 o más | Prólogo | Listo |
 | 3 | Última ficha | Jugar en la arcade las dos veces que L está en su departamento | 1 y 4 | Pendiente |
-| 4 | Ni una palabra | Ocultarle todo a Luv y salir de Wallace con `rastro` bajo | 2 | Pendiente |
+| 4 | Ni una palabra | No decirle a Luv qué buscas y salir de Wallace con `rastro` de 4 o menos | 2 | Listo |
 | 5 | Donde lo recordaba | Encontrar el caballo sin pedirle ayuda a Mister Cotton | 3 | Pendiente |
 | 6 | Cuarenta y ocho horas | Decirle la verdad a Joshi después de fallar la prueba | 4 | Pendiente |
 | 7 | Un trago | Aceptar todo lo que Deckard ofrece en el hotel | 5 | Pendiente |
