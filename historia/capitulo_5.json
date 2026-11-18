@@ -1,0 +1,984 @@
+{
+  "titulo": "Capítulo 5. Las Vegas",
+  "inicio": "c5_a01",
+  "escenas": [
+    {
+      "id": "c5_a01",
+      "fondo": "vegas_desierto",
+      "texto": "El vehículo cruza el desierto desde la madrugada. La ciudad quedó atrás con su lluvia, y adelante solo hay polvo naranja y una línea de edificios sin luz.",
+      "ir_a": "c5_a02"
+    },
+    {
+      "id": "c5_a02",
+      "fondo": "vegas_desierto",
+      "texto": "La avenida principal está enterrada en arena. El motor hace más ruido del necesario y el viento borra las huellas detrás de ti.",
+      "opciones": [
+        {
+          "texto": "Seguir la única avenida",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_a03"
+        },
+        {
+          "texto": "Apagar el motor y escuchar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c5_a03"
+        },
+        {
+          "texto": "Comprobar el nivel de combustible",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_a03"
+        }
+      ]
+    },
+    {
+      "id": "c5_a03",
+      "fondo": "vegas_desierto",
+      "texto": "Los edificios son cascarones. Un anuncio gigante de una bailarina sigue encendido, sin sonido, y tiñe la arena de rosa.",
+      "ir_a": "c5_a04"
+    },
+    {
+      "id": "c5_a04",
+      "fondo": "vegas_desierto",
+      "texto": "El hotel está al final de la avenida. La entrada principal sigue abierta, pero hay demasiada arena acumulada para pasar sin hacer ruido.",
+      "opciones": [
+        {
+          "texto": "Dejar el vehículo lejos y caminar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c5_a05"
+        },
+        {
+          "texto": "Estacionarlo frente a la entrada",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c5_a05"
+        },
+        {
+          "texto": "Cubrirlo con la lona y seguir",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_a05"
+        }
+      ]
+    },
+    {
+      "id": "c5_a05",
+      "fondo": "vegas_desierto",
+      "texto": "La puerta principal está torcida. A un lado hay una entrada de servicio; arriba, una escalera de incendio que todavía aguanta.",
+      "opciones": [
+        {
+          "texto": "Entrar por la puerta principal",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_a06"
+        },
+        {
+          "texto": "Buscar la entrada de servicio",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c5_a06"
+        },
+        {
+          "texto": "Rodear el edificio primero",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_a06"
+        }
+      ]
+    },
+    {
+      "id": "c5_a06",
+      "fondo": "vegas_hotel",
+      "texto": "Adentro huele a polvo y a humedad vieja. El lobby tiene una fuente seca y un mostrador sin nadie. Desde el fondo llega música.",
+      "ir_a": "c5_a07"
+    },
+    {
+      "id": "c5_a07",
+      "fondo": "vegas_hotel",
+      "texto": "La música viene de algún lugar del primer piso. En el polvo hay marcas recientes, y también un olor a comida que no esperabas.",
+      "opciones": [
+        {
+          "texto": "Seguir la música",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_a08"
+        },
+        {
+          "texto": "Seguir las huellas",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_a08"
+        },
+        {
+          "texto": "Buscar de dónde viene el olor",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_a08"
+        }
+      ]
+    },
+    {
+      "id": "c5_a08",
+      "fondo": "vegas_hotel",
+      "texto": "El pasillo está iluminado por un generador que trabaja a medias. Las paredes tienen cuadros torcidos y una alfombra que ya no es alfombra.",
+      "ir_a": "c5_a09"
+    },
+    {
+      "id": "c5_a09",
+      "fondo": "vegas_hotel",
+      "texto": "Al final del pasillo hay una puerta entreabierta. Del otro lado se oye una silla moverse y el ruido de una botella contra un vaso.",
+      "opciones": [
+        {
+          "texto": "Empujar la puerta",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c5_a10"
+        },
+        {
+          "texto": "Tocar antes de entrar",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_a10"
+        },
+        {
+          "texto": "Esperar y escuchar",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_a10"
+        }
+      ]
+    },
+    {
+      "id": "c5_a10",
+      "fondo": "vegas_hotel",
+      "texto": "Es un salón con barra. Las mesas están cubiertas, pero una silla está limpia. Un perro viejo levanta la cabeza desde el suelo y te mira sin ladrar.",
+      "ir_a": "c5_a11"
+    },
+    {
+      "id": "c5_a11",
+      "fondo": "vegas_hotel",
+      "texto": "El perro se queda quieto entre tú y la barra. No enseña los dientes. Solo espera.",
+      "opciones": [
+        {
+          "texto": "Ignorarlo y avanzar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c5_a12"
+        },
+        {
+          "texto": "Esperar a que se aparte",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_a12"
+        },
+        {
+          "texto": "Rodearlo por la otra mesa",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_a12"
+        }
+      ]
+    },
+    {
+      "id": "c5_a12",
+      "fondo": "vegas_hotel",
+      "texto": "Detrás de la barra hay un hombre de espaldas. No se ha movido desde que entraste. Sobre el mostrador hay una botella, dos vasos y un arma.",
+      "ir_a": "c5_b01"
+    },
+    {
+      "id": "c5_b01",
+      "fondo": "vegas_hotel",
+      "texto": "El hombre sirve sin voltear. El hielo suena en el vaso. El perro se echa otra vez en el suelo.",
+      "ir_a": "c5_b02"
+    },
+    {
+      "id": "c5_b02",
+      "fondo": "vegas_hotel",
+      "texto": "Tienes el arma en la mano. Él no ha dicho nada. La música sigue, y el vaso se queda quieto sobre la barra.",
+      "opciones": [
+        {
+          "texto": "Llamarlo por su nombre",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_b03"
+        },
+        {
+          "texto": "Bajar el arma y mostrar las manos",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_b03"
+        },
+        {
+          "texto": "Apuntarle y ordenarle que se voltee",
+          "efectos": { "desviacion": 2, "humanidad": -2 },
+          "ir_a": "c5_b03"
+        }
+      ]
+    },
+    {
+      "id": "c5_b03",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "habla": "Deckard",
+      "texto": "Tardaste.",
+      "ir_a": "c5_b04"
+    },
+    {
+      "id": "c5_b04",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Por fin se voltea. Tiene la cara más vieja de lo que dicen los archivos y no parece sorprendido de verte.",
+      "opciones": [
+        {
+          "texto": "Decirle que no sabías que te esperaba",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_b05"
+        },
+        {
+          "texto": "Preguntarle si sabe por qué viniste",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_b05"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c5_b05"
+        }
+      ]
+    },
+    {
+      "id": "c5_b05",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard se sirve un dedo de whisky. No te ofrece. Señala la silla que está frente a la barra.",
+      "ir_a": "c5_b06"
+    },
+    {
+      "id": "c5_b06",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard te mira de arriba abajo. El arma sigue en el mostrador, a la mano de los dos.",
+      "opciones": [
+        {
+          "texto": "Decir que no vienes a retirarlo",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_b07"
+        },
+        {
+          "texto": "Decir que todavía no lo sabes",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_b07"
+        },
+        {
+          "texto": "Decir que tienes órdenes",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_b07"
+        }
+      ]
+    },
+    {
+      "id": "c5_b07",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "habla": "Deckard",
+      "texto": "Hay café. Está viejo, pero es café.",
+      "ir_a": "c5_b08"
+    },
+    {
+      "id": "c5_b08",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "El café humea sobre la barra. La taza tiene el borde roto. Deckard no te quita la vista de encima.",
+      "opciones": [
+        {
+          "texto": "Aceptar",
+          "efectos": { "humanidad": 1 },
+          "marca": "acepto_cafe_cap5",
+          "ir_a": "c5_b09"
+        },
+        {
+          "texto": "Rechazar",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_b09"
+        },
+        {
+          "texto": "Aceptar y preguntar desde cuándo vive aquí",
+          "efectos": { "humanidad": 1, "pistas": 1 },
+          "marca": "acepto_cafe_cap5",
+          "ir_a": "c5_b09"
+        }
+      ]
+    },
+    {
+      "id": "c5_b09",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "El café sabe a metal. Deckard se apoya en la barra, como si la conversación apenas empezara.",
+      "ir_a": "c5_b10"
+    },
+    {
+      "id": "c5_b10",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "habla": "Deckard",
+      "texto": "Está bien. ¿Qué quieres?",
+      "opciones": [
+        {
+          "texto": "Decirle que buscas a un niño",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c5_c01"
+        },
+        {
+          "texto": "Preguntar por la replicante que murió",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_c01"
+        },
+        {
+          "texto": "Decirle que solo quieres hablar",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_c01"
+        }
+      ]
+    },
+    {
+      "id": "c5_c01",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard no contesta en seguida. Mira el arma, mira tus manos, y por último te mira a los ojos.",
+      "ir_a": "c5_c02"
+    },
+    {
+      "id": "c5_c02",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "habla": "Deckard",
+      "texto": "Antes de seguir, quiero saber una cosa: ¿quién eres tú?",
+      "opciones": [
+        {
+          "texto": "Decirle quién cree ser",
+          "requiere": { "min": { "humanidad": 55 } },
+          "efectos": { "humanidad": 4, "lealtad": -4 },
+          "marca": "deckard_confia",
+          "ir_a": "c5_cf01"
+        },
+        {
+          "texto": "Decirle que es policía",
+          "efectos": { "lealtad": 4, "humanidad": -4 },
+          "marca": "deckard_desconfia",
+          "ir_a": "c5_cd01"
+        }
+      ]
+    },
+    {
+      "id": "c5_cf01",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard tarda en contestar. Cuando lo hace, la voz le sale más baja. «Eso es nuevo. Aquí nadie llega diciendo la verdad.»",
+      "ir_a": "c5_cf02"
+    },
+    {
+      "id": "c5_cf02",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "No te ofrece la silla. Se la pasa él mismo al otro lado de la barra y se sienta. «Habla. Tengo tiempo.»",
+      "ir_a": "c5_cf03"
+    },
+    {
+      "id": "c5_cf03",
+      "fondo": "vegas_hotel",
+      "texto": "El perro se acerca y se echa a tus pies. Deckard lo mira y no lo corrige.",
+      "ir_a": "c5_d01"
+    },
+    {
+      "id": "c5_cd01",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_enojado",
+      "texto": "La cara de Deckard se cierra. Pone el vaso en la barra sin hacer ruido y mira la puerta, como si ya estuviera calculando cuántos vienen detrás de ti.",
+      "ir_a": "c5_cd02"
+    },
+    {
+      "id": "c5_cd02",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_enojado",
+      "habla": "Deckard",
+      "texto": "La policía no viaja sola. ¿Cuántos están afuera?",
+      "ir_a": "c5_cd03"
+    },
+    {
+      "id": "c5_cd03",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_enojado",
+      "texto": "El perro se pone de pie. Deckard no te dice que te sientes, y tú tampoco lo haces.",
+      "ir_a": "c5_d01"
+    },
+    {
+      "id": "c5_d01",
+      "fondo": "vegas_hotel",
+      "texto": "El salón queda en silencio cuando la música termina. En la pared hay un reloj parado a las tres y diez.",
+      "ir_a": "c5_d02"
+    },
+    {
+      "id": "c5_d02",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "habla": "Deckard",
+      "texto": "Hay whisky. No es bueno, pero es mejor que el café.",
+      "opciones": [
+        {
+          "texto": "Aceptar",
+          "efectos": { "humanidad": 1 },
+          "marca": "acepto_whisky_cap5",
+          "ir_a": "c5_d03"
+        },
+        {
+          "texto": "Rechazar",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_d03"
+        },
+        {
+          "texto": "Aceptar y servirle también a él",
+          "efectos": { "humanidad": 2 },
+          "marca": "acepto_whisky_cap5",
+          "ir_a": "c5_d03"
+        }
+      ]
+    },
+    {
+      "id": "c5_d03",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "El whisky quema. Deckard bebe del suyo y deja que el silencio se estire.",
+      "ir_a": "c5_d04"
+    },
+    {
+      "id": "c5_d04",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "habla": "Deckard",
+      "texto": "¿Traes el arma por costumbre o por mí?",
+      "opciones": [
+        {
+          "texto": "Dejarla sobre la barra",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c5_d05"
+        },
+        {
+          "texto": "Dejarla en la funda",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_d05"
+        },
+        {
+          "texto": "Preguntarle si le molesta",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d05"
+        }
+      ]
+    },
+    {
+      "id": "c5_d05",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "«Esto era un hotel», dice. «Ahora es un cementerio con música. Pero el agua todavía llega y el generador aguanta.»",
+      "ir_a": "c5_d06"
+    },
+    {
+      "id": "c5_d06",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "La pregunta te sale antes de pensarla: «¿Cómo sigues aquí?»",
+      "opciones": [
+        {
+          "texto": "Preguntar cómo consigue agua y luz",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d07"
+        },
+        {
+          "texto": "Preguntar por qué no se fue",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_d07"
+        },
+        {
+          "texto": "Decirle que la ciudad sigue igual",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_d07"
+        }
+      ]
+    },
+    {
+      "id": "c5_d07",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "«Después del Apagón dejé de existir en papel», dice Deckard. «Eso tiene sus ventajas.»",
+      "ir_a": "c5_d08"
+    },
+    {
+      "id": "c5_d08",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "El Apagón borró casi todos los registros del mundo. Lo que sobrevivió fue lo que estaba en algo físico.",
+      "opciones": [
+        {
+          "texto": "Preguntar qué se perdió para siempre",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c5_d09"
+        },
+        {
+          "texto": "Preguntar si él ayudó a borrarlo",
+          "efectos": { "pistas": 1, "desviacion": 1 },
+          "ir_a": "c5_d09"
+        },
+        {
+          "texto": "Decirle que para ti también fue así",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c5_d09"
+        }
+      ]
+    },
+    {
+      "id": "c5_d09",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard te mira un rato largo. «Tú no eres como los otros», dice. «Los otros no preguntan.»",
+      "ir_a": "c5_d10"
+    },
+    {
+      "id": "c5_d10",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "La frase se queda en el aire. Deckard espera a ver qué haces con ella.",
+      "opciones": [
+        {
+          "texto": "Preguntar a qué se refiere",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d11"
+        },
+        {
+          "texto": "Decirle que es un replicante",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c5_d11"
+        },
+        {
+          "texto": "Cambiar de tema",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c5_d11"
+        }
+      ]
+    },
+    {
+      "id": "c5_d11",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "«Wallace lleva años buscando lo mismo que tú», dice Deckard. «Y no le importa cuánta gente se gaste en el camino.»",
+      "ir_a": "c5_d12"
+    },
+    {
+      "id": "c5_d12",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard espera. Afuera, el viento arrastra arena contra la ventana.",
+      "opciones": [
+        {
+          "texto": "Preguntar qué sabe de Wallace",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d13"
+        },
+        {
+          "texto": "Preguntar qué quiere Wallace",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d13"
+        },
+        {
+          "texto": "Decirle que Wallace no lo manda a él",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_d13"
+        }
+      ]
+    },
+    {
+      "id": "c5_d13",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard se queda callado. El perro se mueve entre las mesas y vuelve a echarse.",
+      "ir_a": "c5_d14"
+    },
+    {
+      "id": "c5_d14",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "habla": "Deckard",
+      "texto": "Tuve una familia. Ya no tengo nada.",
+      "opciones": [
+        {
+          "texto": "Preguntar qué pasó con ella",
+          "requiere": { "marcas": ["deckard_confia"] },
+          "efectos": { "pistas": 2 },
+          "ir_a": "c5_d15a"
+        },
+        {
+          "texto": "Preguntar por el niño",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d15b"
+        },
+        {
+          "texto": "No preguntar nada",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_d15c"
+        }
+      ]
+    },
+    {
+      "id": "c5_d15a",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "«Se la llevaron», dice. «Yo no pude hacer nada. Eso es todo lo que vas a sacarme.»",
+      "ir_a": "c5_d16"
+    },
+    {
+      "id": "c5_d15b",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "«El niño no existe», dice. «O eso me hicieron creer. No preguntes más.»",
+      "ir_a": "c5_d16"
+    },
+    {
+      "id": "c5_d15c",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard asiente, como si agradeciera el silencio. El perro se mueve entre los dos.",
+      "ir_a": "c5_d16"
+    },
+    {
+      "id": "c5_d16",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "habla": "Deckard",
+      "texto": "¿Por qué vienes tú? Todos los que llegan aquí buscan algo. Tú buscas permiso.",
+      "ir_a": "c5_d17"
+    },
+    {
+      "id": "c5_d17",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard dice la última palabra sin ironía, como si supiera de qué habla.",
+      "opciones": [
+        {
+          "texto": "Preguntar permiso para qué",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d18"
+        },
+        {
+          "texto": "Decirle que no necesita permiso",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c5_d18"
+        },
+        {
+          "texto": "Aceptar que tiene razón",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_d18"
+        }
+      ]
+    },
+    {
+      "id": "c5_d18",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard se fija en el bulto de tu chamarra. Deja el vaso y espera.",
+      "ir_a": "c5_d19"
+    },
+    {
+      "id": "c5_d19",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "El caballo de madera pesa más de lo que debería. Deckard no te quita la vista de las manos.",
+      "opciones": [
+        {
+          "texto": "Poner el caballo en la barra",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d20"
+        },
+        {
+          "texto": "Decirle que es una prueba del caso",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_d20"
+        },
+        {
+          "texto": "Guardarlo otra vez",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c5_d20"
+        }
+      ]
+    },
+    {
+      "id": "c5_d20",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard toma el caballo con las dos manos. Lo gira, mira la pintura gastada, y por un momento parece más viejo que antes.",
+      "ir_a": "c5_d21"
+    },
+    {
+      "id": "c5_d21",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "habla": "Deckard",
+      "texto": "Esto lo hice yo. Hace mucho.",
+      "opciones": [
+        {
+          "texto": "Preguntar para quién lo hizo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d22"
+        },
+        {
+          "texto": "Preguntar si lo reconoce",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d22"
+        },
+        {
+          "texto": "Decirle que lo encontró en un horno",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_d22"
+        }
+      ]
+    },
+    {
+      "id": "c5_d22",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard deja el caballo en la barra. «El caballo no es lo único que traes. Se te nota.»",
+      "ir_a": "c5_d23"
+    },
+    {
+      "id": "c5_d23",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard espera. El caballo queda entre los dos, con la pintura saltada en el lomo.",
+      "opciones": [
+        {
+          "texto": "Decirle que Ana confirmó el recuerdo",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c5_d24"
+        },
+        {
+          "texto": "Preguntarle si conoce la cúpula",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d24"
+        },
+        {
+          "texto": "Callar",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_d24"
+        }
+      ]
+    },
+    {
+      "id": "c5_d24",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard no dice nada. Mira el caballo, luego a ti, y por último la puerta. «¿Estás solo?», pregunta.",
+      "ir_a": "c5_d25"
+    },
+    {
+      "id": "c5_d25",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "La pregunta se queda en el aire. Afuera, el viento baja por un momento.",
+      "opciones": [
+        {
+          "texto": "Decir que dejó a alguien en casa",
+          "requiere": { "marcas": ["joi_en_casa"] },
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_d26"
+        },
+        {
+          "texto": "Decir que no vino solo",
+          "requiere": { "marcas": ["joi_viaja"] },
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_d26"
+        },
+        {
+          "texto": "Decir que vino solo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_d26"
+        },
+        {
+          "texto": "Preguntarle si él está solo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_d26"
+        }
+      ]
+    },
+    {
+      "id": "c5_d26",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard no contesta la pregunta. Se levanta y deja el vaso en la barra. «Ya te dije más de lo que le dije a nadie en treinta años.»",
+      "ir_a": "c5_e01"
+    },
+    {
+      "id": "c5_e01",
+      "fondo": "vegas_hotel",
+      "texto": "Antes de que contestes, se oye un motor afuera. No es el viento. Son varios motores, y vienen del norte.",
+      "ir_a": "c5_e02"
+    },
+    {
+      "id": "c5_e02",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard levanta la cabeza. El perro gruñe bajo, sin moverse del suelo.",
+      "opciones": [
+        {
+          "texto": "Apagar las luces",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c5_e03"
+        },
+        {
+          "texto": "Salir a ver",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_e03"
+        },
+        {
+          "texto": "Decirle a Deckard que se quede quieto",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_e03"
+        }
+      ]
+    },
+    {
+      "id": "c5_e03",
+      "fondo": "vegas_hotel",
+      "texto": "Por la ventana se ven cuatro vehículos con el sello de Wallace. La arena se levanta alrededor. De la puerta del primero baja Luv.",
+      "ir_a": "c5_e04"
+    },
+    {
+      "id": "c5_e04",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Luv se queda junto al vehículo, mirando el hotel. Detrás de ella bajan dos hombres armados.",
+      "opciones": [
+        {
+          "texto": "Contarle a Deckard quién es Luv",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_e05"
+        },
+        {
+          "texto": "Decirle que se esconda",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_e05"
+        },
+        {
+          "texto": "Preparar el arma",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c5_e05"
+        }
+      ]
+    },
+    {
+      "id": "c5_e05",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "habla": "Deckard",
+      "texto": "Ya sabía que iban a venir. Solo no sabía cuándo.",
+      "ir_a": "c5_e06"
+    },
+    {
+      "id": "c5_e06",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "El vehículo está atrás. Todavía puedes sacarlo por el desierto antes de que entren.",
+      "opciones": [
+        {
+          "texto": "Ofrecerle salir por atrás",
+          "efectos": { "humanidad": 2, "lealtad": -1 },
+          "ir_a": "c5_e07"
+        },
+        {
+          "texto": "Decirle que lo vas a entregar",
+          "efectos": { "lealtad": 2 },
+          "ir_a": "c5_e07"
+        },
+        {
+          "texto": "Preguntarle qué quiere hacer",
+          "efectos": { "humanidad": 1, "pistas": 1 },
+          "ir_a": "c5_e07"
+        }
+      ]
+    },
+    {
+      "id": "c5_e07",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard niega con la cabeza. «No voy a correr más. Ya corrí treinta años.» El caballo sigue en la barra.",
+      "ir_a": "c5_e08"
+    },
+    {
+      "id": "c5_e08",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard te mira. El caballo de madera está a medio camino entre los dos.",
+      "opciones": [
+        {
+          "texto": "Dejar el caballo con él",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_e09"
+        },
+        {
+          "texto": "Llevártelo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c5_e09"
+        },
+        {
+          "texto": "Preguntarle si te lo devuelve después",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_e09"
+        }
+      ]
+    },
+    {
+      "id": "c5_e09",
+      "fondo": "vegas_hotel",
+      "habla": "Luv",
+      "texto": "Desde afuera llega la voz de Luv, amplificada: «Blade runner. Sal con el hombre. No tienes que morir por él.»",
+      "ir_a": "c5_e10"
+    },
+    {
+      "id": "c5_e10",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard no se mueve. Afuera, los motores se apagan uno por uno.",
+      "opciones": [
+        {
+          "texto": "Contestar que te vas a entregar",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c5_e11"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c5_e11"
+        },
+        {
+          "texto": "Preguntarle a Deckard qué quiere que hagas",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c5_e11"
+        }
+      ]
+    },
+    {
+      "id": "c5_e11",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard te mira. Por primera vez desde que llegaste, parece que va a decir algo importante. No lo dice.",
+      "ir_a": "c5_e12"
+    },
+    {
+      "id": "c5_e12",
+      "fondo": "vegas_hotel",
+      "texto": "La puerta principal se abre. La luz de los vehículos entra en el salón y alumbra el polvo.",
+      "opciones": [
+        {
+          "texto": "Salir con las manos arriba",
+          "efectos": { "lealtad": 1, "rastro": 2 },
+          "ir_a": "c5_e13"
+        },
+        {
+          "texto": "Salir por la puerta de servicio",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c5_e13"
+        },
+        {
+          "texto": "Quedarte entre Deckard y la puerta",
+          "efectos": { "humanidad": 2, "lealtad": -1 },
+          "ir_a": "c5_e13"
+        }
+      ]
+    },
+    {
+      "id": "c5_e13",
+      "fondo": "vegas_hotel",
+      "texto": "Luv entra primero. Detrás de ella hay dos hombres armados. Deckard no se mueve. Lo que pase después empieza aquí.",
+      "ir_a": "capitulo_6"
+    }
+  ]
+}
