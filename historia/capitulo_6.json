@@ -1,0 +1,1487 @@
+{
+  "titulo": "Capítulo 6. El movimiento",
+  "inicio": "c6_a01",
+  "escenas": [
+    {
+      "id": "c6_a01",
+      "fondo": "vegas_hotel",
+      "texto": "Luv entra primero y se detiene a tres pasos. Detrás de ella, dos hombres armados cubren la puerta. Deckard sigue junto a la barra, sin moverse.",
+      "ir_a": "c6_a02"
+    },
+    {
+      "id": "c6_a02",
+      "fondo": "vegas_hotel",
+      "personaje": "luv_enojada",
+      "texto": "Luv te mira como si ya hubiera calculado cuánto tardas en decidir.",
+      "opciones": [
+        {
+          "texto": "Apartarte y dejarla pasar",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c6_a03"
+        },
+        {
+          "texto": "Quedarte entre ella y Deckard",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c6_a03"
+        },
+        {
+          "texto": "Apuntarle con el arma",
+          "efectos": { "desviacion": 2, "humanidad": -2 },
+          "ir_a": "c6_a03"
+        }
+      ]
+    },
+    {
+      "id": "c6_a03",
+      "fondo": "vegas_hotel",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "No vine por ti. Aparta el arma y no tendrás que explicar nada.",
+      "ir_a": "c6_a04"
+    },
+    {
+      "id": "c6_a04",
+      "fondo": "vegas_hotel",
+      "personaje": "luv_neutral",
+      "texto": "Deckard no dice nada. Espera a ver qué contestas.",
+      "opciones": [
+        {
+          "texto": "Preguntarle qué quiere de Deckard",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_a05"
+        },
+        {
+          "texto": "Decirle que se lo lleve",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c6_a05"
+        },
+        {
+          "texto": "No moverte ni contestar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_a05"
+        }
+      ]
+    },
+    {
+      "id": "c6_a05",
+      "fondo": "vegas_hotel",
+      "texto": "Luv hace una seña. Los dos hombres avanzan y sujetan a Deckard por los brazos. Él no se resiste, pero te busca con la mirada.",
+      "ir_a": "c6_a06"
+    },
+    {
+      "id": "c6_a06",
+      "fondo": "vegas_hotel",
+      "personaje": "deckard_neutral",
+      "texto": "Los hombres esperan una orden. Deckard sigue mirándote.",
+      "opciones": [
+        {
+          "texto": "Intentar detenerlos",
+          "efectos": { "desviacion": 2, "humanidad": -1 },
+          "ir_a": "c6_a07"
+        },
+        {
+          "texto": "Dejarlos pasar",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_a07"
+        },
+        {
+          "texto": "Buscar otra salida",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_a07"
+        }
+      ]
+    },
+    {
+      "id": "c6_a07",
+      "fondo": "vegas_hotel",
+      "texto": "El primer golpe te tira al suelo. Fue uno de los hombres; Luv ni siquiera se movió.",
+      "ir_a": "c6_a08"
+    },
+    {
+      "id": "c6_a08",
+      "fondo": "vegas_hotel",
+      "texto": "Desde el suelo ves las botas de Luv junto a tu cara. El arma quedó lejos, debajo de una mesa.",
+      "opciones": [
+        {
+          "texto": "Levantarte y volver a intentarlo",
+          "efectos": { "desviacion": 2, "humanidad": -1 },
+          "ir_a": "c6_a09"
+        },
+        {
+          "texto": "Quedarte en el suelo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_a09"
+        },
+        {
+          "texto": "Mirar a Deckard y esperar",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_a09"
+        }
+      ]
+    },
+    {
+      "id": "c6_a09",
+      "fondo": "vegas_hotel",
+      "texto": "Se llevan a Deckard por la puerta principal. Luv se queda un momento más, mirando el salón vacío como si te debiera algo.",
+      "ir_a": "c6_a10"
+    },
+    {
+      "id": "c6_a10",
+      "fondo": "vegas_hotel",
+      "texto": "El hotel vuelve a quedar en silencio. Solo se oye la música vieja y el viento contra las ventanas.",
+      "opciones": [
+        {
+          "texto": "Seguirla hasta afuera",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_a11"
+        },
+        {
+          "texto": "Registrar el salón",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_a11"
+        },
+        {
+          "texto": "Quedarte sentado en el suelo",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_a11"
+        }
+      ]
+    },
+    {
+      "id": "c6_a11",
+      "fondo": "vegas_hotel",
+      "texto": "Los motores arrancan. Por la ventana ves los cuatro vehículos irse hacia el norte. El perro se acerca y se echa a tu lado sin hacer ruido.",
+      "ir_a": "c6_a12"
+    },
+    {
+      "id": "c6_a12",
+      "fondo": "vegas_hotel",
+      "texto": "Tienes la cara partida y el hombro te responde mal. El hotel no tiene nada que darte ya.",
+      "opciones": [
+        {
+          "texto": "Volver a la ciudad cuanto antes",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_a13"
+        },
+        {
+          "texto": "Revisar tus heridas primero",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_a13"
+        },
+        {
+          "texto": "Buscar algo que Deckard haya dejado",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_a13"
+        }
+      ]
+    },
+    {
+      "id": "c6_a13",
+      "fondo": "vegas_hotel",
+      "texto": "La radio del vehículo lleva un rato encendida. Entre la estática se oye la voz de Joshi, que te llama por tu serie.",
+      "ir_a": "c6_a14"
+    },
+    {
+      "id": "c6_a14",
+      "fondo": "vegas_hotel",
+      "habla": "Joshi",
+      "texto": "La central pregunta por ti. Llevas dos días sin reportarte, y Luv dio tu nombre en la entrada de la ciudad.",
+      "opciones": [
+        {
+          "texto": "Contestar y reportarte",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_a15"
+        },
+        {
+          "texto": "Apagar la radio",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_a15"
+        },
+        {
+          "texto": "Contestar y decir lo que pasó",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c6_a15"
+        }
+      ]
+    },
+    {
+      "id": "c6_a15",
+      "fondo": "vegas_desierto",
+      "texto": "El desierto queda atrás. La lluvia empieza cerca de la ciudad y no para en todo el camino.",
+      "ir_a": "c6_a16"
+    },
+    {
+      "id": "c6_a16",
+      "fondo": "vegas_desierto",
+      "texto": "Faltan dos horas de camino. El motor hace ruido y la carretera no tiene luces.",
+      "opciones": [
+        {
+          "texto": "Repasar lo que sabes del caso",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_a17"
+        },
+        {
+          "texto": "Dormir un rato",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_a17"
+        },
+        {
+          "texto": "Revisar el arma",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_a17"
+        }
+      ]
+    },
+    {
+      "id": "c6_a17",
+      "fondo": "calle_anuncios",
+      "texto": "Los Ángeles sigue igual: anuncios gigantes, vapor en las alcantarillas y gente que no mira a nadie. En una pantalla, una Joi enorme sonríe sin decir nada.",
+      "ir_a": "c6_a18"
+    },
+    {
+      "id": "c6_a18",
+      "fondo": "calle_anuncios",
+      "texto": "El anuncio se repite cada veinte segundos. La misma sonrisa, la misma voz amable que no es de nadie.",
+      "opciones": [
+        {
+          "texto": "Detenerte a ver el anuncio",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_a19"
+        },
+        {
+          "texto": "Seguir de largo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_a19"
+        },
+        {
+          "texto": "Buscar a Mariette antes de entrar",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_a19"
+        }
+      ]
+    },
+    {
+      "id": "c6_a19",
+      "fondo": "calle_anuncios",
+      "texto": "La comisaría está a diez calles. En la entrada hay más agentes de lo normal y todos llevan el mismo equipo que los hombres de Luv.",
+      "ir_a": "c6_a20"
+    },
+    {
+      "id": "c6_a20",
+      "fondo": "calle_anuncios",
+      "texto": "La puerta principal está llena de gente. El estacionamiento, en cambio, sigue a oscuras.",
+      "opciones": [
+        {
+          "texto": "Entrar por la puerta principal",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_a21"
+        },
+        {
+          "texto": "Entrar por el estacionamiento",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_a21"
+        },
+        {
+          "texto": "Esperar y ver quién sale",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_a21"
+        }
+      ]
+    },
+    {
+      "id": "c6_a21",
+      "fondo": "comisaria_oficina",
+      "texto": "El elevador tarda. Cuando abren las puertas, tu piso está en silencio y con la mitad de las luces apagadas.",
+      "ir_a": "c6_a22"
+    },
+    {
+      "id": "c6_a22",
+      "fondo": "comisaria_oficina",
+      "texto": "Tu escritorio está al fondo del pasillo. La oficina de Joshi queda en el otro extremo.",
+      "opciones": [
+        {
+          "texto": "Pasar por tu escritorio primero",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_a23"
+        },
+        {
+          "texto": "Escuchar antes de avanzar",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_a23"
+        },
+        {
+          "texto": "Ir directo a la oficina de Joshi",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_a23"
+        }
+      ]
+    },
+    {
+      "id": "c6_a23",
+      "fondo": "comisaria_oficina",
+      "texto": "En el pasillo hay una puerta abierta que debería estar cerrada. La luz de la oficina de Joshi se ve desde aquí.",
+      "ir_a": "c6_a24"
+    },
+    {
+      "id": "c6_a24",
+      "fondo": "comisaria_oficina",
+      "texto": "La puerta de la oficina está entreabierta. Adentro, la silla de Joshi está tirada y hay una taza rota en el suelo.",
+      "opciones": [
+        {
+          "texto": "Entrar sin avisar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_b01"
+        },
+        {
+          "texto": "Tocar antes de entrar",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_b01"
+        },
+        {
+          "texto": "Revisar el pasillo completo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_b01"
+        }
+      ]
+    },
+    {
+      "id": "c6_b01",
+      "fondo": "comisaria_oficina",
+      "texto": "La oficina está revuelta. El escritorio tiene una carpeta abierta con el número de tu caso y las hojas fuera de lugar.",
+      "ir_a": "c6_b02"
+    },
+    {
+      "id": "c6_b02",
+      "fondo": "comisaria_oficina",
+      "texto": "Del fondo de la oficina llega un ruido pequeño, como si alguien acabara de moverse detrás del archivero.",
+      "opciones": [
+        {
+          "texto": "Entrar y anunciarte",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_b03"
+        },
+        {
+          "texto": "Revisar la puerta antes de pasar",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_b03"
+        },
+        {
+          "texto": "Apagar la luz y esperar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_b03"
+        }
+      ]
+    },
+    {
+      "id": "c6_b03",
+      "fondo": "comisaria_oficina",
+      "texto": "El archivero está a un lado del escritorio. Lo que se movió ya no se mueve, y la oficina huele a limpio.",
+      "si": [
+        {
+          "requiere": { "marcas": ["joshi_sabe"], "max": { "rastro": 49 } },
+          "marca": "joshi_viva",
+          "ir_a": "c6_b04a"
+        },
+        { "ir_a": "c6_b04b" }
+      ]
+    },
+    {
+      "id": "c6_b04a",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Sal de detrás del archivero con el arma en la mano. Te apunta, te reconoce y la baja. Luv estuvo aquí hace una hora. Preguntó por ti.",
+      "ir_a": "c6_b05"
+    },
+    {
+      "id": "c6_b04b",
+      "fondo": "comisaria_oficina",
+      "personaje": "joshi_neutral",
+      "texto": "Joshi está en el suelo, detrás del escritorio. Tiene el arma en la mano y no hay nada que hacer. Luv no dejó nada más.",
+      "ir_a": "c6_b05"
+    },
+    {
+      "id": "c6_b05",
+      "fondo": "comisaria_oficina",
+      "texto": "La computadora sigue encendida. En la pantalla está tu expediente, con la prueba de línea base de ayer marcada en rojo.",
+      "opciones": [
+        {
+          "texto": "Leer el expediente completo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_b06"
+        },
+        {
+          "texto": "Borrar tu registro",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c6_b06"
+        },
+        {
+          "texto": "Cerrar la computadora y seguir",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_b06"
+        }
+      ]
+    },
+    {
+      "id": "c6_b06",
+      "fondo": "comisaria_oficina",
+      "texto": "En el cajón hay una hoja con el sello de Wallace y una lista de nombres tachados. El último es Deckard.",
+      "ir_a": "c6_b07"
+    },
+    {
+      "id": "c6_b07",
+      "fondo": "comisaria_oficina",
+      "texto": "La hoja tiene fecha de hace dos días. Alguien la dejó ahí después de que te fuiste a Las Vegas.",
+      "opciones": [
+        {
+          "texto": "Guardar la hoja",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_b08"
+        },
+        {
+          "texto": "Fotografiarla y dejarla",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_b08"
+        },
+        {
+          "texto": "Dejarla donde estaba",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_b08"
+        }
+      ]
+    },
+    {
+      "id": "c6_b08",
+      "fondo": "comisaria_oficina",
+      "texto": "Del pasillo llegan voces. Dos agentes hablan de un blade runner que ya no responde por radio.",
+      "ir_a": "c6_b09"
+    },
+    {
+      "id": "c6_b09",
+      "fondo": "comisaria_oficina",
+      "texto": "Los pasos se acercan y se detienen. Alguien prueba la perilla de una puerta cercana y sigue de largo.",
+      "opciones": [
+        {
+          "texto": "Salir a hablar con ellos",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_b10"
+        },
+        {
+          "texto": "Esperar a que se vayan",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_b10"
+        },
+        {
+          "texto": "Buscar la salida de servicio",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_b10"
+        }
+      ]
+    },
+    {
+      "id": "c6_b10",
+      "fondo": "comisaria_oficina",
+      "texto": "En la pared hay una pantalla con las órdenes del día. La tuya dice «retiro preventivo» y lleva tu número de serie.",
+      "ir_a": "c6_b11"
+    },
+    {
+      "id": "c6_b11",
+      "fondo": "comisaria_oficina",
+      "texto": "La orden viene de arriba, de gente que nunca baja a este piso. Nadie va a preguntarte qué opinas.",
+      "opciones": [
+        {
+          "texto": "Preguntar quién la firmó",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_b12"
+        },
+        {
+          "texto": "Romper la pantalla",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c6_b12"
+        },
+        {
+          "texto": "Ignorarla y seguir",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_b12"
+        }
+      ]
+    },
+    {
+      "id": "c6_b12",
+      "fondo": "comisaria_oficina",
+      "texto": "El teléfono de la oficina suena una vez y se corta. En la pantalla queda un número que no reconoces.",
+      "ir_a": "c6_b13"
+    },
+    {
+      "id": "c6_b13",
+      "fondo": "comisaria_oficina",
+      "texto": "El elevador se abre al fondo del pasillo. Alguien entra y se queda quieto, sin subir.",
+      "opciones": [
+        {
+          "texto": "Ir a ver quién es",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_b14"
+        },
+        {
+          "texto": "Salir por la escalera",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_b14"
+        },
+        {
+          "texto": "Esperar en la oficina",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_b14"
+        }
+      ]
+    },
+    {
+      "id": "c6_b14",
+      "fondo": "comisaria_oficina",
+      "texto": "Antes de salir pasas por tu casillero. Adentro sigue el arma reglamentaria y una foto del caso pegada con cinta.",
+      "ir_a": "c6_b15"
+    },
+    {
+      "id": "c6_b15",
+      "fondo": "comisaria_oficina",
+      "texto": "El casillero está casi vacío. Lo que no está es la placa, que alguien se llevó antes que tú.",
+      "opciones": [
+        {
+          "texto": "Llevarte el arma",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_b16"
+        },
+        {
+          "texto": "Llevarte solo la foto",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_b16"
+        },
+        {
+          "texto": "No llevarte nada",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_b16"
+        }
+      ]
+    },
+    {
+      "id": "c6_b16",
+      "fondo": "comisaria_oficina",
+      "texto": "Dejas la oficina con la carpeta bajo el brazo. Afuera de la comisaría, la lluvia no ha parado.",
+      "opciones": [
+        {
+          "texto": "Preguntarle a Joshi qué va a hacer",
+          "requiere": { "marcas": ["joshi_viva"] },
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_b17"
+        },
+        {
+          "texto": "Llamar a la central",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_b17"
+        },
+        {
+          "texto": "Revisar el resto del piso",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_b17"
+        }
+      ]
+    },
+    {
+      "id": "c6_b17",
+      "fondo": "comisaria_oficina",
+      "texto": "La carpeta trae menos de lo que esperabas. Falta la hoja del orfanato, la misma que buscaste en el capítulo anterior.",
+      "ir_a": "c6_b18"
+    },
+    {
+      "id": "c6_b18",
+      "fondo": "comisaria_oficina",
+      "texto": "Alguien se llevó esa hoja a propósito. No fue un error de archivo.",
+      "opciones": [
+        {
+          "texto": "Apuntar qué falta",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_b19"
+        },
+        {
+          "texto": "Dejar la carpeta",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_b19"
+        },
+        {
+          "texto": "Guardarla completa",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_b19"
+        }
+      ]
+    },
+    {
+      "id": "c6_b19",
+      "fondo": "calle_anuncios",
+      "texto": "La calle está más vacía que antes. En la esquina, un vehículo sin luces espera con el motor encendido.",
+      "ir_a": "c6_b20"
+    },
+    {
+      "id": "c6_b20",
+      "fondo": "calle_anuncios",
+      "texto": "El vehículo no se mueve cuando pasas. La puerta del copiloto se abre sola.",
+      "opciones": [
+        {
+          "texto": "Subir sin preguntar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_c01"
+        },
+        {
+          "texto": "Preguntar quién es antes de subir",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_c01"
+        },
+        {
+          "texto": "Seguir caminando",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_c01"
+        }
+      ]
+    },
+    {
+      "id": "c6_c01",
+      "fondo": "calle_anuncios",
+      "texto": "Adentro está Mariette. No trae el mismo abrigo de la otra vez, pero sí la misma calma.",
+      "ir_a": "c6_c02"
+    },
+    {
+      "id": "c6_c02",
+      "fondo": "calle_anuncios",
+      "personaje": "mariette_neutral",
+      "habla": "Mariette",
+      "texto": "Te estábamos buscando. Sube si quieres ver a la persona que sabe lo que tú buscas.",
+      "opciones": [
+        {
+          "texto": "Preguntarle cómo te encontraron",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_c03"
+        },
+        {
+          "texto": "Decirle que no tienes tiempo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_c03"
+        },
+        {
+          "texto": "Bajar del vehículo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_c03"
+        }
+      ]
+    },
+    {
+      "id": "c6_c03",
+      "fondo": "calle_anuncios",
+      "personaje": "mariette_neutral",
+      "texto": "Mariette no contesta. Saca un pañuelo y te lo pone en los ojos. Si quieres verla, esto es parte del trato.",
+      "ir_a": "c6_c04"
+    },
+    {
+      "id": "c6_c04",
+      "fondo": "calle_anuncios",
+      "texto": "El vehículo arranca con la venda puesta. Las calles se oyen distintas cuando no las ves.",
+      "opciones": [
+        {
+          "texto": "Dejarte vendar",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_c05"
+        },
+        {
+          "texto": "Quitarte la venda",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_c05"
+        },
+        {
+          "texto": "Preguntar adónde van",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_c05"
+        }
+      ]
+    },
+    {
+      "id": "c6_c05",
+      "fondo": "guarida_movimiento",
+      "texto": "El vehículo se detiene. Te quitan el pañuelo y lo primero que ves son caras. Muchas. Ninguna lleva uniforme.",
+      "ir_a": "c6_c06"
+    },
+    {
+      "id": "c6_c06",
+      "fondo": "guarida_movimiento",
+      "texto": "Es una nave vieja con camas, cables y lámparas colgadas. Hay niños corriendo entre las cajas.",
+      "opciones": [
+        {
+          "texto": "Mirarlos a todos",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_c07"
+        },
+        {
+          "texto": "Buscar la salida",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_c07"
+        },
+        {
+          "texto": "Preguntar cuántos son",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_c07"
+        }
+      ]
+    },
+    {
+      "id": "c6_c07",
+      "fondo": "guarida_movimiento",
+      "texto": "Mariette te lleva a un cuarto aparte y te revisa la herida sin pedir permiso. Afuera, las voces bajan cuando pasas.",
+      "ir_a": "c6_c08"
+    },
+    {
+      "id": "c6_c08",
+      "fondo": "guarida_movimiento",
+      "personaje": "mariette_neutral",
+      "texto": "Mariette limpia la herida con agua y espera a que digas algo.",
+      "opciones": [
+        {
+          "texto": "Dejarla trabajar",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_c09"
+        },
+        {
+          "texto": "Preguntarle por qué te ayudan",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_c09"
+        },
+        {
+          "texto": "Decirle que no necesitas nada",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_c09"
+        }
+      ]
+    },
+    {
+      "id": "c6_c09",
+      "fondo": "guarida_movimiento",
+      "texto": "Antes de salir del cuarto, Mariette deja una bolsa con ropa seca sobre la cama y se va sin despedirse.",
+      "opciones": [
+        {
+          "texto": "Cambiarte de ropa",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_c10"
+        },
+        {
+          "texto": "Quedarte con tu ropa",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_c10"
+        },
+        {
+          "texto": "Revisar lo que trae la bolsa",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_c10"
+        }
+      ]
+    },
+    {
+      "id": "c6_c10",
+      "fondo": "guarida_movimiento",
+      "texto": "En el pasillo hay gente que habla en voz baja. Algunos te miran como si ya supieran quién eres.",
+      "opciones": [
+        {
+          "texto": "Preguntar por los niños",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_c11"
+        },
+        {
+          "texto": "Quedarte donde estás",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_c11"
+        },
+        {
+          "texto": "Sentarte a esperar",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_c11"
+        }
+      ]
+    },
+    {
+      "id": "c6_c11",
+      "fondo": "guarida_movimiento",
+      "texto": "Una mujer mayor entra sin hacer ruido. Se sienta frente a ti y no se presenta.",
+      "ir_a": "c6_c12"
+    },
+    {
+      "id": "c6_c12",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "La mujer te mira un rato largo. Afuera, alguien cierra una puerta y el ruido de la nave baja.",
+      "opciones": [
+        {
+          "texto": "Preguntarle quién es",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_c13"
+        },
+        {
+          "texto": "Esperar a que hable",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_c13"
+        },
+        {
+          "texto": "Decirle que sabes por qué está aquí",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_c13"
+        }
+      ]
+    },
+    {
+      "id": "c6_c13",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "habla": "Freysa",
+      "texto": "Te llamas L porque es lo que dice tu serie. Pero no eres el único que ha tenido otro nombre.",
+      "ir_a": "c6_c14"
+    },
+    {
+      "id": "c6_c14",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "Freysa deja la frase en el aire. No sonríe ni aparta la vista.",
+      "opciones": [
+        {
+          "texto": "Preguntarle qué quiere de ti",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_c15"
+        },
+        {
+          "texto": "Decirle que no tienes otro nombre",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_c15"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_c15"
+        }
+      ]
+    },
+    {
+      "id": "c6_c15",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "habla": "Freysa",
+      "texto": "Voy a decirte lo que nadie te ha dicho. Después decides qué haces con eso.",
+      "ir_a": "c6_c16"
+    },
+    {
+      "id": "c6_c16",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "Freysa espera. La nave entera parece haberse quedado callada.",
+      "opciones": [
+        {
+          "texto": "Decirle que escuchas",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_d01"
+        },
+        {
+          "texto": "Preguntarle si es sobre el hijo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_d01"
+        },
+        {
+          "texto": "Decirle que ya sabes lo suficiente",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_d01"
+        }
+      ]
+    },
+    {
+      "id": "c6_d01",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "habla": "Freysa",
+      "texto": "La replicante que enterraron bajo el árbol tuvo una hija. No un hijo. Una niña.",
+      "ir_a": "c6_d02"
+    },
+    {
+      "id": "c6_d02",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "La palabra se queda dando vueltas. Todo lo que buscaste desde la granja cambia de forma.",
+      "opciones": [
+        {
+          "texto": "Preguntar dónde está",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c6_d03"
+        },
+        {
+          "texto": "Preguntar quién más lo sabe",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_d03"
+        },
+        {
+          "texto": "No decir nada",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_d03"
+        }
+      ]
+    },
+    {
+      "id": "c6_d03",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "habla": "Freysa",
+      "texto": "El recuerdo del caballo es de ella. Te lo pusieron para que tuvieras algo. Pero no es tuyo.",
+      "ir_a": "c6_d04"
+    },
+    {
+      "id": "c6_d04",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "Freysa lo dice sin crueldad, como quien quita una curita despacio.",
+      "opciones": [
+        {
+          "texto": "Decirle que el recuerdo se siente como propio",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_d05"
+        },
+        {
+          "texto": "Preguntarle por qué te lo dijeron a ti",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_d05"
+        },
+        {
+          "texto": "Decirle que no le crees",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_d05"
+        }
+      ]
+    },
+    {
+      "id": "c6_d05",
+      "fondo": "guarida_movimiento",
+      "texto": "Freysa se calla. Las piezas del caso están todas sobre la mesa, y por primera vez se acomodan solas.",
+      "si": [
+        {
+          "requiere": { "min": { "pistas": 60 } },
+          "marca": "sabe_quien_es",
+          "ir_a": "c6_d06a"
+        },
+        { "ir_a": "c6_d06b" }
+      ]
+    },
+    {
+      "id": "c6_d06a",
+      "fondo": "guarida_movimiento",
+      "texto": "La diseñadora de recuerdos. La cúpula. El caballo que ella dibujó antes de que tú lo recordaras. Ana Stelline es la hija, y tú nunca fuiste el hijo.",
+      "ir_a": "c6_d07"
+    },
+    {
+      "id": "c6_d06b",
+      "fondo": "guarida_movimiento",
+      "texto": "Freysa no dice el nombre. Deja que las piezas se queden donde están, sin acomodarlas por ti.",
+      "ir_a": "c6_d07"
+    },
+    {
+      "id": "c6_d07",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "Afuera, alguien apaga una lámpara y el cuarto queda a media luz.",
+      "opciones": [
+        {
+          "texto": "Decir en voz alta el nombre de Ana",
+          "requiere": { "marcas": ["sabe_quien_es"] },
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_d08"
+        },
+        {
+          "texto": "Preguntar qué pasará con ella",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_d08"
+        },
+        {
+          "texto": "Guardar silencio",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_d08"
+        }
+      ]
+    },
+    {
+      "id": "c6_d08",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "habla": "Freysa",
+      "texto": "Deckard no sabe que tuvo una hija. Eso es lo que la mantiene viva.",
+      "ir_a": "c6_d09"
+    },
+    {
+      "id": "c6_d09",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "Freysa espera. El nombre de Deckard queda entre los dos como algo que se puede romper.",
+      "opciones": [
+        {
+          "texto": "Preguntar si Deckard la vio nacer",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_d10"
+        },
+        {
+          "texto": "Decirle que él tiene derecho a saber",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c6_d10"
+        },
+        {
+          "texto": "Preguntarle qué quiere que hagas",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_d10"
+        }
+      ]
+    },
+    {
+      "id": "c6_d10",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "habla": "Freysa",
+      "texto": "Wallace ya tiene a Deckard. Si le saca la verdad, la niña deja de estar escondida.",
+      "ir_a": "c6_d11"
+    },
+    {
+      "id": "c6_d11",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "La nave cruje. En el pasillo alguien empieza a cantar muy bajo y se calla en seguida.",
+      "opciones": [
+        {
+          "texto": "Preguntar cómo piensa evitarlo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_d12"
+        },
+        {
+          "texto": "Decirle que no es tu problema",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_d12"
+        },
+        {
+          "texto": "Ofrecerte a ir por Deckard",
+          "efectos": { "humanidad": 2 },
+          "ir_a": "c6_d12"
+        }
+      ]
+    },
+    {
+      "id": "c6_d12",
+      "fondo": "guarida_movimiento",
+      "texto": "Freysa se levanta y camina hasta la puerta. Afuera se oyen las voces del movimiento y alguien cierra una caja.",
+      "ir_a": "c6_d13"
+    },
+    {
+      "id": "c6_d13",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "Freysa se queda con la mano en el marco de la puerta, de espaldas a ti.",
+      "opciones": [
+        {
+          "texto": "Preguntarle por qué te rescataron",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_d14"
+        },
+        {
+          "texto": "Decirle que no le debes nada",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_d14"
+        },
+        {
+          "texto": "Agradecerle",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_d14"
+        }
+      ]
+    },
+    {
+      "id": "c6_d14",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "habla": "Freysa",
+      "texto": "Te pido una cosa. Cuando lo encuentres, Deckard no puede volver. Ni vivo ni muerto.",
+      "ir_a": "c6_d15"
+    },
+    {
+      "id": "c6_d15",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "Freysa se voltea. No hay amenaza en su cara, solo una cuenta que ya hizo muchas veces.",
+      "opciones": [
+        {
+          "texto": "Aceptar",
+          "efectos": { "humanidad": -4, "lealtad": 4 },
+          "marca": "con_freysa",
+          "ir_a": "c6_f01"
+        },
+        {
+          "texto": "Negarse",
+          "efectos": { "humanidad": 4, "lealtad": -4 },
+          "marca": "contra_freysa",
+          "ir_a": "c6_g01"
+        }
+      ]
+    },
+    {
+      "id": "c6_f01",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "Freysa asiente una sola vez. Entonces ya sabes qué tienes que hacer. No te da la mano ni te despide.",
+      "ir_a": "c6_f02"
+    },
+    {
+      "id": "c6_f02",
+      "fondo": "guarida_movimiento",
+      "texto": "Mariette te espera junto a la puerta con una bolsa de ropa seca.",
+      "opciones": [
+        {
+          "texto": "Preguntarle dónde tienen a Deckard",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_f03"
+        },
+        {
+          "texto": "Pedirle un vehículo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_f03"
+        },
+        {
+          "texto": "Preguntarle qué pasa con la niña",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_f03"
+        }
+      ]
+    },
+    {
+      "id": "c6_f03",
+      "fondo": "guarida_movimiento",
+      "personaje": "mariette_neutral",
+      "habla": "Mariette",
+      "texto": "Freysa no se equivoca con la gente. Pero tampoco perdona.",
+      "ir_a": "c6_f04"
+    },
+    {
+      "id": "c6_f04",
+      "fondo": "guarida_movimiento",
+      "personaje": "mariette_neutral",
+      "texto": "Mariette saca un arma de la bolsa y te la ofrece con la culata por delante.",
+      "opciones": [
+        {
+          "texto": "Aceptar el arma",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_f05"
+        },
+        {
+          "texto": "Aceptar solo la ropa",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_f05"
+        },
+        {
+          "texto": "Rechazar las dos cosas",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_f05"
+        }
+      ]
+    },
+    {
+      "id": "c6_f05",
+      "fondo": "guarida_movimiento",
+      "texto": "Antes de subir al vehículo, Freysa te alcanza en la puerta y te da un papel con una dirección.",
+      "ir_a": "c6_f06"
+    },
+    {
+      "id": "c6_f06",
+      "fondo": "guarida_movimiento",
+      "texto": "El papel está doblado en cuatro. Freysa lo suelta sin explicar nada y se va.",
+      "opciones": [
+        {
+          "texto": "Guardarlo sin leerlo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_f07"
+        },
+        {
+          "texto": "Leerlo antes de salir",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_f07"
+        },
+        {
+          "texto": "Preguntarle qué hay ahí",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_f07"
+        }
+      ]
+    },
+    {
+      "id": "c6_f07",
+      "fondo": "guarida_movimiento",
+      "texto": "En la puerta, la lluvia vuelve a caer. El vehículo que te trajo ya no está.",
+      "ir_a": "c6_f08"
+    },
+    {
+      "id": "c6_f08",
+      "fondo": "guarida_movimiento",
+      "texto": "Mariette te ofrece llevarte hasta la avenida y no pregunta adónde vas después.",
+      "opciones": [
+        {
+          "texto": "Aceptar y despedirte de ella",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_e01"
+        },
+        {
+          "texto": "Aceptar y no decir nada",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_e01"
+        },
+        {
+          "texto": "Caminar solo",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_e01"
+        }
+      ]
+    },
+    {
+      "id": "c6_g01",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "Freysa no se mueve. La habitación se queda en silencio y Mariette mira hacia otro lado.",
+      "ir_a": "c6_g02"
+    },
+    {
+      "id": "c6_g02",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "Freysa te sostiene la mirada sin apuro. Ya debe haber oído un no antes.",
+      "opciones": [
+        {
+          "texto": "Decirle que no vas a matar a nadie",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_g03"
+        },
+        {
+          "texto": "Decirle que ella no decide por ti",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_g03"
+        },
+        {
+          "texto": "Preguntarle si eso es una amenaza",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_g03"
+        }
+      ]
+    },
+    {
+      "id": "c6_g03",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "habla": "Freysa",
+      "texto": "No es una amenaza. Es lo que va a pasar si nadie hace nada.",
+      "ir_a": "c6_g04"
+    },
+    {
+      "id": "c6_g04",
+      "fondo": "guarida_movimiento",
+      "personaje": "freysa_neutral",
+      "texto": "Freysa se sienta otra vez, como si la conversación acabara de empezar.",
+      "opciones": [
+        {
+          "texto": "Preguntarle qué alternativa hay",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_g05"
+        },
+        {
+          "texto": "Decirle que encontrarás otra forma",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_g05"
+        },
+        {
+          "texto": "Pedirle que te deje ir",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_g05"
+        }
+      ]
+    },
+    {
+      "id": "c6_g05",
+      "fondo": "guarida_movimiento",
+      "texto": "Mariette te lleva a la salida sin hablar. En la puerta, el movimiento ya no te mira igual.",
+      "ir_a": "c6_g06"
+    },
+    {
+      "id": "c6_g06",
+      "fondo": "guarida_movimiento",
+      "personaje": "mariette_neutral",
+      "texto": "Mariette se detiene antes de abrir. Detrás de ti, alguien apaga la última lámpara del pasillo.",
+      "opciones": [
+        {
+          "texto": "Despedirte de ella",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_g07"
+        },
+        {
+          "texto": "Preguntarle si sigue en pie el trato",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_g07"
+        },
+        {
+          "texto": "Salir sin decir nada",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_g07"
+        }
+      ]
+    },
+    {
+      "id": "c6_g07",
+      "fondo": "calle_anuncios",
+      "texto": "Afuera llueve otra vez. La dirección de la guarida ya no sirve de nada y el vehículo que te trajo no está.",
+      "ir_a": "c6_g08"
+    },
+    {
+      "id": "c6_g08",
+      "fondo": "calle_anuncios",
+      "texto": "La avenida queda a media hora a pie. El agua corre por la banqueta y se lleva la basura.",
+      "opciones": [
+        {
+          "texto": "Caminar hasta la avenida",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_e01"
+        },
+        {
+          "texto": "Buscar otro vehículo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_e01"
+        },
+        {
+          "texto": "Quedarte un momento bajo la lluvia",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_e01"
+        }
+      ]
+    },
+    {
+      "id": "c6_e01",
+      "fondo": "departamento_l",
+      "texto": "Antes de ir al muro hay que pasar por casa. El departamento está como lo dejaste: la arcade apagada y los cartuchos en su repisa.",
+      "ir_a": "c6_e02"
+    },
+    {
+      "id": "c6_e02",
+      "fondo": "departamento_l",
+      "texto": "Tienes una hora, quizá menos. Después de eso, el convoy ya no se puede alcanzar.",
+      "opciones": [
+        {
+          "texto": "Cambiarte de ropa",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_e03"
+        },
+        {
+          "texto": "Revisar el caso una última vez",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_e03"
+        },
+        {
+          "texto": "Guardar tus cosas",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_e03"
+        }
+      ]
+    },
+    {
+      "id": "c6_e03",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "texto": "La proyección se enciende sobre la mesa antes de que te quites la chamarra. Estás herido, dice Joi.",
+      "ir_a": "c6_e04"
+    },
+    {
+      "id": "c6_e04",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "texto": "Joi espera de pie junto a la mesa, con las manos juntas, como si pudiera ayudar en algo.",
+      "opciones": [
+        {
+          "texto": "Decirle que no es nada",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_e05"
+        },
+        {
+          "texto": "Contarle lo que pasó",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_e05"
+        },
+        {
+          "texto": "Preguntarle si sabe dónde está Deckard",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c6_e05"
+        }
+      ]
+    },
+    {
+      "id": "c6_e05",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "No tienes que ir. Nadie te obliga a nada.",
+      "ir_a": "c6_e06"
+    },
+    {
+      "id": "c6_e06",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "texto": "La lluvia golpea la ventana. Joi espera tu respuesta sin moverse.",
+      "opciones": [
+        {
+          "texto": "Decirle que sí tienes que ir",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c6_e07"
+        },
+        {
+          "texto": "Decirle que es una orden",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_e07"
+        },
+        {
+          "texto": "No contestar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_e07"
+        }
+      ]
+    },
+    {
+      "id": "c6_e07",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "habla": "Joi",
+      "texto": "Louis. Lo dice como si fuera la primera vez, y sonríe como si no supiera lo que estás a punto de hacer.",
+      "ir_a": "c6_e08"
+    },
+    {
+      "id": "c6_e08",
+      "fondo": "departamento_l",
+      "personaje": "joi_sonrie",
+      "texto": "El nombre se queda flotando en el cuarto, entre la proyección y la lluvia.",
+      "opciones": [
+        {
+          "texto": "Aceptar el nombre",
+          "efectos": { "humanidad": 2 },
+          "marca": "acepto_louis_cap6",
+          "ir_a": "c6_e09"
+        },
+        {
+          "texto": "Decirle que ese no es tu nombre",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c6_e09"
+        },
+        {
+          "texto": "No decir nada",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c6_e09"
+        }
+      ]
+    },
+    {
+      "id": "c6_e09",
+      "fondo": "departamento_l",
+      "texto": "La proyección se apaga sola. Afuera, la lluvia sigue y el muro del mar queda a una hora de camino.",
+      "ir_a": "capitulo_7"
+    }
+  ]
+}
