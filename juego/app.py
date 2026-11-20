@@ -8,6 +8,7 @@ from juego.guardado import ErrorDeGuardado
 from juego.historia import ErrorDeHistoria, cargar_historia
 from juego.pantallas import ranuras
 from juego.pantallas.juego import PantallaJuego
+from juego.pantallas.logros import PantallaLogros
 from juego.pantallas.menu import PantallaMenu
 from juego.pantallas.pausa import PantallaPausa
 from juego.pantallas.ranuras import PantallaRanuras
@@ -94,6 +95,10 @@ class Aplicacion:
     def mostrar_cargar(self):
         """Elegir qué partida guardada se quiere seguir."""
         self.pantalla = PantallaRanuras(self, ranuras.CARGAR)
+
+    def mostrar_logros(self):
+        """Abre la pantalla con los 23 logros y los que ya tiene el jugador."""
+        self.pantalla = PantallaLogros(self)
 
     def empezar_partida(self, ranura):
         """Empieza una partida nueva y la deja guardada en su ranura desde ya."""
