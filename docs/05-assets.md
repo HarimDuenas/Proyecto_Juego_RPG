@@ -59,7 +59,16 @@ L no lleva retrato durante el juego porque la historia se ve desde sus ojos. Sol
 
 ## Cinemática inicial · `assets/cinematica/` · 1280 × 720
 
-Seis imágenes: `intro_01` a `intro_06`. El guion de qué muestra cada una se escribe junto con el prólogo.
+Seis imágenes. Lo que dice cada personaje está en `historia/cinematica.json`.
+
+| Archivo | Qué muestra |
+|---|---|
+| `intro_01` | Los Ángeles de noche, con lluvia y los anuncios gigantes |
+| `intro_02` | Replicantes nuevos en fila, en Wallace Corporation |
+| `intro_03` | Una caja enterrada bajo un árbol seco |
+| `intro_04` | La oficina de Joshi, con L de espaldas |
+| `intro_05` | El departamento de L, con la arcade encendida y Joi junto a la ventana |
+| `intro_06` | Un spinner que vuela bajo sobre los invernaderos grises |
 
 ## Finales · `assets/finales/` · 1280 × 720
 

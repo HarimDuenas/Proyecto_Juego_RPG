@@ -1,0 +1,41 @@
+{
+  "imagenes": [
+    {
+      "imagen": "intro_01",
+      "lineas": [
+        { "habla": "Wallace", "texto": "Esta ciudad no duerme porque alguien trabaja mientras ella sueña. Ese alguien lo fabrico yo." }
+      ]
+    },
+    {
+      "imagen": "intro_02",
+      "lineas": [
+        { "habla": "Wallace", "texto": "Obedecen, no se cansan, no preguntan. Pero nunca son suficientes." }
+      ]
+    },
+    {
+      "imagen": "intro_03",
+      "lineas": [
+        { "habla": "Wallace", "texto": "Hace treinta años alguien logró lo que yo no he podido. Y lo enterró." }
+      ]
+    },
+    {
+      "imagen": "intro_04",
+      "lineas": [
+        { "habla": "Joshi", "texto": "L, tienes un retiro en las afueras. Rutina. Confirmas, retiras y vuelves." }
+      ]
+    },
+    {
+      "imagen": "intro_05",
+      "lineas": [
+        { "habla": "Joi", "texto": "Vuelve temprano. Te dejé la partida donde la pausaste." },
+        { "habla": "L", "texto": "Siempre vuelvo." }
+      ]
+    },
+    {
+      "imagen": "intro_06",
+      "lineas": [
+        { "habla": "L", "texto": "Un trabajo más." }
+      ]
+    }
+  ]
+}
