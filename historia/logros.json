@@ -17,7 +17,7 @@
       "id": "ultima_ficha",
       "nombre": "Última ficha",
       "descripcion": "Jugaste en la arcade las dos veces que pudiste. Hay cosas que no se dejan para después.",
-      "pendiente": true
+      "requiere": { "marcas": ["jugo_arcade_cap1", "jugo_arcade_cap4"] }
     },
     {
       "id": "ni_una_palabra",
@@ -44,19 +44,19 @@
       "id": "cuarenta_y_ocho_horas",
       "nombre": "Cuarenta y ocho horas",
       "descripcion": "Le dijiste la verdad a Joshi cuando mentir era más fácil.",
-      "pendiente": true
+      "requiere": { "marcas": ["joshi_sabe"] }
     },
     {
       "id": "un_trago",
       "nombre": "Un trago",
       "descripcion": "Aceptaste todo lo que Deckard te ofreció. Hacía años que nadie se sentaba con él.",
-      "pendiente": true
+      "requiere": { "marcas": ["acepto_cafe_cap5", "acepto_whisky_cap5"] }
     },
     {
       "id": "dime_louis",
       "nombre": "Dime Louis",
       "descripcion": "Cada vez que Joi te llamó por ese nombre, lo aceptaste.",
-      "pendiente": true
+      "requiere": { "marcas": ["acepto_louis_cap1", "acepto_louis_cap4", "acepto_louis_cap6"] }
     },
     {
       "id": "fantasma",
