@@ -12,7 +12,7 @@ Son 23. Los 12 finales cuentan como logros y hay 11 más que se ganan por combin
 
 ## La lista
 
-Los del prólogo, el capítulo 2 y el capítulo 3 ya funcionan. Los demás están **pendientes**: tienen nombre y frase, pero su condición se escribe cuando exista el capítulo. Lo que dice «Cómo se gana» en esos es la idea, no la regla final.
+Los del prólogo y los capítulos 1 a 6 ya funcionan. Fantasma está **pendiente**: tiene nombre y frase, pero su condición se escribe cuando exista el capítulo 7. Lo que dice «Cómo se gana» en ese es la idea, no la regla final.
 
 | # | Nombre | Cómo se gana | Capítulo | Estado |
 |---|---|---|---|---|
@@ -22,8 +22,8 @@ Los del prólogo, el capítulo 2 y el capítulo 3 ya funcionan. Los demás está
 | 4 | Ni una palabra | No decirle a Luv qué buscas y salir de Wallace con `rastro` de 4 o menos | 2 | Listo |
 | 5 | Donde lo recordaba | Encontrar el caballo guiado solo por el recuerdo: sin pedirle ayuda a Mister Cotton, bajando a oscuras y con los ojos cerrados | 3 | Listo |
 | 6 | Sin un disparo | Cruzar el basurero sin usar violencia y sin que Luv despeje el camino | 3 | Listo |
-| 7 | Cuarenta y ocho horas | Decirle la verdad a Joshi después de fallar la prueba | 4 | Pendiente |
-| 8 | Un trago | Aceptar todo lo que Deckard ofrece en el hotel | 5 | Pendiente |
+| 7 | Cuarenta y ocho horas | Decirle la verdad a Joshi después de fallar la prueba | 4 | Listo |
+| 8 | Un trago | Aceptar el café y el whisky que Deckard ofrece en el hotel | 5 | Listo |
 | 9 | Dime Louis | Aceptar el nombre cada vez que Joi lo usa | 1, 4 y 6 | Listo |
 | 10 | Fantasma | Llegar al muro del mar con `rastro` de 20 o menos | 7 | Pendiente |
 | 11 | Todos los caminos | Tener los 12 logros de final | Todo el juego | Listo, pero depende de los finales |

@@ -44,13 +44,13 @@
       "id": "cuarenta_y_ocho_horas",
       "nombre": "Cuarenta y ocho horas",
       "descripcion": "Le dijiste la verdad a Joshi cuando mentir era más fácil.",
-      "pendiente": true
+      "requiere": { "marcas": ["joshi_sabe"] }
     },
     {
       "id": "un_trago",
       "nombre": "Un trago",
       "descripcion": "Aceptaste todo lo que Deckard te ofreció. Hacía años que nadie se sentaba con él.",
-      "pendiente": true
+      "requiere": { "marcas": ["acepto_cafe_cap5", "acepto_whisky_cap5"] }
     },
     {
       "id": "dime_louis",
