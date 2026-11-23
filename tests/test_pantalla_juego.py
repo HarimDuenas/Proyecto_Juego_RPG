@@ -110,15 +110,14 @@ def test_esc_abre_la_pausa_sin_mover_la_partida(pantalla):
     assert not pantalla.caja.completa
 
 
-def test_al_llegar_al_final_sale_el_cierre_y_enter_regresa_al_menu(pantalla):
+def test_al_llegar_al_final_se_abre_la_pantalla_del_final(pantalla):
     _llegar_a_la_ultima_escena(pantalla)
     assert pantalla.estado.terminado
     assert pantalla.cierre is None
     pantalla.manejar_evento(ENTER)
-    assert pantalla.cierre == "Fin"
-    assert pantalla.app.llamadas == []
-    pantalla.manejar_evento(ENTER)
-    assert pantalla.app.llamadas == [("mostrar_menu",)]
+    # Ya no sale el letrero provisional «Fin»: la aplicación abre la pantalla del final.
+    assert pantalla.cierre is None
+    assert pantalla.app.llamadas == [("mostrar_final", pantalla.estado)]
 
 
 def test_si_falta_el_siguiente_capitulo_sale_continuara_y_se_guarda(ventana, tmp_path):
@@ -175,9 +174,9 @@ def test_los_logros_se_revisan_despues_de_cada_paso(pantalla):
     assert pantalla.app.revisiones == ["p_02", "p_03"]
 
 
-def test_el_logro_del_final_se_revisa_al_salir_el_letrero_de_fin(pantalla):
+def test_el_logro_del_final_se_revisa_antes_de_abrir_la_pantalla_del_final(pantalla):
     _llegar_a_la_ultima_escena(pantalla)
     assert "al terminar" not in pantalla.app.revisiones
     pantalla.manejar_evento(ENTER)
-    assert pantalla.cierre == "Fin"
     assert pantalla.app.revisiones[-1] == "al terminar"
+    assert pantalla.app.llamadas == [("mostrar_final", pantalla.estado)]

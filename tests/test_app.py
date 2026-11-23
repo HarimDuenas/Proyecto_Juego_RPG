@@ -10,6 +10,7 @@ from juego import ajustes, config, guardado, progreso
 from juego.app import Aplicacion
 from juego.estado import EstadoPartida
 from juego.pantallas.cinematica import PantallaCinematica
+from juego.pantallas.final import PantallaFinal
 from juego.pantallas.juego import PantallaJuego
 from juego.pantallas.menu import PantallaMenu
 from juego.pantallas.pausa import PantallaPausa
@@ -263,3 +264,26 @@ def test_dos_logros_seguidos_salen_uno_despues_del_otro(app_con_logros):
     app._actualizar(5)
     assert app.fichas == []
     assert app.logros_desbloqueados == {"obediente", "final_de_prueba", "todos"}
+
+
+def test_al_llegar_a_un_final_se_abre_la_pantalla_del_final_y_vuelve_al_menu(app_con_logros):
+    app = app_con_logros
+    app.empezar_partida(1)
+    _presionar(app, pygame.K_RETURN, pygame.K_RETURN, pygame.K_RETURN, pygame.K_2)   # Cumplir la orden
+    app._actualizar(5)                                                               # cierra la ficha
+    _presionar(app, pygame.K_RETURN, pygame.K_2)      # termina el texto y elige: llega al final
+    _presionar(app, pygame.K_RETURN, pygame.K_RETURN) # lee el final y se abre la pantalla
+
+    assert isinstance(app.pantalla, PantallaFinal)
+    assert app.pantalla.nombre == "Fin de la prueba"
+    assert app.pantalla.nombre_imagen == "final_bloqueado"
+    app._dibujar()
+
+    # Las fichas de los logros de final salen encima; el juego espera a que se cierren.
+    assert [f.logro.id for f in app.fichas] == ["final_de_prueba", "todos"]
+    while app.fichas:
+        app._actualizar(5)
+
+    _presionar(app, pygame.K_RETURN)
+    assert isinstance(app.pantalla, PantallaMenu)
+    assert app.partida is None

@@ -85,8 +85,9 @@ class PantallaJuego:
             self.caja.completar()
             self._al_terminar_el_texto()
         elif self.estado.terminado:
-            self.cierre = "Fin"
+            # La ficha del logro del final sale encima de la pantalla del final.
             self.app.revisar_logros(self.estado, al_terminar=True)
+            self.app.mostrar_final(self.estado)
         else:
             self.estado.avanzar()
             self._entrar_a_escena()
@@ -141,18 +142,17 @@ class PantallaJuego:
         self.opciones.dibujar(superficie)
 
     def _dibujar_cierre(self, superficie):
-        """El letrero de 'Fin' o 'Continuará'. Después lo reemplaza la pantalla del final."""
+        """El letrero de 'Continuará' cuando el capítulo siguiente no está escrito."""
         velo = pygame.Surface((config.ANCHO, config.ALTO), pygame.SRCALPHA)
         velo.fill((*config.COLOR_FONDO, 225))
         superficie.blit(velo, (0, 0))
         centro_x = config.ANCHO // 2
 
-        renglones = [f"Decisiones tomadas: {self.estado.decisiones_tomadas}"]
-        if self.cierre == "Continuará":
-            renglones.insert(0, "Hasta aquí llega lo que está escrito. Tu partida quedó guardada.")
-        else:
-            renglones.insert(0, f"Final: {self.estado.escena_actual.final}")
-        renglones.append("Enter para volver al menú")
+        renglones = [
+            "Hasta aquí llega lo que está escrito. Tu partida quedó guardada.",
+            f"Decisiones tomadas: {self.estado.decisiones_tomadas}",
+            "Enter para volver al menú",
+        ]
 
         titulo = self.fuente_cierre.render(self.cierre, True, config.COLOR_ACENTO)
         superficie.blit(titulo, titulo.get_rect(center=(centro_x, config.ALTO // 2 - 80)))
