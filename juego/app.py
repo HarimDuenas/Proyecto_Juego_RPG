@@ -7,6 +7,7 @@ from juego.estado import EstadoPartida
 from juego.guardado import ErrorDeGuardado
 from juego.historia import ErrorDeHistoria, cargar_historia
 from juego.pantallas import ranuras
+from juego.pantallas.cinematica import PantallaCinematica, cargar_cinematica
 from juego.pantallas.juego import PantallaJuego
 from juego.pantallas.logros import PantallaLogros
 from juego.pantallas.menu import PantallaMenu
@@ -50,10 +51,12 @@ class Aplicacion:
         # Si la historia tiene un error, en vez de cerrarse el juego lo muestra
         # en la ventana para que se pueda corregir.
         self.historia = None
+        self.cinematica = []
         self.aviso = None
         try:
             self.historia = cargar_historia()
             self.logros = logros.cargar_logros()
+            self.cinematica = cargar_cinematica()
         except ErrorDeHistoria as error:
             self.aviso = str(error)
         else:
@@ -101,9 +104,22 @@ class Aplicacion:
         self.pantalla = PantallaLogros(self)
 
     def empezar_partida(self, ranura):
-        """Empieza una partida nueva y la deja guardada en su ranura desde ya."""
+        """Empieza una partida nueva y la deja guardada en su ranura desde ya.
+
+        La primera vez que se juega pasa antes por la cinemática.
+        """
+        if self.cinematica and not self.progreso["cinematica_vista"]:
+            self.ranura = ranura
+            self.pantalla = PantallaCinematica(self, self.cinematica)
+            return
         self._jugar(ranura, EstadoPartida(self.historia))
         self.guardar_partida()
+
+    def terminar_cinematica(self):
+        """Anota que ya se vio, para que no vuelva a salir, y empieza la partida."""
+        self.progreso["cinematica_vista"] = True
+        progreso.guardar(self.progreso)
+        self.empezar_partida(self.ranura)
 
     def cargar_partida(self, ranura):
         try:

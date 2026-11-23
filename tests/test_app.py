@@ -6,8 +6,10 @@ Usan la historia de verdad (historia/) y una carpeta de guardado temporal.
 import pygame
 import pytest
 
-from juego import ajustes, config, guardado
+from juego import ajustes, config, guardado, progreso
 from juego.app import Aplicacion
+from juego.estado import EstadoPartida
+from juego.pantallas.cinematica import PantallaCinematica
 from juego.pantallas.juego import PantallaJuego
 from juego.pantallas.menu import PantallaMenu
 from juego.pantallas.pausa import PantallaPausa
@@ -30,6 +32,16 @@ def _presionar(app, *teclas):
 
 @pytest.fixture
 def app(_pygame):
+    # Estas pruebas no son de la cinemática: se da por vista para entrar directo al juego.
+    progreso.guardar({"logros": [], "cinematica_vista": True})
+    aplicacion = Aplicacion()
+    pygame.event.clear()
+    return aplicacion
+
+
+@pytest.fixture
+def app_primera_vez(_pygame):
+    """La aplicación como la abre alguien que nunca ha jugado."""
     aplicacion = Aplicacion()
     pygame.event.clear()
     return aplicacion
@@ -132,6 +144,46 @@ def test_si_la_historia_tiene_un_error_se_muestra_en_vez_de_tronar(_pygame, tmp_
     app._dibujar()
     _presionar(app, pygame.K_ESCAPE)
     assert not app.corriendo
+
+
+# --- Cinemática -----------------------------------------------------------
+
+
+def test_la_primera_partida_empieza_con_la_cinematica(app_primera_vez):
+    app = app_primera_vez
+    _presionar(app, pygame.K_RETURN, pygame.K_DOWN, pygame.K_RETURN)   # Jugar, ranura 2
+    assert isinstance(app.pantalla, PantallaCinematica)
+    app._dibujar()
+
+    _presionar(app, pygame.K_RETURN)                                   # la salta
+    assert isinstance(app.pantalla, PantallaJuego)
+    assert app.ranura == 2
+    assert guardado.resumen(2).capitulo == "prologo"
+    assert progreso.leer()["cinematica_vista"]
+
+
+def test_si_se_ve_completa_tambien_sigue_al_prologo(app_primera_vez):
+    app = app_primera_vez
+    app.empezar_partida(1)
+    app._actualizar(app.pantalla.duracion)
+    assert isinstance(app.pantalla, PantallaJuego)
+    assert app.partida.estado.escena_id == app.historia.inicio
+
+
+def test_ya_vista_no_vuelve_a_salir(app_primera_vez, _pygame):
+    app_primera_vez.empezar_partida(1)
+    _presionar(app_primera_vez, pygame.K_ESCAPE)
+
+    otra = Aplicacion()
+    otra.empezar_partida(2)
+    assert isinstance(otra.pantalla, PantallaJuego)
+
+
+def test_cargar_una_partida_no_pasa_por_la_cinematica(app_primera_vez):
+    app = app_primera_vez
+    guardado.guardar(1, EstadoPartida(app.historia))
+    app.cargar_partida(1)
+    assert isinstance(app.pantalla, PantallaJuego)
 
 
 # --- Logros ---------------------------------------------------------------
