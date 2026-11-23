@@ -18,29 +18,30 @@ Los del prólogo, el capítulo 2 y el capítulo 3 ya funcionan. Los demás está
 |---|---|---|---|---|
 | 1 | Hay para dos | Preguntar por el ajo, preguntar qué vio Sapper y apagar la estufa | Prólogo | Listo |
 | 2 | Sin novedad | Terminar el prólogo con `lealtad` de 62 o más | Prólogo | Listo |
-| 3 | Última ficha | Jugar en la arcade las dos veces que L está en su departamento | 1 y 4 | Pendiente |
+| 3 | Última ficha | Jugar en la arcade las dos veces que L está en su departamento | 1 y 4 | Listo |
 | 4 | Ni una palabra | No decirle a Luv qué buscas y salir de Wallace con `rastro` de 4 o menos | 2 | Listo |
 | 5 | Donde lo recordaba | Encontrar el caballo guiado solo por el recuerdo: sin pedirle ayuda a Mister Cotton, bajando a oscuras y con los ojos cerrados | 3 | Listo |
 | 6 | Sin un disparo | Cruzar el basurero sin usar violencia y sin que Luv despeje el camino | 3 | Listo |
 | 7 | Cuarenta y ocho horas | Decirle la verdad a Joshi después de fallar la prueba | 4 | Pendiente |
 | 8 | Un trago | Aceptar todo lo que Deckard ofrece en el hotel | 5 | Pendiente |
-| 9 | Dime Louis | Aceptar el nombre cada vez que Joi lo usa | 1, 4 y 6 | Pendiente |
+| 9 | Dime Louis | Aceptar el nombre cada vez que Joi lo usa | 1, 4 y 6 | Listo |
 | 10 | Fantasma | Llegar al muro del mar con `rastro` de 20 o menos | 7 | Pendiente |
 | 11 | Todos los caminos | Tener los 12 logros de final | Todo el juego | Listo, pero depende de los finales |
 | 12 a 23 | Los 12 finales | Terminar la partida con ese final. Ver [03-finales.md](03-finales.md) | 7 | Esperan a que se escriban los finales |
 
 El logro 9 se llama «Dime Louis» y no «Louis» porque ya hay un final con ese nombre.
 
-### Marcas que ya dejan los capítulos escritos
+### Marcas de los logros que cruzan capítulos
 
-Varios logros pendientes se completan entre dos o tres capítulos. Estas son las marcas que ya existen, para que el capítulo que siga use el mismo patrón de nombre:
+Estos logros se completan entre dos o tres capítulos. El logro sale cuando la partida junta todas sus marcas:
 
 | Logro | Marca | Dónde se deja |
 |---|---|---|
 | Última ficha | `jugo_arcade_cap1` | Capítulo 1, en el departamento: al jugar solo o al jugar con Joi |
+| Última ficha | `jugo_arcade_cap4` | Capítulo 4, en el departamento: al jugar solo o al jugar con Joi |
 | Dime Louis | `acepto_louis_cap1` | Capítulo 1, en el departamento: al aceptar el nombre que propone Joi |
-
-Las que faltan llevarían el mismo nombre con su capítulo: `jugo_arcade_cap4`, `acepto_louis_cap4` y `acepto_louis_cap6`. Cuando existan las tres de «Dime Louis» y las dos de «Última ficha», se cambia el `pendiente` de cada logro por su `requiere`.
+| Dime Louis | `acepto_louis_cap4` | Capítulo 4, en el departamento: al aceptarlo cuando Joi dice «Dime Louis» |
+| Dime Louis | `acepto_louis_cap6` | Capítulo 6: al aceptar el nombre |
 
 ## La ficha
 
