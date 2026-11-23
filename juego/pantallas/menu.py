@@ -14,7 +14,7 @@ class PantallaMenu:
         self.fuente_chica = recursos.fuente(18)
         self.opciones = ListaOpciones((0, 260, config.ANCHO, 380), ancho=420, numerar=False)
 
-        apagadas = {LOGROS}    # la pantalla de logros todavía no existe
+        apagadas = set()
         if not guardado.hay_partidas():
             apagadas.add(CARGAR)
         self.opciones.poner(TEXTOS, apagadas)
@@ -25,6 +25,8 @@ class PantallaMenu:
             self.app.mostrar_ranuras()
         elif elegida == CARGAR:
             self.app.mostrar_cargar()
+        elif elegida == LOGROS:
+            self.app.mostrar_logros()
         elif elegida == SALIR:
             self.app.salir()
 
