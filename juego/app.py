@@ -8,6 +8,7 @@ from juego.guardado import ErrorDeGuardado
 from juego.historia import ErrorDeHistoria, cargar_historia
 from juego.pantallas import ranuras
 from juego.pantallas.cinematica import PantallaCinematica, cargar_cinematica
+from juego.pantallas.final import PantallaFinal
 from juego.pantallas.juego import PantallaJuego
 from juego.pantallas.logros import PantallaLogros
 from juego.pantallas.menu import PantallaMenu
@@ -102,6 +103,10 @@ class Aplicacion:
     def mostrar_logros(self):
         """Abre la pantalla con los 23 logros y los que ya tiene el jugador."""
         self.pantalla = PantallaLogros(self)
+
+    def mostrar_final(self, estado):
+        """Muestra el final al que llegó la partida: imagen, nombre y texto."""
+        self.pantalla = PantallaFinal(self, estado)
 
     def empezar_partida(self, ranura):
         """Empieza una partida nueva y la deja guardada en su ranura desde ya.
