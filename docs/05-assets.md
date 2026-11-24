@@ -42,6 +42,12 @@ Los personajes no tienen que parecerse a los actores. Conviene que tengan diseñ
 
 De la cintura para arriba y de frente. Todas las expresiones de un personaje con el mismo encuadre, para que no brinque al cambiar.
 
+Se generan sobre un fondo verde liso, sin nada verde en el personaje, y el fondo se quita con `herramientas/quitar_fondo_verde.py`, que además los deja en 600 × 900:
+
+```
+.venv\Scripts\python herramientas\quitar_fondo_verde.py imagen.jpg sapper_neutral
+```
+
 | Personaje | Archivos |
 |---|---|
 | Joshi | `joshi_neutral`, `joshi_enojada` |
