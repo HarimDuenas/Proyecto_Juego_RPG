@@ -1671,13 +1671,13 @@
     },
     {
       "id": "c2_t01",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "El hoyo donde estaba el baúl sigue abierto. Las raíces quedaron al aire, blancas, como otro juego de huesos.",
       "ir_a": "c2_t02"
     },
     {
       "id": "c2_t02",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "El árbol aguanta de pie por los cables. Nada más.",
       "opciones": [
         {
@@ -1694,19 +1694,19 @@
     },
     {
       "id": "c2_t03a",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Bajas con cuidado. La tierra todavía está suelta.",
       "ir_a": "c2_t04"
     },
     {
       "id": "c2_t03b",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Está seco y frío. Alguien lo amarró para que durara más que él. Luego bajas al hoyo.",
       "ir_a": "c2_t04"
     },
     {
       "id": "c2_t04",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "En una raíz gruesa, donde nadie la vería sin escarbar, hay algo tallado con navaja.",
       "opciones": [
         {
@@ -1723,19 +1723,19 @@
     },
     {
       "id": "c2_t05a",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Quitas la tierra con los dedos. Los cortes son viejos; la madera ya se cerró alrededor.",
       "ir_a": "c2_t06"
     },
     {
       "id": "c2_t05b",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "La luz del escáner saca los cortes de la sombra, uno por uno.",
       "ir_a": "c2_t06"
     },
     {
       "id": "c2_t06",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Son números. Una fecha: 14 · 3 · 21.",
       "opciones": [
         {
@@ -1757,25 +1757,25 @@
     },
     {
       "id": "c2_t07a",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "«Catorce, tres, veintiuno.» Tu voz suena rara aquí abajo.",
       "ir_a": "c2_t08"
     },
     {
       "id": "c2_t07b",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Tres tomas, con escala. Es lo que haría cualquiera.",
       "ir_a": "c2_t08"
     },
     {
       "id": "c2_t07c",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "El uno, el cuatro. Quien los talló apretó más al final.",
       "ir_a": "c2_t08"
     },
     {
       "id": "c2_t08",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Conoces esa fecha. No sabes de dónde. La has visto escrita igual, con la misma navaja torpe.",
       "opciones": [
         {
@@ -1792,19 +1792,19 @@
     },
     {
       "id": "c2_t09a",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "No tienes que buscar mucho. Viene sola.",
       "ir_a": "c2_t10"
     },
     {
       "id": "c2_t09b",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Te lo dices dos veces. A la tercera ya no te lo crees.",
       "ir_a": "c2_t10"
     },
     {
       "id": "c2_t10",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "El caballo de madera. En tu recuerdo, debajo del caballo, hay una fecha tallada. Catorce, tres, veintiuno.",
       "opciones": [
         {
@@ -1821,19 +1821,19 @@
     },
     {
       "id": "c2_t11a",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Es la misma. Los mismos números, en el mismo orden.",
       "ir_a": "c2_t12"
     },
     {
       "id": "c2_t11b",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Te sientas con los pies colgando sobre la tierra abierta. No hay prisa. La fecha no se va a ir.",
       "ir_a": "c2_t12"
     },
     {
       "id": "c2_t12",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Los recuerdos de un replicante son de otra persona, o de nadie. Te los ponen para que estés tranquilo. No deberían coincidir con nada del mundo.",
       "opciones": [
         {
@@ -1850,19 +1850,19 @@
     },
     {
       "id": "c2_t13a",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Lo dices como en la prueba: rápido y sin pensar. Esta vez no hay cámara que te lo apruebe.",
       "ir_a": "c2_t14"
     },
     {
       "id": "c2_t13b",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Lo dices en voz baja, para que no cuente. Cuenta de todos modos.",
       "ir_a": "c2_t14"
     },
     {
       "id": "c2_t14",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Tienes el pulso arriba. Hay una manera aprobada de bajarlo.",
       "opciones": [
         {
@@ -1879,20 +1879,20 @@
     },
     {
       "id": "c2_t15a",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "habla": "L",
       "texto": "Una línea recta sobre una hoja en blanco. Un punto sobre la línea. El punto no se mueve.",
       "ir_a": "c2_t16"
     },
     {
       "id": "c2_t15b",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Dejas que el pulso haga lo que quiera. Tarda en bajar. Es tuyo.",
       "ir_a": "c2_t16"
     },
     {
       "id": "c2_t16",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "El canal. Joshi otra vez: «Llevas dos horas ahí. ¿Qué encontraste?»",
       "opciones": [
         {
@@ -1909,14 +1909,14 @@
     },
     {
       "id": "c2_t17",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "habla": "Joshi",
       "texto": "Si es un nacimiento, alguien lo registró o alguien lo escondió. Mañana revisas orfanatos.",
       "ir_a": "c2_t18"
     },
     {
       "id": "c2_t18",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Está oscureciendo. El hoyo sigue abierto a tus pies.",
       "opciones": [
         {
@@ -1933,13 +1933,13 @@
     },
     {
       "id": "c2_t19a",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Tardas veinte minutos con la pala de Morton. La raíz con la fecha queda otra vez donde nadie la ve.",
       "ir_a": "c2_t20"
     },
     {
       "id": "c2_t19b",
-      "fondo": "arbol_seco",
+      "fondo": "arbol_seco_hoyo",
       "texto": "Lo dejas como está. Mañana lloverá adentro.",
       "ir_a": "c2_t20"
     },
