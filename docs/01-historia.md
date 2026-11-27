@@ -25,8 +25,14 @@ El profesor pide que el juego sea parte de la película y deja cambiarla para te
 
 ### Cómo se ve
 
+Esta es la descripción que se usa para generar la cinemática y las imágenes de los finales. Si cambia, hay que rehacer esas imágenes.
+
 - Mide 1.80 m y es de piel blanca.
-- **Propuesta:** cabello oscuro y corto, y una chamarra oscura de cuello alto que casi nunca se quita. Se puede cambiar; solo hay que fijarlo antes de generar la cinemática y las imágenes de los finales, que es donde L aparece.
+- **Cabello:** negro, corto y despeinado.
+- **Chamarra:** técnica, gris azulado oscuro, de cuello alto y con el cierre en diagonal. Casi nunca se la quita.
+- **Forro del cuello:** naranja (`#F19A4C`). Es el único color vivo que lleva, así que se le reconoce de lejos entre tanto gris.
+- **Consola portátil:** se asoma del bolsillo del pecho (ver «Qué le gusta»).
+- **Expresión:** neutra y atenta. Observa antes de hablar, y lo que le afecta casi no se le nota en la cara.
 
 ### Qué le gusta
 
