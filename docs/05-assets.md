@@ -20,7 +20,8 @@ Los personajes no tienen que parecerse a los actores. Conviene que tengan diseñ
 |---|---|---|
 | `granja_exterior` | Granja de invernaderos, cielo gris | Prólogo, cap. 2 |
 | `granja_interior` | Cocina de Sapper Morton | Prólogo |
-| `arbol_seco` | Árbol seco junto a la granja | Prólogo, cap. 2 |
+| `arbol_seco` | Árbol seco junto a la granja, con la flor al pie | Prólogo, cap. 2 (vuelo de regreso) |
+| `arbol_seco_hoyo` | El mismo árbol con el hoyo abierto donde estaba el baúl | Cap. 2 |
 | `morgue` | Laboratorio forense de la policía | Cap. 1 |
 | `comisaria_oficina` | Oficina de Joshi | Cap. 1, 3, 4 |
 | `comisaria_linea_base` | Cuarto blanco de la prueba de línea base | Cap. 1, 4 |
@@ -41,6 +42,12 @@ Los personajes no tienen que parecerse a los actores. Conviene que tengan diseñ
 ## Personajes · `assets/personajes/` · 600 × 900, fondo transparente
 
 De la cintura para arriba y de frente. Todas las expresiones de un personaje con el mismo encuadre, para que no brinque al cambiar.
+
+Se generan sobre un fondo verde liso, sin nada verde en el personaje, y el fondo se quita con `herramientas/quitar_fondo_verde.py`, que además los deja en 600 × 900:
+
+```
+.venv\Scripts\python herramientas\quitar_fondo_verde.py imagen.jpg sapper_neutral
+```
 
 | Personaje | Archivos |
 |---|---|
@@ -96,11 +103,11 @@ No está pedido. Si hay tiempo: música para el menú, lluvia de ambiente y un s
 
 | Tipo | Cuántos |
 |---|---|
-| Fondos | 19 |
+| Fondos | 20 |
 | Personajes | 15 |
 | Cinemática | 6 |
 | Finales | 13 |
 | Interfaz | 10 |
-| **Total** | **63** |
+| **Total** | **64** |
 
 Para el prólogo jugable solo hacen falta `granja_exterior`, `granja_interior`, `arbol_seco`, `sapper_neutral` y la interfaz. Lo demás puede ir llegando por capítulo.
