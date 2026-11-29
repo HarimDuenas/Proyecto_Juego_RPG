@@ -62,7 +62,8 @@
       "id": "fantasma",
       "nombre": "Fantasma",
       "descripcion": "Llegaste al muro del mar sin que Wallace supiera por dónde venías.",
-      "pendiente": true
+      "en": "c7_m01",
+      "requiere": { "max": { "rastro": 20 } }
     },
     {
       "id": "todos_los_caminos",

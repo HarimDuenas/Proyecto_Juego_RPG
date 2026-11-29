@@ -648,6 +648,379 @@
     {
       "id": "c7_m01",
       "fondo": "muro_del_mar",
+      "texto": "Bajas a la plataforma. El agua te llega a los tobillos y el viento te empuja contra el blindado.",
+      "opciones": [
+        {
+          "texto": "Caminar pegado al muro",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_m02"
+        },
+        {
+          "texto": "Ir directo al blindado",
+          "efectos": { "rastro": 1 },
+          "ir_a": "c7_m02"
+        },
+        {
+          "texto": "Revisar si quedan guardias",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_m02"
+        }
+      ]
+    },
+    {
+      "id": "c7_m02",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_neutral",
+      "texto": "La puerta del blindado se abre. Luv baja sola, sin prisa, como si te hubiera estado esperando.",
+      "opciones": [
+        {
+          "texto": "Apuntarle",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_m03"
+        },
+        {
+          "texto": "Decir su nombre",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_m03"
+        },
+        {
+          "texto": "Enseñarle la placa",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c7_m03"
+        }
+      ]
+    },
+    {
+      "id": "c7_m03",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Tú no eres especial. Eres un buen modelo, nada más. La mejor soy yo.",
+      "ir_a": "c7_m04"
+    },
+    {
+      "id": "c7_m04",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_neutral",
+      "texto": "Detrás de ella, por la ventanilla del blindado, ves a Deckard amarrado al asiento.",
+      "opciones": [
+        {
+          "texto": "Pedirle que lo suelte",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_m05"
+        },
+        {
+          "texto": "Preguntarle adónde lo lleva",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c7_m05"
+        },
+        {
+          "texto": "Decirle que vienes por él de parte de la policía",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c7_m05"
+        }
+      ]
+    },
+    {
+      "id": "c7_m05",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_neutral",
+      "texto": "Luv sonríe apenas.",
+      "si": [
+        {
+          "requiere": { "marcas": ["coopero_con_luv"] },
+          "ir_a": "c7_m06a"
+        },
+        { "ir_a": "c7_m06b" }
+      ]
+    },
+    {
+      "id": "c7_m06a",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Tú me trajiste hasta él. Wallace te lo va a agradecer, si te apartas.",
+      "ir_a": "c7_m07"
+    },
+    {
+      "id": "c7_m06b",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "En los archivos no me dijiste nada. No hacía falta: te seguí igual.",
+      "ir_a": "c7_m07"
+    },
+    {
+      "id": "c7_m07",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_enojada",
+      "texto": "Luv da un paso hacia ti. Trae un cuchillo en la mano, pegado a la pierna.",
+      "opciones": [
+        {
+          "texto": "Dispararle primero",
+          "efectos": { "humanidad": -2, "lealtad": 2, "desviacion": 1 },
+          "ir_a": "c7_m10"
+        },
+        {
+          "texto": "Pelear cuerpo a cuerpo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_m10"
+        },
+        {
+          "texto": "Retroceder con las manos abiertas y hablarle",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_m20"
+        }
+      ]
+    },
+    {
+      "id": "c7_m10",
+      "fondo": "muro_del_mar",
+      "texto": "Luv es más rápida de lo que esperabas. El primer golpe te tira contra el muro y el agua te entra por la boca.",
+      "ir_a": "c7_m11"
+    },
+    {
+      "id": "c7_m11",
+      "fondo": "muro_del_mar",
+      "texto": "Luv te sostiene bajo el agua. Arriba, la ola que sigue ya viene.",
+      "opciones": [
+        {
+          "texto": "Golpearla donde puedas",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_m12"
+        },
+        {
+          "texto": "Aguantar la respiración y esperar la ola",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_m12"
+        },
+        {
+          "texto": "Soltar el arma para agarrarte del muro",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_m12"
+        }
+      ]
+    },
+    {
+      "id": "c7_m12",
+      "fondo": "muro_del_mar",
+      "texto": "La ola revienta sobre los dos. Cuando el agua baja, Luv está tirada en la plataforma y respira con trabajo.",
+      "ir_a": "c7_m13"
+    },
+    {
+      "id": "c7_m13",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_enojada",
+      "texto": "Tiene los ojos abiertos. Te mira como miraba a Wallace.",
+      "opciones": [
+        {
+          "texto": "Quitarle el cuchillo y dejarla",
+          "efectos": { "humanidad": 2, "lealtad": -2 },
+          "ir_a": "c7_m30"
+        },
+        {
+          "texto": "Patear el cuchillo al agua",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_m30"
+        },
+        {
+          "texto": "Amarrarla al barandal",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c7_m30"
+        }
+      ]
+    },
+    {
+      "id": "c7_m20",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_neutral",
+      "texto": "Retrocedes con las manos abiertas. Luv no te sigue. Inclina la cabeza, con curiosidad.",
+      "opciones": [
+        {
+          "texto": "Preguntarle qué le prometió Wallace",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c7_m21"
+        },
+        {
+          "texto": "Decirle que ella tampoco es libre",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_m21"
+        },
+        {
+          "texto": "Decirle que la policía viene en camino",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_m21"
+        }
+      ]
+    },
+    {
+      "id": "c7_m21",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Él me hizo. Lo que él quiere es lo que yo quiero. Tú nunca vas a saber cómo se siente eso.",
+      "ir_a": "c7_m22"
+    },
+    {
+      "id": "c7_m22",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_neutral",
+      "texto": "Mientras habla, Luv se acerca. Ya la tienes a un brazo de distancia.",
+      "opciones": [
+        {
+          "texto": "Dejar que se acerque",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_m23"
+        },
+        {
+          "texto": "Dar un paso atrás",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_m23"
+        },
+        {
+          "texto": "Agarrarle la muñeca del cuchillo",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c7_m23"
+        }
+      ]
+    },
+    {
+      "id": "c7_m23",
+      "fondo": "muro_del_mar",
+      "texto": "Una ola enorme revienta contra el muro y los tira a los dos. El cuchillo se pierde en el agua.",
+      "ir_a": "c7_m30"
+    },
+    {
+      "id": "c7_m30",
+      "fondo": "muro_del_mar",
+      "texto": "Cuando te levantas, el blindado ya no está en la plataforma. La ola lo arrastró al mar y se hunde con Deckard adentro.",
+      "ir_a": "c7_m31"
+    },
+    {
+      "id": "c7_m31",
+      "fondo": "muro_del_mar",
+      "texto": "Luv se levanta despacio y cojea por la orilla del muro, hacia la escolta que dejó atrás.",
+      "ir_a": "c7_m32"
+    },
+    {
+      "id": "c7_m32",
+      "fondo": "muro_del_mar",
+      "texto": "El agua ya cubre las ventanillas del blindado. Luv se aleja. No te da tiempo de hacer las dos cosas.",
+      "opciones": [
+        {
+          "texto": "Sacar a Deckard del agua",
+          "ir_a": "c7_m40"
+        },
+        {
+          "texto": "Ir primero por Luv",
+          "requiere": { "marcas": ["deckard_desconfia"] },
+          "ir_a": "c7_f07a"
+        },
+        {
+          "texto": "Cumplir lo que le prometiste a Freysa",
+          "requiere": { "marcas": ["con_freysa"] },
+          "ir_a": "c7_f06a"
+        },
+        {
+          "texto": "Quedarte mirando el agua",
+          "ir_a": "c7_f12a"
+        }
+      ]
+    },
+    {
+      "id": "c7_m40",
+      "fondo": "muro_del_mar",
+      "texto": "Te tiras al agua. Está tan fría que por un segundo el cuerpo deja de obedecerte.",
+      "ir_a": "c7_m41"
+    },
+    {
+      "id": "c7_m41",
+      "fondo": "muro_del_mar",
+      "texto": "La puerta del blindado no abre. Deckard te mira desde adentro, amarrado, con el agua al cuello.",
+      "opciones": [
+        {
+          "texto": "Romper la ventanilla con el codo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_m42"
+        },
+        {
+          "texto": "Buscar el seguro por fuera",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_m42"
+        },
+        {
+          "texto": "Golpear el vidrio para que sepa que no lo vas a dejar",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_m42"
+        }
+      ]
+    },
+    {
+      "id": "c7_m42",
+      "fondo": "muro_del_mar",
+      "texto": "La ventanilla cede. Adentro no ves nada, y las correas siguen apretadas.",
+      "opciones": [
+        {
+          "texto": "Cortarlas a tientas",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_m43"
+        },
+        {
+          "texto": "Jalarlo con todo y asiento",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_m43"
+        },
+        {
+          "texto": "Ponerle la mano en el hombro para que no se mueva",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_m43"
+        }
+      ]
+    },
+    {
+      "id": "c7_m43",
+      "fondo": "muro_del_mar",
+      "personaje": "deckard_neutral",
+      "texto": "Salen juntos a la superficie. Deckard tose agua y se agarra de tu chamarra para no hundirse.",
+      "opciones": [
+        {
+          "texto": "Arrastrarlo hasta la plataforma",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_x01"
+        },
+        {
+          "texto": "Decirle quién eres",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_x01"
+        },
+        {
+          "texto": "Nadar sin decir nada",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_x01"
+        }
+      ]
+    },
+    {
+      "id": "c7_x01",
+      "fondo": "muro_del_mar",
+      "texto": "Continuará.",
+      "final": "fuera_del_mundo"
+    },
+    {
+      "id": "c7_f06a",
+      "fondo": "muro_del_mar",
+      "texto": "Continuará.",
+      "final": "fuera_del_mundo"
+    },
+    {
+      "id": "c7_f07a",
+      "fondo": "muro_del_mar",
+      "texto": "Continuará.",
+      "final": "fuera_del_mundo"
+    },
+    {
+      "id": "c7_f12a",
+      "fondo": "muro_del_mar",
       "texto": "Continuará.",
       "final": "fuera_del_mundo"
     }
