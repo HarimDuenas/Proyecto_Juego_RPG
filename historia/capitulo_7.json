@@ -313,6 +313,341 @@
     {
       "id": "c7_b01",
       "fondo": "muro_del_mar",
+      "texto": "La costa aparece de golpe: un muro de concreto más alto que los edificios y, del otro lado, el mar golpeando sin parar.",
+      "ir_a": "c7_b02"
+    },
+    {
+      "id": "c7_b02",
+      "fondo": "muro_del_mar",
+      "texto": "Tres luces bajas avanzan por la autopista del muro. Es el convoy: dos escoltas y un blindado en medio.",
+      "opciones": [
+        {
+          "texto": "Contar cuántos guardias lleva",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c7_b03"
+        },
+        {
+          "texto": "Revisar tu arma",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_b03"
+        },
+        {
+          "texto": "Pensar en Deckard, encerrado ahí adentro",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_b03"
+        }
+      ]
+    },
+    {
+      "id": "c7_b03",
+      "fondo": "muro_del_mar",
+      "texto": "Si lo vas a alcanzar, tienes que decidir cómo. El blindado no se detiene por nadie.",
+      "opciones": [
+        {
+          "texto": "Pegarte al convoy y no perderlo de vista",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c7_b10"
+        },
+        {
+          "texto": "Seguirlo de lejos, con las luces apagadas",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_b20"
+        },
+        {
+          "texto": "Pedirle a Joi que calcule su ruta",
+          "requiere": { "marcas": ["joi_viaja"] },
+          "efectos": { "pistas": 2 },
+          "ir_a": "c7_b20"
+        }
+      ]
+    },
+    {
+      "id": "c7_b10",
+      "fondo": "muro_del_mar",
+      "texto": "Te pegas a la escolta de atrás. El piloto te ve por el espejo y acelera.",
+      "ir_a": "c7_b11"
+    },
+    {
+      "id": "c7_b11",
+      "fondo": "muro_del_mar",
+      "texto": "La escolta se abre de lado y te cierra el paso contra el muro.",
+      "opciones": [
+        {
+          "texto": "Embestirla",
+          "efectos": { "rastro": 4, "desviacion": 1 },
+          "ir_a": "c7_b12"
+        },
+        {
+          "texto": "Esquivarla por abajo",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c7_b12"
+        },
+        {
+          "texto": "Frenar y perder distancia",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_b12"
+        }
+      ]
+    },
+    {
+      "id": "c7_b12",
+      "fondo": "muro_del_mar",
+      "texto": "La escolta se queda atrás. En el tablero aparece la ruta del blindado: va directo a la base del muro.",
+      "opciones": [
+        {
+          "texto": "Marcar la ruta",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_b13"
+        },
+        {
+          "texto": "Prender las luces para que Deckard sepa que alguien viene",
+          "efectos": { "rastro": 2, "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_b13"
+        },
+        {
+          "texto": "Apagar el tablero y seguirlo a ojo",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_b13"
+        }
+      ]
+    },
+    {
+      "id": "c7_b13",
+      "fondo": "muro_del_mar",
+      "texto": "Un dron de Wallace baja a tu altura y se queda pegado a tu ventana, mirándote.",
+      "opciones": [
+        {
+          "texto": "Dispararle",
+          "efectos": { "rastro": 2, "desviacion": 1 },
+          "ir_a": "c7_b14"
+        },
+        {
+          "texto": "Dejar que te vea y seguir",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c7_b14"
+        },
+        {
+          "texto": "Meterte entre los pilares del muro para perderlo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_b14"
+        }
+      ]
+    },
+    {
+      "id": "c7_b14",
+      "fondo": "muro_del_mar",
+      "texto": "La radio se enciende sola.",
+      "si": [
+        {
+          "requiere": { "marcas": ["coopero_con_luv"] },
+          "ir_a": "c7_b15a"
+        },
+        { "ir_a": "c7_b15b" }
+      ]
+    },
+    {
+      "id": "c7_b15a",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_neutral",
+      "habla": "Luv",
+      "texto": "Gracias por traerme hasta aquí. Desde los archivos supe que tú me ibas a guiar.",
+      "ir_a": "c7_b16"
+    },
+    {
+      "id": "c7_b15b",
+      "fondo": "muro_del_mar",
+      "texto": "Del otro lado alguien respira, escucha un momento y corta.",
+      "ir_a": "c7_b16"
+    },
+    {
+      "id": "c7_b16",
+      "fondo": "muro_del_mar",
+      "texto": "El blindado se separa de la última escolta y empieza a bajar hacia la base del muro.",
+      "opciones": [
+        {
+          "texto": "Bajar en picada detrás de él",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c7_b17"
+        },
+        {
+          "texto": "Bajar en espiral, sin perderlo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_b17"
+        },
+        {
+          "texto": "Esperar a que se detenga",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_b17"
+        }
+      ]
+    },
+    {
+      "id": "c7_b17",
+      "fondo": "muro_del_mar",
+      "texto": "Tu vehículo tiene un golpe en el costado y una luz roja que no se apaga. Las olas brincan el muro como lluvia salada.",
+      "opciones": [
+        {
+          "texto": "Ignorar la luz",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_b30"
+        },
+        {
+          "texto": "Revisar el daño",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_b30"
+        },
+        {
+          "texto": "Pensar en lo que vas a hacer si no aguanta",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_b30"
+        }
+      ]
+    },
+    {
+      "id": "c7_b20",
+      "fondo": "muro_del_mar",
+      "texto": "Apagas las luces y te quedas atrás, donde el convoy son tres puntos sobre el agua.",
+      "ir_a": "c7_b21"
+    },
+    {
+      "id": "c7_b21",
+      "fondo": "muro_del_mar",
+      "texto": "Sin luces, el tablero solo muestra la forma del muro y el movimiento de las olas.",
+      "opciones": [
+        {
+          "texto": "Volar pegado al agua",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_b22"
+        },
+        {
+          "texto": "Seguir el calor de los motores",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c7_b22"
+        },
+        {
+          "texto": "Hablarle a Deckard aunque no te oiga",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_b22"
+        }
+      ]
+    },
+    {
+      "id": "c7_b22",
+      "fondo": "muro_del_mar",
+      "texto": "Un dron de Wallace pasa por encima de ti y da la vuelta despacio, como si algo le hubiera parecido raro.",
+      "opciones": [
+        {
+          "texto": "Quedarte quieto en el aire",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_b23"
+        },
+        {
+          "texto": "Apagar el motor y dejarte caer unos metros",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_b23"
+        },
+        {
+          "texto": "Dispararle antes de que te vea",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c7_b23"
+        }
+      ]
+    },
+    {
+      "id": "c7_b23",
+      "fondo": "muro_del_mar",
+      "texto": "El dron se aleja hacia el convoy.",
+      "si": [
+        {
+          "requiere": { "marcas": ["joi_viaja"] },
+          "ir_a": "c7_b24a"
+        },
+        { "ir_a": "c7_b24b" }
+      ]
+    },
+    {
+      "id": "c7_b24a",
+      "fondo": "muro_del_mar",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "Va a bajar en la tercera torre del muro. Lo sé por cómo se acomodan las escoltas.",
+      "ir_a": "c7_b25"
+    },
+    {
+      "id": "c7_b24b",
+      "fondo": "muro_del_mar",
+      "texto": "Sin nadie que te ayude, cuentas las torres del muro una por una hasta que el blindado empieza a bajar.",
+      "ir_a": "c7_b25"
+    },
+    {
+      "id": "c7_b25",
+      "fondo": "muro_del_mar",
+      "texto": "El blindado baja hacia la base del muro, donde las olas son más altas.",
+      "opciones": [
+        {
+          "texto": "Esperar a que se detenga",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_b26"
+        },
+        {
+          "texto": "Acercarte un poco más",
+          "efectos": { "rastro": 1 },
+          "ir_a": "c7_b26"
+        },
+        {
+          "texto": "Pensar en qué le vas a decir a Deckard",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_b26"
+        }
+      ]
+    },
+    {
+      "id": "c7_b26",
+      "fondo": "muro_del_mar",
+      "texto": "Abajo, el convoy se detiene junto a una plataforma de carga. Nadie te ha visto todavía.",
+      "opciones": [
+        {
+          "texto": "Aterrizar en la plataforma",
+          "efectos": { "rastro": 1 },
+          "ir_a": "c7_b30"
+        },
+        {
+          "texto": "Aterrizar más lejos y caminar",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_b30"
+        },
+        {
+          "texto": "Revisar el mapa del muro",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_b30"
+        }
+      ]
+    },
+    {
+      "id": "c7_b30",
+      "fondo": "muro_del_mar",
+      "texto": "El blindado está en la base del muro, entre las olas. Las escoltas ya no están: solo él, y quien lo maneje.",
+      "opciones": [
+        {
+          "texto": "Bajar con el arma por delante",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_m01"
+        },
+        {
+          "texto": "Bajar con las manos a la vista",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_m01"
+        },
+        {
+          "texto": "Bajar sin pensarlo más",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c7_m01"
+        }
+      ]
+    },
+    {
+      "id": "c7_m01",
+      "fondo": "muro_del_mar",
       "texto": "Continuará.",
       "final": "fuera_del_mundo"
     }
