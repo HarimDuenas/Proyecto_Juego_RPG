@@ -18,24 +18,24 @@ Los personajes no tienen que parecerse a los actores. Conviene que tengan diseñ
 
 | Archivo | Lugar | Dónde se usa |
 |---|---|---|
-| `granja_exterior` | Granja de invernaderos, cielo gris | Prólogo, cap. 2 |
-| `granja_interior` | Cocina de Sapper Morton | Prólogo |
+| `granja_exterior` | Granja de invernaderos, cielo gris | Prólogo, cap. 2, 7 |
+| `granja_interior` | Cocina de Sapper Morton | Prólogo, cap. 2 |
 | `arbol_seco` | Árbol seco junto a la granja, con la flor al pie | Prólogo, cap. 2 (vuelo de regreso) |
 | `arbol_seco_hoyo` | El mismo árbol con el hoyo abierto donde estaba el baúl | Cap. 2 |
 | `morgue` | Laboratorio forense de la policía | Cap. 1 |
-| `comisaria_oficina` | Oficina de Joshi | Cap. 1, 3, 4 |
-| `comisaria_linea_base` | Cuarto blanco de la prueba de línea base | Cap. 1, 4 |
-| `departamento_l` | Departamento de L, chico, con una máquina arcade vieja y cartuchos en una repisa | Cap. 1, 4 |
+| `comisaria_oficina` | Oficina de Joshi | Cap. 1, 3, 4, 6 |
+| `comisaria_linea_base` | Cuarto blanco de la prueba de línea base | Cap. 1, 4, 7 |
+| `departamento_l` | Departamento de L, chico, con una máquina arcade vieja y cartuchos en una repisa | Cap. 1, 4, 6, 7 |
 | `wallace_archivos` | Archivos de Wallace Corporation | Cap. 2 |
-| `wallace_sala` | Sala de Wallace, con agua y luz dorada | Cap. 6, 7 |
+| `wallace_sala` | Sala de Wallace, con agua y luz dorada | Cap. 7 |
 | `basurero` | Basurero de las afueras | Cap. 3 |
 | `orfanato_interior` | Nave del orfanato, con los niños trabajando | Cap. 3 |
 | `orfanato_horno` | Los hornos viejos, donde está el caballo | Cap. 3 |
 | `cupula_stelline` | La cúpula donde trabaja Ana Stelline | Cap. 4, 7 |
-| `vegas_desierto` | Las Vegas en ruinas, con polvo naranja | Cap. 5 |
+| `vegas_desierto` | Las Vegas en ruinas, con polvo naranja | Cap. 5, 6 |
 | `vegas_hotel` | Bar del hotel abandonado | Cap. 5, 6 |
 | `guarida_movimiento` | Escondite del movimiento de replicantes | Cap. 6 |
-| `calle_anuncios` | Avenida con los anuncios gigantes, de noche y con lluvia | Cap. 1, 6 |
+| `calle_anuncios` | Avenida con los anuncios gigantes, de noche y con lluvia | Cap. 1, 3, 4, 6, 7 |
 | `muro_del_mar` | El muro del mar, de noche, con oleaje | Cap. 7 |
 | `escalinata_nieve` | Escalinata de la cúpula, nevando | Cap. 7 |
 

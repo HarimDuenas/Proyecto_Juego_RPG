@@ -12,7 +12,7 @@ Son 23. Los 12 finales cuentan como logros y hay 11 más que se ganan por combin
 
 ## La lista
 
-Los del prólogo y los capítulos 1 a 6 ya funcionan. Fantasma está **pendiente**: tiene nombre y frase, pero su condición se escribe cuando exista el capítulo 7. Lo que dice «Cómo se gana» en ese es la idea, no la regla final.
+Los 23 ya funcionan.
 
 | # | Nombre | Cómo se gana | Capítulo | Estado |
 |---|---|---|---|---|
@@ -25,9 +25,9 @@ Los del prólogo y los capítulos 1 a 6 ya funcionan. Fantasma está **pendiente
 | 7 | Cuarenta y ocho horas | Decirle la verdad a Joshi después de fallar la prueba | 4 | Listo |
 | 8 | Un trago | Aceptar el café y el whisky que Deckard ofrece en el hotel | 5 | Listo |
 | 9 | Dime Louis | Aceptar el nombre cada vez que Joi lo usa | 1, 4 y 6 | Listo |
-| 10 | Fantasma | Llegar al muro del mar con `rastro` de 20 o menos | 7 | Pendiente |
-| 11 | Todos los caminos | Tener los 12 logros de final | Todo el juego | Listo, pero depende de los finales |
-| 12 a 23 | Los 12 finales | Terminar la partida con ese final. Ver [03-finales.md](03-finales.md) | 7 | Esperan a que se escriban los finales |
+| 10 | Fantasma | Bajar a la plataforma del muro del mar con `rastro` de 20 o menos | 7 | Listo |
+| 11 | Todos los caminos | Tener los 12 logros de final | Todo el juego | Listo |
+| 12 a 23 | Los 12 finales | Terminar la partida con ese final. Ver [03-finales.md](03-finales.md) | 7 | Listo |
 
 El logro 9 se llama «Dime Louis» y no «Louis» porque ya hay un final con ese nombre.
 
