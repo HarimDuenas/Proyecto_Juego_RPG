@@ -1570,43 +1570,364 @@
     {
       "id": "c7_f07a",
       "fondo": "muro_del_mar",
-      "texto": "Continuará.",
-      "final": "fuera_del_mundo"
+      "texto": "Corres por la orilla del muro detrás de Luv. A tus espaldas, el blindado se termina de hundir.",
+      "ir_a": "c7_f07b"
+    },
+    {
+      "id": "c7_f07b",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_enojada",
+      "texto": "Luv llega a la escolta y se voltea. Ya no trae el cuchillo.",
+      "opciones": [
+        {
+          "texto": "Apuntarle",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_f07c"
+        },
+        {
+          "texto": "Decirle que se acabó",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c7_f07c"
+        },
+        {
+          "texto": "Esperar a que hable ella",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_f07c"
+        }
+      ]
+    },
+    {
+      "id": "c7_f07c",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_enojada",
+      "habla": "Luv",
+      "texto": "Lo dejaste ahogarse para venir por mí. Eres igual que yo.",
+      "opciones": [
+        {
+          "texto": "Esposarla al barandal y avisar a la policía",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c7_f07d"
+        },
+        {
+          "texto": "Dejar que se vaya",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c7_f07d"
+        },
+        {
+          "texto": "Dispararle",
+          "efectos": { "humanidad": -2, "desviacion": 1 },
+          "ir_a": "c7_f07d"
+        }
+      ]
+    },
+    {
+      "id": "c7_f07d",
+      "fondo": "muro_del_mar",
+      "texto": "Cuando vuelves a mirar el agua, ya no queda nada. Ni burbujas, ni luces.",
+      "ir_a": "c7_f07e"
+    },
+    {
+      "id": "c7_f07e",
+      "fondo": "escalinata_nieve",
+      "texto": "Días después subes la escalinata de la cúpula con el caballo de madera en la chamarra.",
+      "ir_a": "c7_f07f"
+    },
+    {
+      "id": "c7_f07f",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "habla": "Ana",
+      "texto": "¿Esto es para mí? ¿De dónde lo sacaste?",
+      "opciones": [
+        {
+          "texto": "Decirle que lo encontraste en un orfanato",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_f07g"
+        },
+        {
+          "texto": "Decirle que era de alguien que la quería",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c7_f07g"
+        },
+        {
+          "texto": "No decirle nada",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_f07g"
+        }
+      ]
+    },
+    {
+      "id": "c7_f07g",
+      "fondo": "cupula_stelline",
+      "texto": "Ana se queda con el caballo entre las manos sin saber de quién era. Tú sí lo sabes, y te lo vas a guardar. Es lo único de esa noche que todavía puedes cuidar.",
+      "final": "el_caballo_de_madera"
     },
     {
       "id": "c7_f09a",
-      "fondo": "muro_del_mar",
-      "texto": "Continuará.",
-      "final": "fuera_del_mundo"
+      "fondo": "escalinata_nieve",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard sube tres escalones y se detiene. Arriba pasa un dron con las luces de Wallace.",
+      "ir_a": "c7_f09b"
+    },
+    {
+      "id": "c7_f09b",
+      "fondo": "escalinata_nieve",
+      "personaje": "deckard_neutral",
+      "habla": "Deckard",
+      "texto": "Nos siguieron hasta aquí, por tu culpa o por la mía. Da igual. Si entro, les abro la puerta.",
+      "opciones": [
+        {
+          "texto": "Decirle que todavía hay tiempo",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c7_f09c"
+        },
+        {
+          "texto": "Decirle que tiene razón",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c7_f09c"
+        },
+        {
+          "texto": "Ofrecerte a distraer al dron",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c7_f09c"
+        }
+      ]
+    },
+    {
+      "id": "c7_f09c",
+      "fondo": "escalinata_nieve",
+      "personaje": "deckard_neutral",
+      "texto": "Deckard se acerca al vidrio de la entrada. Adentro, Ana trabaja sin saber que alguien la mira.",
+      "opciones": [
+        {
+          "texto": "Quedarte a su lado",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c7_f09d"
+        },
+        {
+          "texto": "Vigilar el cielo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_f09d"
+        },
+        {
+          "texto": "Volver al vehículo y esperarlo",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_f09d"
+        }
+      ]
+    },
+    {
+      "id": "c7_f09d",
+      "fondo": "escalinata_nieve",
+      "texto": "Deckard pone la mano en el vidrio un momento y la quita. Se van antes de que salga el sol. Ella nunca sabe que su padre estuvo ahí, y Wallace no encuentra la puerta.",
+      "final": "lejos_de_ella"
     },
     {
       "id": "c7_f10a",
-      "fondo": "muro_del_mar",
-      "texto": "Continuará.",
-      "final": "fuera_del_mundo"
+      "fondo": "escalinata_nieve",
+      "personaje": "deckard_enojado",
+      "texto": "Le pides a Deckard que espere en el vehículo y lo esposas al asiento. No se resiste. Solo te mira.",
+      "ir_a": "c7_f10b"
+    },
+    {
+      "id": "c7_f10b",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "texto": "Entras solo. Ana te ve a través del vidrio y entiende antes de que digas nada.",
+      "ir_a": "c7_f10c"
+    },
+    {
+      "id": "c7_f10c",
+      "fondo": "cupula_stelline",
+      "personaje": "ana_neutral",
+      "habla": "Ana",
+      "texto": "Tú tienes mi recuerdo. ¿Vas a hacerlo de todas formas?",
+      "opciones": [
+        {
+          "texto": "Decirle que es una orden",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c7_f10d"
+        },
+        {
+          "texto": "Pedirle que no se mueva",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_f10d"
+        },
+        {
+          "texto": "No contestarle",
+          "efectos": { "humanidad": -1 },
+          "ir_a": "c7_f10d"
+        }
+      ]
+    },
+    {
+      "id": "c7_f10d",
+      "fondo": "cupula_stelline",
+      "texto": "Lo haces rápido. La nieve de la cúpula sigue cayendo un rato, y luego se apaga.",
+      "ir_a": "c7_f10e"
+    },
+    {
+      "id": "c7_f10e",
+      "fondo": "comisaria_linea_base",
+      "texto": "De vuelta en la comisaría te sientan en el cuarto blanco. La voz de la prueba empieza a leer las palabras.",
+      "opciones": [
+        {
+          "texto": "Responder sin pausas",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_f10f"
+        },
+        {
+          "texto": "Mirar a la cámara mientras respondes",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c7_f10f"
+        },
+        {
+          "texto": "Pensar en la nieve antes de responder",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_f10f"
+        }
+      ]
+    },
+    {
+      "id": "c7_f10f",
+      "fondo": "comisaria_linea_base",
+      "texto": "Constante. Pasas la prueba sin una sola desviación. Te devuelven la placa y te dan otro caso. En casa, la arcade sigue en la pantalla de inicio, y no juegas.",
+      "final": "constante"
     },
     {
       "id": "c7_f11a",
-      "fondo": "muro_del_mar",
-      "texto": "Continuará.",
-      "final": "fuera_del_mundo"
+      "fondo": "wallace_sala",
+      "personaje": "wallace_neutral",
+      "texto": "Le dices a Wallace el nombre de Ana Stelline. Él sonríe y se lo repite a alguien por un auricular.",
+      "ir_a": "c7_f11b"
+    },
+    {
+      "id": "c7_f11b",
+      "fondo": "wallace_sala",
+      "personaje": "wallace_neutral",
+      "habla": "Wallace",
+      "texto": "Serás el primero que nació. Es lo justo: tú me trajiste a mi ángel.",
+      "opciones": [
+        {
+          "texto": "Pedirle que lo cumpla ahora",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_f11c"
+        },
+        {
+          "texto": "Preguntarle qué le van a hacer a ella",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_f11c"
+        },
+        {
+          "texto": "Mirar a Deckard",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c7_f11c"
+        }
+      ]
+    },
+    {
+      "id": "c7_f11c",
+      "fondo": "wallace_sala",
+      "personaje": "wallace_neutral",
+      "habla": "Wallace",
+      "texto": "Pronto. Primero hay que estudiarla.",
+      "ir_a": "c7_f11d"
+    },
+    {
+      "id": "c7_f11d",
+      "fondo": "wallace_sala",
+      "personaje": "deckard_enojado",
+      "texto": "Los guardias se llevan a Deckard. Al pasar junto a ti no dice nada, pero no te quita los ojos de encima.",
+      "opciones": [
+        {
+          "texto": "Sostenerle la mirada",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_f11e"
+        },
+        {
+          "texto": "Bajar la vista",
+          "efectos": { "humanidad": -1 },
+          "ir_a": "c7_f11e"
+        },
+        {
+          "texto": "Decirle que no tenías otra opción",
+          "efectos": { "lealtad": 1 },
+          "ir_a": "c7_f11e"
+        }
+      ]
+    },
+    {
+      "id": "c7_f11e",
+      "fondo": "wallace_sala",
+      "texto": "Te dan un cuarto en la torre y una fecha que se mueve cada semana. Nadie vuelve a decir «el primero que nació». Desde la ventana ves salir las naves de Wallace, y en ninguna vas tú.",
+      "final": "el_angel"
     },
     {
       "id": "c7_f12a",
       "fondo": "muro_del_mar",
-      "texto": "Continuará.",
-      "final": "fuera_del_mundo"
+      "texto": "Te quedas mirando el agua. La escolta de Luv regresa y baja unos cables sobre el blindado.",
+      "ir_a": "c7_f12b"
+    },
+    {
+      "id": "c7_f12b",
+      "fondo": "muro_del_mar",
+      "personaje": "luv_neutral",
+      "texto": "Lo sacan del mar como si no pesara. Luv te mira desde la puerta abierta antes de cerrarla.",
+      "ir_a": "c7_f12m"
     },
     {
       "id": "c7_f12c",
-      "fondo": "muro_del_mar",
-      "texto": "Continuará.",
-      "final": "fuera_del_mundo"
+      "fondo": "escalinata_nieve",
+      "texto": "Te quedas en la escalinata sin decidir. La nieve empieza a tapar las huellas de los dos.",
+      "ir_a": "c7_f12d"
+    },
+    {
+      "id": "c7_f12d",
+      "fondo": "escalinata_nieve",
+      "personaje": "luv_neutral",
+      "texto": "Un vehículo de Wallace aterriza al pie de la escalinata. Luv baja y se lleva a Deckard del brazo, sin prisa.",
+      "ir_a": "c7_f12m"
     },
     {
       "id": "c7_f12w",
-      "fondo": "muro_del_mar",
-      "texto": "Continuará.",
+      "fondo": "wallace_sala",
+      "personaje": "wallace_neutral",
+      "texto": "Le entregas a Deckard y no dices nada más. Wallace asiente, como quien recibe un paquete que tardó en llegar.",
+      "ir_a": "c7_f12x"
+    },
+    {
+      "id": "c7_f12x",
+      "fondo": "wallace_sala",
+      "personaje": "luv_neutral",
+      "texto": "Luv entra a la sala cojeando y se lleva a Deckard. Al pasar junto a ti, sonríe apenas.",
+      "ir_a": "c7_f12m"
+    },
+    {
+      "id": "c7_f12m",
+      "fondo": "calle_anuncios",
+      "texto": "Más tarde, desde la avenida, ves subir una nave de Wallace entre los anuncios. Va fuera del planeta.",
+      "opciones": [
+        {
+          "texto": "Mirarla hasta que se pierda",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_f12n"
+        },
+        {
+          "texto": "Darte la vuelta",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_f12n"
+        },
+        {
+          "texto": "Pensar en la hija",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c7_f12n"
+        }
+      ]
+    },
+    {
+      "id": "c7_f12n",
+      "fondo": "calle_anuncios",
+      "texto": "Deckard ya no está en la Tierra. Wallace sigue buscando a la hija, y tiene todo el tiempo del mundo. Vuelves a casa, y la arcade te espera en la pantalla de inicio, como si nada hubiera pasado.",
       "final": "fuera_del_mundo"
     }
   ]
