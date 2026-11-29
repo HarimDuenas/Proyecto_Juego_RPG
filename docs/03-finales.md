@@ -55,4 +55,10 @@ Al empezar el capítulo 7 casi todos llegan con `humanidad` y `lealtad` arriba d
 - **Humanidad y lealtad.** Solo cambios de 1 o 2. Con cambios de 4, casi cualquiera pasaría los umbrales de 85 y 90.
 - **Desviación.** También cambios chicos, porque Constante y La granja dependen de ella.
 
-Cuando el capítulo esté escrito se vuelve a correr la simulación para confirmar que los 12 finales se alcanzan.
+Cuando el capítulo esté escrito se vuelve a correr la simulación para confirmar que los 12 finales se alcanzan:
+
+```
+.venv\Scripts\python -m herramientas.simular_finales
+```
+
+Si se cambia un umbral en este archivo, también se cambia en `herramientas/simular_finales.py`.
