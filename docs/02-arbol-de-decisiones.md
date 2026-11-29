@@ -17,7 +17,7 @@ Hay dos tipos de decisión:
 | **Menor** | Sube o baja una o dos estadísticas. Cambia el diálogo que sigue | Casi todas |
 | **Clave** | Deja una bandera marcada y abre una rama distinta | 8 en todo el juego |
 
-Una partida no pasa por las 335 decisiones. Calculamos que pasa por unas 200, porque en cada rama se queda fuera lo de las otras. Ese número es una estimación y se mide cuando estén escritos los capítulos.
+Una partida no pasa por las 341 decisiones: pasa por unas 280, porque en cada rama se queda fuera lo de las otras. Lo medimos jugando 2,000 partidas al azar; la más corta tuvo 260 y la más larga 285.
 
 ## Estadísticas
 
@@ -50,7 +50,7 @@ Van de 0 a 100. Cada decisión las mueve muy poco, porque una partida pasa por u
 
 Si la decisión solo tiene opciones de un lado, o es sobre `pistas` o `desviacion`, no se le resta nada a nadie.
 
-Con esta regla un jugador que elige al azar se queda cerca de 50 en las dos, el que siempre obedece termina con `lealtad` alta y `humanidad` baja, y el que nunca obedece al revés. Eso es lo que necesitan los finales: «Constante» pide `humanidad` de 30 o menos y «La cúpula» de 70 o más, y con la regla anterior nadie bajaba de 50.
+Con esta regla el que siempre obedece termina con `lealtad` alta y `humanidad` baja, y el que nunca obedece al revés. Eso es lo que necesitan los finales: «Constante» pide `humanidad` de 40 o menos y «La cúpula» de 90 o más, y con la regla anterior nadie bajaba de 50.
 
 ## Banderas
 
@@ -137,7 +137,7 @@ flowchart TD
 | 4 | Se lleva a Joi | Sí · La deja en casa | `joi_viaja` o `joi_en_casa`. Si se queda, Luv revisa el departamento y sube `rastro` |
 | 5 | Cómo se presenta con Deckard | Le dice quién cree ser · Como policía | `deckard_confia` o `deckard_desconfia`. También cuenta la `humanidad` |
 | 6 | Qué le responde a Freysa | Acepta · Se niega | `con_freysa` o `contra_freysa` |
-| 7 | Decisión final | Hasta siete opciones | Lleva al final. Ver abajo |
+| 7 | Decisión final | Tres momentos, con un máximo de cuatro opciones en pantalla | Lleva al final. Ver abajo |
 
 ## Cómo se ve un capítulo por dentro
 
@@ -162,22 +162,31 @@ Con ese reparto el capítulo tiene 50 decisiones escritas y una partida pasa por
 
 En la decisión final solo aparecen las opciones que el jugador se ganó. Si una opción pide una bandera o un mínimo de estadística que no tiene, no sale en pantalla.
 
+La pantalla solo tiene teclas para cuatro opciones, así que la decisión se reparte en tres momentos. Las condiciones de cada momento se excluyen entre sí lo suficiente para que nunca se vean más de cuatro a la vez, y en cada uno hay al menos una opción que aparece siempre.
+
 ```mermaid
 flowchart LR
     C7["Inicio del capítulo 7"] -->|"Irse de la ciudad"| F8(["La granja"])
-    C7 --> D8{"Decisión final, en el muro"}
-    D8 -->|"Llevarlo con su hija"| F1(["La nieve"])
-    D8 -->|"Pedirle ayuda a Joshi"| F2(["Louis"])
-    D8 -->|"Entrar con él"| F3(["La cúpula"])
-    D8 -->|"Hacerlo público"| F4(["El milagro"])
-    D8 -->|"Cambiarse por Deckard"| F5(["El niño que no fue"])
-    D8 -->|"Cumplir lo que prometió"| F6(["La orden de Freysa"])
-    D8 -->|"Ir primero por Luv"| F7(["El caballo de madera"])
-    D8 -->|"Dejar que Deckard decida"| F9(["Lejos de ella"])
-    D8 -->|"Cumplir la orden de Joshi"| F10(["Constante"])
-    D8 -->|"Entregarla a Wallace"| F11(["El ángel"])
-    D8 -->|"No alcanza ninguna otra"| F12(["Fuera del mundo"])
+    C7 --> M1{"1 · Deckard se hunde y Luv escapa"}
+    M1 -->|"Ir primero por Luv"| F7(["El caballo de madera"])
+    M1 -->|"Cumplir lo que prometió"| F6(["La orden de Freysa"])
+    M1 -->|"Quedarse mirando el agua"| F12(["Fuera del mundo"])
+    M1 -->|"Sacar a Deckard"| M2{"2 · ¿Adónde lo llevas?"}
+    M2 -->|"Llamar a Joshi"| F2(["Louis"])
+    M2 -->|"Hacerlo público"| F4(["El milagro"])
+    M2 -->|"A la cúpula"| M3A{"3 · En la escalinata"}
+    M2 -->|"Con Wallace"| M3B{"3 · En la sala de Wallace"}
+    M3A -->|"Llevarlo a la puerta"| F1(["La nieve"])
+    M3A -->|"Entrar con él"| F3(["La cúpula"])
+    M3A -->|"Dejar que Deckard decida"| F9(["Lejos de ella"])
+    M3A -->|"Cumplir la orden de Joshi"| F10(["Constante"])
+    M3A -->|"No decidir"| F12
+    M3B -->|"Decir que el hijo es él"| F5(["El niño que no fue"])
+    M3B -->|"Decir quién es la hija"| F11(["El ángel"])
+    M3B -->|"Entregarle a Deckard"| F12
 ```
+
+Las opciones que aparecen siempre son «Sacar a Deckard» y «Quedarse mirando el agua» en el primer momento, «A la cúpula» y «Con Wallace» en el segundo, y «No decidir» y «Entregarle a Deckard» en el tercero. Así nadie se queda sin salida, y Fuera del mundo sigue siendo el final por descarte.
 
 La granja es el único final que no sale de la decisión final: se elige al empezar el capítulo, antes de ir al muro.
 

@@ -97,7 +97,7 @@ En la primera propuesta Joi tenía una estadística propia y dos finales. Eso se
 
 ## Capítulos
 
-Son un prólogo y siete capítulos, con unas 335 decisiones en total.
+Son un prólogo y siete capítulos, con 341 decisiones en total.
 
 | Capítulo | Qué pasa | Decisiones |
 |---|---|---|
@@ -108,7 +108,7 @@ Son un prólogo y siete capítulos, con unas 335 decisiones en total.
 | **4. El recuerdo** | Ana Stelline le confirma que el recuerdo es real. L falla la prueba de línea base y Joshi le da 48 horas | 50 |
 | **5. Las Vegas** | L encuentra a Deckard en un hotel abandonado. Es el capítulo de descanso: casi todo es conversación | 30 |
 | **6. El movimiento** | Luv llega y se lleva a Deckard. El movimiento rescata a L y Freysa le dice la verdad: el hijo fue una niña, y no es él | 50 |
-| **7. El muro del mar** | L alcanza el convoy que lleva a Deckard y decide qué hacer | 55 |
+| **7. El muro del mar** | L alcanza el convoy que lleva a Deckard y decide qué hacer | 61 |
 
 ## Tono
 

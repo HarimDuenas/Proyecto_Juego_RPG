@@ -37,7 +37,7 @@ La carpeta [docs/](docs/) trae la documentación de lo que se va a hacer. El pro
 ## Qué ya está decidido
 
 - El juego sigue el caso de la película *Blade Runner 2049*, pero el protagonista es nuestro: L (Louis), que ocupa el lugar de K. El profesor aceptó usar una obra con derechos y cambiarla para tener varios finales.
-- Son 300 decisiones como mínimo en todo el juego, no por partida. Vamos por unas 335.
+- El profesor pide 300 decisiones como mínimo en todo el juego, no por partida. Tiene 341.
 - Se hace con Pygame y todo se maneja por GitHub.
 - Los assets los genera Enrique.
 - El menú lleva Jugar, Cargar partida, Logros y Salir.
