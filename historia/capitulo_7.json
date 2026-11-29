@@ -1,0 +1,320 @@
+{
+  "titulo": "Capítulo 7. El muro del mar",
+  "inicio": "c7_a01",
+  "escenas": [
+    {
+      "id": "c7_a01",
+      "fondo": "departamento_l",
+      "texto": "Cierras la puerta del departamento. La arcade se queda a oscuras, con la pantalla de inicio parpadeando como si esperara a que regresaras.",
+      "si": [
+        {
+          "requiere": { "marcas": ["joi_viaja"] },
+          "ir_a": "c7_a02a"
+        },
+        { "ir_a": "c7_a02b" }
+      ]
+    },
+    {
+      "id": "c7_a02a",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "texto": "Joi va en el emisor portátil, dentro de tu bolsillo. Cuando sales a la lluvia, su voz suena más cerca que nunca.",
+      "ir_a": "c7_a03a"
+    },
+    {
+      "id": "c7_a03a",
+      "fondo": "departamento_l",
+      "personaje": "joi_neutral",
+      "habla": "Joi",
+      "texto": "¿Sabes qué vas a hacer cuando lo encuentres?",
+      "opciones": [
+        {
+          "texto": "Decirle que todavía no lo sabes",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_a04"
+        },
+        {
+          "texto": "Decirle que vas a cumplir con tu trabajo",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c7_a04"
+        },
+        {
+          "texto": "Pedirle que se quede callada un rato",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_a04"
+        }
+      ]
+    },
+    {
+      "id": "c7_a02b",
+      "fondo": "departamento_l",
+      "texto": "Joi se quedó en casa. En el estacionamiento solo se oye la lluvia sobre el techo de los vehículos.",
+      "ir_a": "c7_a03b"
+    },
+    {
+      "id": "c7_a03b",
+      "fondo": "departamento_l",
+      "texto": "Por costumbre buscas el emisor en el bolsillo. No está: lo dejaste en la mesa, junto a los cartuchos.",
+      "opciones": [
+        {
+          "texto": "Subir y despedirte desde la puerta",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_a04"
+        },
+        {
+          "texto": "Seguir de largo",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c7_a04"
+        },
+        {
+          "texto": "Prender la consola portátil un minuto",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_a04"
+        }
+      ]
+    },
+    {
+      "id": "c7_a04",
+      "fondo": "calle_anuncios",
+      "texto": "El vehículo despega entre los edificios. Abajo, la avenida brilla con anuncios del tamaño de una torre.",
+      "ir_a": "c7_a05"
+    },
+    {
+      "id": "c7_a05",
+      "fondo": "calle_anuncios",
+      "texto": "Un anuncio de Joi te sigue por la avenida. Es la misma cara, pero gigante, y le dice a todos lo mismo que te dice a ti.",
+      "opciones": [
+        {
+          "texto": "Mirarla hasta que se apague",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_a06"
+        },
+        {
+          "texto": "Mirar al frente",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c7_a06"
+        },
+        {
+          "texto": "Subir de altura para perderla de vista",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c7_a06"
+        }
+      ]
+    },
+    {
+      "id": "c7_a06",
+      "fondo": "calle_anuncios",
+      "texto": "La radio de la policía cruje. Alguien lee tu número de serie entre otros, sin prisa, como un pendiente más.",
+      "opciones": [
+        {
+          "texto": "Escuchar el canal completo",
+          "efectos": { "pistas": 2 },
+          "ir_a": "c7_a07"
+        },
+        {
+          "texto": "Apagar la radio",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_a07"
+        },
+        {
+          "texto": "Contestar con tu número",
+          "efectos": { "lealtad": 2, "humanidad": -2, "rastro": 2 },
+          "ir_a": "c7_a07"
+        }
+      ]
+    },
+    {
+      "id": "c7_a07",
+      "fondo": "calle_anuncios",
+      "texto": "Por el canal dicen que el convoy de Wallace salió de la torre hace veinte minutos, rumbo a la costa.",
+      "ir_a": "c7_a08"
+    },
+    {
+      "id": "c7_a08",
+      "fondo": "calle_anuncios",
+      "texto": "Tienes la ruta de la costa en el tablero. Si vuelas directo, llegas antes que el convoy, pero a la vista de todos.",
+      "opciones": [
+        {
+          "texto": "Volar directo",
+          "efectos": { "rastro": 2 },
+          "ir_a": "c7_a09"
+        },
+        {
+          "texto": "Ir por las calles bajas, donde nadie mira",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_a09"
+        },
+        {
+          "texto": "Revisar el mapa antes de decidir",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_a09"
+        }
+      ]
+    },
+    {
+      "id": "c7_a09",
+      "fondo": "calle_anuncios",
+      "texto": "Una luz se enciende en el tablero. Es el canal de Joshi.",
+      "si": [
+        {
+          "requiere": { "marcas": ["joshi_viva"] },
+          "ir_a": "c7_a10a"
+        },
+        { "ir_a": "c7_a10b" }
+      ]
+    },
+    {
+      "id": "c7_a10a",
+      "fondo": "calle_anuncios",
+      "personaje": "joshi_neutral",
+      "habla": "Joshi",
+      "texto": "Sé adónde vas y no te voy a detener. Pero si sales vivo de esto, me llamas a mí primero.",
+      "opciones": [
+        {
+          "texto": "Prometérselo",
+          "efectos": { "lealtad": 2, "humanidad": -2 },
+          "ir_a": "c7_a11"
+        },
+        {
+          "texto": "Decirle que no le prometes nada",
+          "efectos": { "humanidad": 2, "lealtad": -2 },
+          "ir_a": "c7_a11"
+        },
+        {
+          "texto": "Cortar la llamada",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_a11"
+        }
+      ]
+    },
+    {
+      "id": "c7_a10b",
+      "fondo": "calle_anuncios",
+      "texto": "Es una señal vieja que se quedó en la memoria del tablero. Nadie habla del otro lado. Joshi ya no va a llamar.",
+      "opciones": [
+        {
+          "texto": "Borrar el canal",
+          "efectos": { "desviacion": 1 },
+          "ir_a": "c7_a11"
+        },
+        {
+          "texto": "Dejarlo donde está",
+          "efectos": { "humanidad": 1, "lealtad": -1 },
+          "ir_a": "c7_a11"
+        },
+        {
+          "texto": "No pensar en eso ahora",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c7_a11"
+        }
+      ]
+    },
+    {
+      "id": "c7_a11",
+      "fondo": "calle_anuncios",
+      "texto": "Pasas el último anuncio. Más allá, la ciudad se acaba de golpe y empieza la oscuridad del agua.",
+      "ir_a": "c7_a12"
+    },
+    {
+      "id": "c7_a12",
+      "fondo": "calle_anuncios",
+      "texto": "Abajo, la autopista se parte en dos. Al sur está el muro del mar. Al norte, la carretera que sale de la ciudad y no regresa.",
+      "opciones": [
+        {
+          "texto": "Tomar el camino al muro",
+          "ir_a": "c7_b01"
+        },
+        {
+          "texto": "Bajar un momento antes de seguir al muro",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c7_a13"
+        },
+        {
+          "texto": "Tomar la carretera del norte y no volver",
+          "requiere": { "marcas": ["profugo", "contra_freysa"], "min": { "desviacion": 80 } },
+          "ir_a": "c7_g01"
+        }
+      ]
+    },
+    {
+      "id": "c7_a13",
+      "fondo": "calle_anuncios",
+      "texto": "Te quedas en el borde de la autopista. El agua del muro se oye desde aquí, aunque todavía no se ve.",
+      "ir_a": "c7_b01"
+    },
+    {
+      "id": "c7_g01",
+      "fondo": "calle_anuncios",
+      "texto": "El vehículo deja atrás el último anuncio. Nadie sigue a los que se van de la ciudad; buscan a los que llegan.",
+      "ir_a": "c7_g02"
+    },
+    {
+      "id": "c7_g02",
+      "fondo": "calle_anuncios",
+      "texto": "En el tablero sigue encendido el localizador de la policía. Mientras esté prendido, te encuentran cuando quieran.",
+      "opciones": [
+        {
+          "texto": "Arrancarlo y tirarlo por la ventana",
+          "efectos": { "desviacion": 2 },
+          "ir_a": "c7_g03"
+        },
+        {
+          "texto": "Dejarlo encendido",
+          "efectos": { "lealtad": 1, "humanidad": -1 },
+          "ir_a": "c7_g03"
+        },
+        {
+          "texto": "Apagarlo con cuidado y guardarlo",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_g03"
+        }
+      ]
+    },
+    {
+      "id": "c7_g03",
+      "fondo": "granja_exterior",
+      "texto": "Tres días después encuentras una granja abandonada entre invernaderos rotos. La tierra está gris, pero es tierra.",
+      "ir_a": "c7_g04"
+    },
+    {
+      "id": "c7_g04",
+      "fondo": "granja_exterior",
+      "texto": "Hay un cobertizo con herramientas oxidadas y una olla sobre una estufa que ya no prende.",
+      "opciones": [
+        {
+          "texto": "Arreglar el techo del invernadero",
+          "efectos": { "humanidad": 1 },
+          "ir_a": "c7_g05"
+        },
+        {
+          "texto": "Buscar si alguien vive cerca",
+          "efectos": { "pistas": 1 },
+          "ir_a": "c7_g05"
+        },
+        {
+          "texto": "Sentarte en la entrada a ver el campo",
+          "efectos": { "desviacion": -1 },
+          "ir_a": "c7_g05"
+        }
+      ]
+    },
+    {
+      "id": "c7_g05",
+      "fondo": "granja_exterior",
+      "texto": "Siembras ajo, porque es lo único que sabes que crece aquí. Te lo dijo un hombre al que retiraste.",
+      "ir_a": "c7_g06"
+    },
+    {
+      "id": "c7_g06",
+      "fondo": "granja_exterior",
+      "texto": "Nadie viene a buscarte. En las noches juegas con la consola hasta que se acaba la batería. Una mañana aparece una flor junto a la puerta, y la dejas donde está.",
+      "final": "la_granja"
+    },
+    {
+      "id": "c7_b01",
+      "fondo": "muro_del_mar",
+      "texto": "Continuará.",
+      "final": "fuera_del_mundo"
+    }
+  ]
+}
