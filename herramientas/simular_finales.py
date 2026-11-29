@@ -56,7 +56,28 @@ FINALES = {
 }
 
 
-def jugar(historia, final=None):
+def finales_alcanzables(historia):
+    """Por cada escena, los finales a los que se puede llegar desde ahí."""
+    alcanza = {id_escena: ({escena.final} if escena.final else set())
+               for id_escena, escena in historia.escenas.items()}
+    siguientes = {
+        id_escena: [historia.resolver(destino) for destino in
+                    [o.ir_a for o in escena.opciones] + [s.ir_a for s in escena.saltos] + [escena.ir_a]
+                    if destino]
+        for id_escena, escena in historia.escenas.items()
+    }
+    cambio = True
+    while cambio:   # hay caminos que regresan, así que se repite hasta que nada cambie
+        cambio = False
+        for id_escena, destinos in siguientes.items():
+            antes = len(alcanza[id_escena])
+            for destino in destinos:
+                alcanza[id_escena] |= alcanza.get(destino, set())
+            cambio |= len(alcanza[id_escena]) != antes
+    return alcanza
+
+
+def jugar(historia, final=None, alcanza=None):
     """Juega hasta un final o hasta el primer capítulo que falte."""
     estado = EstadoPartida(historia)
     _, pesos, marcas = FINALES[final] if final else (None, {}, set())
@@ -69,9 +90,12 @@ def jugar(historia, final=None):
         else:
             def puntos(opcion):
                 valor = sum(pesos.get(nombre, 0) * cambio for nombre, cambio in opcion.efectos.items())
-                destino = historia.escenas.get(historia.resolver(opcion.ir_a))
-                if opcion.marca in marcas or (destino and destino.final == final):
+                if opcion.marca in marcas:
                     valor += 100
+                # Desde ahí ya no se llega a ese final: no se elige.
+                destino = historia.resolver(opcion.ir_a)
+                if alcanza and destino in alcanza and final not in alcanza[destino]:
+                    valor -= 1000
                 return valor + random.random()   # para desempatar al azar
             estado.elegir(max(opciones, key=puntos))
     return estado
@@ -84,6 +108,7 @@ def cumple(final, estado):
 if __name__ == "__main__":
     random.seed(7)
     historia = cargar_historia()
+    alcanza = finales_alcanzables(historia)
     al_azar = [jugar(historia) for _ in range(PARTIDAS_AL_AZAR)]
 
     hasta = Counter(p.capitulo_pendiente or "un final" for p in al_azar)
@@ -99,7 +124,7 @@ if __name__ == "__main__":
     imposibles = []
     for final in FINALES:
         azar = 100 * sum(cumple(final, p) for p in al_azar) / PARTIDAS_AL_AZAR
-        buscando = [jugar(historia, final) for _ in range(PARTIDAS_BUSCANDO)]
+        buscando = [jugar(historia, final, alcanza) for _ in range(PARTIDAS_BUSCANDO)]
         lo_cumplen = 100 * sum(cumple(final, p) for p in buscando) / PARTIDAS_BUSCANDO
         # Ya con el capítulo 7 escrito, también se cuenta si de verdad terminó ahí.
         llegan = [p for p in buscando if p.terminado]
