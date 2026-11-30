@@ -4,6 +4,7 @@ Si hay que cambiar el tamaño de la ventana o mover una carpeta, se cambia aquí
 y en ningún otro lado.
 """
 
+import sys
 from pathlib import Path
 
 # Ventana. Todos los assets se piden a este tamaño (ver docs/05-assets.md).
@@ -11,11 +12,11 @@ ANCHO = 1280
 ALTO = 720
 FPS = 60
 
-# El título definitivo está por confirmar (ver docs/01-historia.md).
-TITULO = "Blade Runner 2049 · RPG"
+# El nombre del juego (ver docs/01-historia.md).
+TITULO = "Baseline"
 # Cómo se reparte el título en la pantalla de inicio.
-TITULO_ARRIBA = "Blade Runner"
-TITULO_GRANDE = "2049"
+TITULO_ARRIBA = "Expediente LS4-7.2"
+TITULO_GRANDE = "BASELINE"
 SUBTITULO = "Un juego de decisiones"
 SUBTITULO_CINEMATICA = "Que comience..."
 
@@ -24,7 +25,12 @@ SUBTITULO_CINEMATICA = "Que comience..."
 RAIZ = Path(__file__).resolve().parent.parent
 CARPETA_HISTORIA = RAIZ / "historia"
 CARPETA_ASSETS = RAIZ / "assets"
-CARPETA_GUARDADO = RAIZ / "guardado"
+# En el .exe, RAIZ es una carpeta temporal que se borra al cerrar el juego, así
+# que las partidas y los logros se guardan junto al .exe.
+if getattr(sys, "frozen", False):
+    CARPETA_GUARDADO = Path(sys.executable).resolve().parent / "guardado"
+else:
+    CARPETA_GUARDADO = RAIZ / "guardado"
 
 # Estadísticas de la partida y el valor con el que empiezan. Todas van de
 # ESTADISTICA_MIN a ESTADISTICA_MAX (ver docs/02-arbol-de-decisiones.md).

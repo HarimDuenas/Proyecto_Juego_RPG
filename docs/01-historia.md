@@ -120,4 +120,4 @@ Los finales tienen que estar bien hechos y ser originales. Cada uno cierra la hi
 
 ## Título
 
-**Por confirmar.** El juego todavía se llama «El Retiro Fantasma» por la propuesta anterior, que ya no aplica. Propuesta: «Línea base», por la prueba que le hacen a L para saber si sigue obedeciendo.
+**Baseline**, por la prueba de línea base que le hacen a L para saber si sigue obedeciendo. Es la misma que mide la estadística `desviacion`. En la portada va «Expediente LS4-7.2» arriba y «Baseline» en grande.
