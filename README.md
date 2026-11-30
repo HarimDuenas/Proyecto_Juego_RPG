@@ -7,7 +7,7 @@ El jugador es L, un blade runner replicante creado para este juego, y vive el ca
 
 ## Estado
 
-Ya funcionan el menú, las 3 ranuras de guardado, la pausa, los logros y el prólogo, con recuadros grises donde todavía faltan imágenes. Faltan la cinemática, la pantalla de Logros, los capítulos 1 a 7 y los finales.
+Ya funcionan el menú, las 3 ranuras de guardado, la pausa, los logros, la pantalla de Logros, la cinemática inicial, el prólogo, los capítulos 1 a 7 y los 12 finales. Donde todavía falta un fondo o un retrato, el juego dibuja un recuadro gris.
 
 Para instalar lo necesario y abrir el juego:
 

@@ -79,9 +79,9 @@ Seis imágenes. Lo que dice cada personaje está en `historia/cinematica.json`.
 
 ## Finales · `assets/finales/` · 1280 × 720
 
-Una imagen por final, más la de bloqueado:
+Una imagen por final:
 
-`final_01_la_nieve`, `final_02_louis`, `final_03_la_cupula`, `final_04_el_milagro`, `final_05_el_nino_que_no_fue`, `final_06_la_orden_de_freysa`, `final_07_el_caballo_de_madera`, `final_08_la_granja`, `final_09_lejos_de_ella`, `final_10_constante`, `final_11_el_angel`, `final_12_fuera_del_mundo` y `final_bloqueado`.
+`final_01_la_nieve`, `final_02_louis`, `final_03_la_cupula`, `final_04_el_milagro`, `final_05_el_nino_que_no_fue`, `final_06_la_orden_de_freysa`, `final_07_el_caballo_de_madera`, `final_08_la_granja`, `final_09_lejos_de_ella`, `final_10_constante`, `final_11_el_angel` y `final_12_fuera_del_mundo`.
 
 La misma imagen se usa en la pantalla del final y, reducida, en la tarjeta de la pantalla de finales.
 
@@ -106,8 +106,8 @@ No está pedido. Si hay tiempo: música para el menú, lluvia de ambiente y un s
 | Fondos | 20 |
 | Personajes | 15 |
 | Cinemática | 6 |
-| Finales | 13 |
+| Finales | 12 |
 | Interfaz | 10 |
-| **Total** | **64** |
+| **Total** | **63** |
 
 Para el prólogo jugable solo hacen falta `granja_exterior`, `granja_interior`, `arbol_seco`, `sapper_neutral` y la interfaz. Lo demás puede ir llegando por capítulo.
