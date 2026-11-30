@@ -2,7 +2,7 @@
 
 import pygame
 
-from juego import ajustes, config, guardado, logros, progreso, recursos
+from juego import ajustes, audio, config, guardado, logros, progreso, recursos
 from juego.estado import EstadoPartida
 from juego.guardado import ErrorDeGuardado
 from juego.historia import ErrorDeHistoria, cargar_historia
@@ -39,6 +39,7 @@ class Aplicacion:
         self.ajustes = ajustes.leer()
         self.pantalla_completa = self.ajustes["pantalla_completa"]
         self.ventana = self._abrir_ventana()
+        audio.iniciar()
         self.reloj = pygame.time.Clock()
         self.corriendo = True
 

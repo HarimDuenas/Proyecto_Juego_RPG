@@ -8,7 +8,7 @@ con clic o solo.
 
 import pygame
 
-from juego import config, recursos
+from juego import audio, config, recursos
 from juego.ui import efectos
 from juego.ui.opciones import TECLAS_ACEPTAR
 from juego.ui.texto import partir_en_lineas
@@ -31,6 +31,7 @@ class FichaLogro:
         # Morado neón, como los anuncios de la ciudad.
         self.color = COLOR_AVISO
         self._tarjeta = self._armar_tarjeta(logro, numero, total)
+        audio.tocar("logro")
         self._fuente_pie = recursos.fuente_titulo(14)
 
     # --- Lo que se dibuja una sola vez ------------------------------------

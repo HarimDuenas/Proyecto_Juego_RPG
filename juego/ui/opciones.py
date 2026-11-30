@@ -11,7 +11,7 @@ que nadie le llame actualizar().
 
 import pygame
 
-from juego import config, recursos
+from juego import audio, config, recursos
 from juego.ui import efectos
 from juego.ui.texto import partir_en_lineas
 
@@ -101,6 +101,15 @@ class ListaOpciones:
         """Devuelve el número de la opción elegida (desde 0) o None."""
         if not self.visible:
             return None
+        antes = self.seleccion
+        elegida = self._leer_evento(evento)
+        if elegida is not None:
+            audio.tocar("elegir")
+        elif self.seleccion != antes:
+            audio.tocar("clic")
+        return elegida
+
+    def _leer_evento(self, evento):
 
         if evento.type == pygame.MOUSEMOTION:
             sobre = self._boton_en(evento.pos)
