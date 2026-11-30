@@ -1,26 +1,25 @@
-"""La ficha que sale al centro de la pantalla cuando se desbloquea un logro.
+"""El aviso que sale cuando se desbloquea un logro.
 
-Parece una ficha de expediente de la policía: encabezado, número de registro,
-el nombre del logro y un sello de «DESBLOQUEADO» que cae encima. Mientras
-está en pantalla el juego se detiene. Se cierra con Enter, con clic o sola.
+Es un panel oscuro con las esquinas cortadas, como el resto de la interfaz:
+una insignia, el nombre del logro, su frase y cuántos lleva el jugador. Los
+finales van en ámbar y los demás logros en cian, igual que en la pantalla de
+Logros. Mientras está en pantalla el juego se detiene. Se cierra con Enter,
+con clic o solo.
 """
 
 import pygame
 
 from juego import config, recursos
+from juego.ui import efectos
 from juego.ui.opciones import TECLAS_ACEPTAR
 from juego.ui.texto import partir_en_lineas
 
 DURACION = 4.0        # segundos que dura si el jugador no la cierra
 ESPERA = 0.6          # segundos antes de poder cerrarla, para no cerrarla sin verla
-ENTRADA = 0.25        # lo que tarda en aparecer
-MOMENTO_SELLO = 0.45  # cuándo cae el sello
+ENTRADA = 0.35        # lo que tarda en aparecer
 
-TAMANO = (640, 330)
-COLOR_PAPEL = (228, 224, 212)
-COLOR_TINTA = (34, 44, 52)
-COLOR_TINTA_SUAVE = (104, 112, 116)
-COLOR_SELLO = (196, 84, 40)
+TAMANO = (620, 230)
+MARGEN = 32
 
 
 class FichaLogro:
@@ -29,45 +28,46 @@ class FichaLogro:
         self.logro = logro
         self.tiempo = 0.0
         self.cerrada = False
+        self.color = config.AMBAR if logro.es_de_final else config.COLOR_ACENTO
         self._tarjeta = self._armar_tarjeta(logro, numero, total)
-        self._sello = self._armar_sello()
-        self._fuente_pie = recursos.fuente(18)
+        self._fuente_pie = recursos.fuente_titulo(14)
 
     # --- Lo que se dibuja una sola vez ------------------------------------
 
     def _armar_tarjeta(self, logro, numero, total):
         ancho, alto = TAMANO
         tarjeta = pygame.Surface(TAMANO, pygame.SRCALPHA)
-        tarjeta.fill(COLOR_PAPEL)
+        efectos.panel(tarjeta, (0, 0, ancho, alto), (20, 34, 42), 245, self.color, 2, corte=18)
+        pygame.draw.rect(tarjeta, self.color, (0, 0, ancho - 18, 4))
 
-        # Encabezado oscuro, como el membrete de un formato oficial.
-        pygame.draw.rect(tarjeta, COLOR_TINTA, (0, 0, ancho, 46))
-        chica = recursos.fuente(17, negrita=True)
-        tarjeta.blit(chica.render("POLICÍA DE LOS ÁNGELES  ·  LS4-7.2", True, COLOR_PAPEL), (24, 13))
-        registro = chica.render(f"REGISTRO {numero:02d} / {total:02d}", True, config.COLOR_ACENTO)
-        tarjeta.blit(registro, registro.get_rect(topright=(ancho - 24, 13)))
+        # Insignia: un rombo con otro dentro.
+        cx, cy = MARGEN + 22, 62
+        pygame.draw.polygon(tarjeta, self.color, [(cx, cy - 22), (cx + 22, cy), (cx, cy + 22), (cx - 22, cy)])
+        pygame.draw.polygon(tarjeta, (20, 34, 42), [(cx, cy - 12), (cx + 12, cy), (cx, cy + 12), (cx - 12, cy)])
+        pygame.draw.polygon(tarjeta, self.color, [(cx, cy - 6), (cx + 6, cy), (cx, cy + 6), (cx - 6, cy)])
 
-        etiqueta = recursos.fuente(17).render("LOGRO DESBLOQUEADO", True, COLOR_TINTA_SUAVE)
-        tarjeta.blit(etiqueta, (32, 72))
-        nombre = recursos.fuente(40, negrita=True).render(logro.nombre, True, COLOR_TINTA)
-        tarjeta.blit(nombre, (32, 98))
-        pygame.draw.line(tarjeta, COLOR_TINTA_SUAVE, (32, 158), (ancho - 32, 158))
+        x = MARGEN + 62
+        tipo = "FINAL DESBLOQUEADO" if logro.es_de_final else "LOGRO DESBLOQUEADO"
+        etiqueta = efectos.texto_espaciado(tipo, recursos.fuente_titulo(14), self.color, 4)
+        tarjeta.blit(etiqueta, (x, 30))
+        nombre = recursos.fuente_titulo(36).render(logro.nombre, True, config.COLOR_TEXTO)
+        tarjeta.blit(nombre, (x, 50))
 
-        fuente = recursos.fuente(21)
-        y = 174
-        for renglon in partir_en_lineas(logro.descripcion, fuente, ancho - 64)[:3]:
-            tarjeta.blit(fuente.render(renglon, True, COLOR_TINTA), (32, y))
-            y += 28
+        fuente = recursos.fuente(19)
+        y = 112
+        for renglon in partir_en_lineas(logro.descripcion, fuente, ancho - 2 * MARGEN)[:2]:
+            tarjeta.blit(fuente.render(renglon, True, config.COLOR_TEXTO_SUAVE), (MARGEN, y))
+            y += 26
 
-        pygame.draw.rect(tarjeta, COLOR_TINTA, tarjeta.get_rect(), width=2)
+        # Cuántos lleva, con una barrita de cuadritos como la de Logros.
+        cuenta = recursos.fuente_titulo(15).render(f"{numero} / {total}", True, config.COLOR_TEXTO_SUAVE)
+        tarjeta.blit(cuenta, (MARGEN, alto - 36))
+        x0 = MARGEN + cuenta.get_width() + 14
+        paso = min(14, (ancho - x0 - MARGEN) // max(1, total))
+        for indice in range(total):
+            color = self.color if indice < numero else config.COLOR_LINEA
+            pygame.draw.rect(tarjeta, color, (x0 + indice * paso, alto - 31, paso - 4, 8))
         return tarjeta
-
-    def _armar_sello(self):
-        texto = recursos.fuente(30, negrita=True).render("DESBLOQUEADO", True, COLOR_SELLO)
-        sello = pygame.Surface((texto.get_width() + 36, texto.get_height() + 20), pygame.SRCALPHA)
-        pygame.draw.rect(sello, COLOR_SELLO, sello.get_rect(), width=4, border_radius=6)
-        sello.blit(texto, texto.get_rect(center=sello.get_rect().center))
-        return sello
 
     # --- Teclado, ratón y tiempo ------------------------------------------
 
@@ -85,24 +85,18 @@ class FichaLogro:
             self.cerrada = True
 
     def dibujar(self, superficie):
-        avance = min(1.0, self.tiempo / ENTRADA)
+        avance = efectos.suavizar(self.tiempo / ENTRADA)
 
         velo = pygame.Surface((config.ANCHO, config.ALTO), pygame.SRCALPHA)
         velo.fill((*config.COLOR_FONDO, int(170 * avance)))
         superficie.blit(velo, (0, 0))
 
-        # La tarjeta baja un poco mientras aparece.
-        centro = (config.ANCHO // 2, config.ALTO // 2 - 20 - int(30 * (1 - avance)))
-        self._tarjeta.set_alpha(int(255 * avance))
+        # Entra subiendo un poco mientras aparece.
+        centro = (config.ANCHO // 2, config.ALTO // 2 - 20 + int(24 * (1 - avance)))
         rect = self._tarjeta.get_rect(center=centro)
+        self._tarjeta.set_alpha(int(255 * avance))
         superficie.blit(self._tarjeta, rect)
 
-        if self.tiempo >= MOMENTO_SELLO:
-            # El sello llega grande y se encoge, como si cayera sobre el papel.
-            caida = min(1.0, (self.tiempo - MOMENTO_SELLO) / 0.15)
-            sello = pygame.transform.rotozoom(self._sello, 9, 1.7 - 0.7 * caida)
-            superficie.blit(sello, sello.get_rect(center=(rect.right - 150, rect.bottom - 46)))
-
         if self.tiempo >= ESPERA:
-            pie = self._fuente_pie.render("Enter para continuar", True, config.COLOR_TEXTO_SUAVE)
-            superficie.blit(pie, pie.get_rect(center=(config.ANCHO // 2, rect.bottom + 34)))
+            pie = efectos.texto_espaciado("ENTER PARA CONTINUAR", self._fuente_pie, config.COLOR_TEXTO_SUAVE, 3)
+            superficie.blit(pie, pie.get_rect(center=(config.ANCHO // 2, rect.bottom + 30)))

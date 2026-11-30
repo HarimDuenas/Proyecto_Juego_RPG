@@ -10,8 +10,6 @@ historia/logros.json y el texto es el de la escena final. Si todavía no hay
 imagen, recursos.imagen() devuelve un recuadro gris y el juego no se cae.
 """
 
-import math
-
 import pygame
 
 from juego import config, recursos
@@ -24,7 +22,6 @@ ALTO_BANDA = 300       # la franja de abajo, donde va el nombre y el texto
 MARGEN = 72            # a los lados de la franja
 COLOR_VELO = (8, 15, 20)
 COLOR_FINAL = config.AMBAR   # el mismo de los finales en la pantalla de Logros
-TAMANO_IMAGEN = (1344, 756)  # un poco más grande que la ventana, para que flote
 
 
 class PantallaFinal:
@@ -82,9 +79,9 @@ class PantallaFinal:
 
     def dibujar(self, superficie):
         superficie.fill(config.COLOR_FONDO)
-        # La imagen flota despacio y el texto aparece después, con un fundido.
-        imagen = recursos.imagen("finales", self.nombre_imagen, TAMANO_IMAGEN)
-        superficie.blit(imagen, (-32 + 24 * math.sin(self.tiempo * 0.1), -36))
+        # El texto aparece después de la imagen, con un fundido.
+        imagen = recursos.imagen("finales", self.nombre_imagen, (config.ANCHO, config.ALTO))
+        superficie.blit(imagen, (0, 0))
 
         velo = pygame.Surface((config.ANCHO, config.ALTO), pygame.SRCALPHA)
         velo.fill((*COLOR_VELO, 70))

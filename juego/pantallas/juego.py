@@ -4,7 +4,6 @@ Esta pantalla solo dibuja y lee el teclado y el ratón. Qué escena toca, qué
 opciones aparecen y cómo cambian las estadísticas lo decide EstadoPartida.
 """
 
-import math
 
 import pygame
 
@@ -19,8 +18,6 @@ from juego.ui.opciones import TECLAS_ACEPTAR, ListaOpciones
 # tamaño, centrados y pegados al borde de abajo.
 TAMANO_PERSONAJE = (420, 630)
 
-# El fondo se pide un poco más grande que la ventana para que flote despacio.
-TAMANO_FONDO = (1344, 756)
 FUNDIDO_FONDO = 0.6       # segundos que tarda un lugar en dar paso al siguiente
 ENTRADA_PERSONAJE = 0.45  # segundos que tarda un retrato en aparecer
 
@@ -169,17 +166,15 @@ class PantallaJuego:
         self.opciones.dibujar(superficie)
 
     def _dibujar_fondo(self, superficie, nombre):
-        """El lugar de la escena, flotando despacio; si acaba de cambiar, se funde con el anterior."""
+        """El lugar de la escena; si acaba de cambiar, se funde con el anterior."""
         if not nombre:
             return
-        x = -32 + 24 * math.sin(self.tiempo * 0.07)
-        y = -18 + 12 * math.sin(self.tiempo * 0.05)
         avance = efectos.suavizar((self.tiempo - self._cambio_fondo) / FUNDIDO_FONDO)
         if self._fondo_anterior and avance < 1:
-            superficie.blit(recursos.imagen("fondos", self._fondo_anterior, TAMANO_FONDO), (x, y))
-        fondo = recursos.imagen("fondos", nombre, TAMANO_FONDO)
+            superficie.blit(recursos.imagen("fondos", self._fondo_anterior, (config.ANCHO, config.ALTO)), (0, 0))
+        fondo = recursos.imagen("fondos", nombre, (config.ANCHO, config.ALTO))
         fondo.set_alpha(round(255 * avance) if self._fondo_anterior else None)
-        superficie.blit(fondo, (x, y))
+        superficie.blit(fondo, (0, 0))
         fondo.set_alpha(None)
 
     def _dibujar_cierre(self, superficie):
