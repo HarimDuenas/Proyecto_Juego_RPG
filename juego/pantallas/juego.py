@@ -4,9 +4,12 @@ Esta pantalla solo dibuja y lee el teclado y el ratón. Qué escena toca, qué
 opciones aparecen y cómo cambian las estadísticas lo decide EstadoPartida.
 """
 
+import math
+
 import pygame
 
 from juego import config, recursos
+from juego.ui import efectos
 from juego.ui.barra_estadisticas import ALTO as ALTO_BARRA
 from juego.ui.barra_estadisticas import BarraEstadisticas
 from juego.ui.caja_texto import CajaTexto
@@ -16,6 +19,11 @@ from juego.ui.opciones import TECLAS_ACEPTAR, ListaOpciones
 # tamaño, centrados y pegados al borde de abajo.
 TAMANO_PERSONAJE = (420, 630)
 
+# El fondo se pide un poco más grande que la ventana para que flote despacio.
+TAMANO_FONDO = (1344, 756)
+FUNDIDO_FONDO = 0.6       # segundos que tarda un lugar en dar paso al siguiente
+ENTRADA_PERSONAJE = 0.45  # segundos que tarda un retrato en aparecer
+
 
 class PantallaJuego:
     def __init__(self, app, estado):
@@ -24,9 +32,10 @@ class PantallaJuego:
         self.estado = estado
         self.caja = CajaTexto()
         self.barra = BarraEstadisticas()
-        # Los botones se centran entre la barra de arriba y la caja de texto.
+        # Los botones van entre la barra y la caja de texto, pegados abajo
+        # para no tapar la cara del personaje.
         self.opciones = ListaOpciones(
-            (0, ALTO_BARRA, config.ANCHO, self.caja.tope - ALTO_BARRA)
+            (0, ALTO_BARRA, config.ANCHO, self.caja.tope - ALTO_BARRA), abajo=True
         )
         self.fuente_cierre = recursos.fuente(48, negrita=True)
         self.fuente_chica = recursos.fuente(22)
@@ -34,6 +43,12 @@ class PantallaJuego:
         self.cierre = None        # título del letrero de cierre, o None si se sigue jugando
         self._disponibles = []
         self._capitulo = estado.capitulo_actual
+        self.tiempo = 0.0
+        self._fondo = None              # el lugar que se ve ahora
+        self._fondo_anterior = None     # el que se está desvaneciendo
+        self._cambio_fondo = -FUNDIDO_FONDO
+        self._personaje = None
+        self._cambio_personaje = 0.0
         self._entrar_a_escena()
 
     def _entrar_a_escena(self):
@@ -53,6 +68,15 @@ class PantallaJuego:
             self._capitulo = escena.capitulo
             self.app.guardar_partida(self.estado)
         self.caja.mostrar(escena.texto, escena.habla)
+
+        if escena.fondo != self._fondo:
+            # Al estrenar la pantalla no hay nada de dónde fundir.
+            self._fondo_anterior = self._fondo if self._fondo else None
+            self._fondo = escena.fondo
+            self._cambio_fondo = self.tiempo
+        if escena.personaje != self._personaje:
+            self._personaje = escena.personaje
+            self._cambio_personaje = self.tiempo
 
     # --- Teclado y ratón -------------------------------------------------
 
@@ -101,6 +125,7 @@ class PantallaJuego:
     # --- Cada cuadro -----------------------------------------------------
 
     def actualizar(self, dt):
+        self.tiempo += dt
         if self.cierre:
             return
         estaba_completa = self.caja.completa
@@ -127,20 +152,35 @@ class PantallaJuego:
         # Primero se borra el cuadro anterior; si no, se trasluce detrás de las
         # imágenes que tienen transparencia.
         superficie.fill(config.COLOR_FONDO)
-        if escena.fondo:
-            fondo = recursos.imagen("fondos", escena.fondo, (config.ANCHO, config.ALTO))
-            superficie.blit(fondo, (0, 0))
+        self._dibujar_fondo(superficie, escena.fondo)
 
         # Si el retrato todavía no existe no se dibuja nada, para no tapar la escena.
         if escena.personaje and recursos.existe("personajes", escena.personaje):
             personaje = recursos.imagen("personajes", escena.personaje, TAMANO_PERSONAJE)
-            superficie.blit(
-                personaje, personaje.get_rect(midbottom=(config.ANCHO // 2, config.ALTO))
-            )
+            # Entra subiendo un poco mientras aparece.
+            avance = efectos.suavizar((self.tiempo - self._cambio_personaje) / ENTRADA_PERSONAJE)
+            lugar = personaje.get_rect(midbottom=(config.ANCHO // 2, config.ALTO + round(24 * (1 - avance))))
+            personaje.set_alpha(round(255 * avance))
+            superficie.blit(personaje, lugar)
+            personaje.set_alpha(None)
 
         self.barra.dibujar(superficie, self.estado.estadisticas)
         self.caja.dibujar(superficie, flecha=not self.opciones.visible)
         self.opciones.dibujar(superficie)
+
+    def _dibujar_fondo(self, superficie, nombre):
+        """El lugar de la escena, flotando despacio; si acaba de cambiar, se funde con el anterior."""
+        if not nombre:
+            return
+        x = -32 + 24 * math.sin(self.tiempo * 0.07)
+        y = -18 + 12 * math.sin(self.tiempo * 0.05)
+        avance = efectos.suavizar((self.tiempo - self._cambio_fondo) / FUNDIDO_FONDO)
+        if self._fondo_anterior and avance < 1:
+            superficie.blit(recursos.imagen("fondos", self._fondo_anterior, TAMANO_FONDO), (x, y))
+        fondo = recursos.imagen("fondos", nombre, TAMANO_FONDO)
+        fondo.set_alpha(round(255 * avance) if self._fondo_anterior else None)
+        superficie.blit(fondo, (x, y))
+        fondo.set_alpha(None)
 
     def _dibujar_cierre(self, superficie):
         """El letrero de 'Continuará' cuando el capítulo siguiente no está escrito."""

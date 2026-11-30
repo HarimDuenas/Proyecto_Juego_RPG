@@ -4,9 +4,12 @@ El nombre de quien habla va en una pestaña encima de la caja, para que no le
 quite renglones al texto. Si la escena es narración, la pestaña no sale.
 """
 
+import math
+
 import pygame
 
 from juego import config, recursos
+from juego.ui import efectos
 from juego.ui.texto import partir_en_lineas
 
 LETRAS_POR_SEGUNDO = 55
@@ -32,10 +35,10 @@ class CajaTexto:
         self._total = 0       # letras que tiene el texto completo
         self._letras = 0.0    # letras que ya se ven
 
+        # Panel con las esquinas cortadas y una línea de neón arriba.
         self._panel = pygame.Surface(self.rect.size, pygame.SRCALPHA)
-        self._panel.fill((*config.COLOR_FONDO, 228))
-        pygame.draw.rect(self._panel, config.COLOR_TEXTO_SUAVE, self._panel.get_rect(), width=1)
-        pygame.draw.line(self._panel, config.COLOR_ACENTO, (0, 0), (self.rect.width, 0), width=3)
+        efectos.panel(self._panel, self._panel.get_rect(), alfa=230, borde=(88, 106, 116), corte=16)
+        pygame.draw.line(self._panel, config.COLOR_ACENTO, (0, 0), (self.rect.width - 17, 0), width=3)
 
     @property
     def tope(self):
@@ -85,8 +88,9 @@ class CajaTexto:
             y += ALTO_RENGLON
 
         if flecha and self.completa:
+            # La flecha sube y baja para invitar a seguir.
             punta_x = self.rect.right - MARGEN
-            punta_y = self.rect.bottom - 16
+            punta_y = self.rect.bottom - 16 + round(3 * math.sin(pygame.time.get_ticks() / 180))
             pygame.draw.polygon(
                 superficie,
                 config.COLOR_ACENTO,
@@ -95,12 +99,12 @@ class CajaTexto:
 
     def _dibujar_pestana(self, superficie):
         """La pestaña con el nombre de quien habla, pegada arriba de la caja."""
-        nombre = self.fuente_nombre.render(self.habla, True, config.COLOR_ACENTO)
-        pestana = pygame.Rect(
-            self.rect.x, self.tope, nombre.get_width() + 2 * MARGEN, ALTO_PESTANA
+        nombre = self.fuente_nombre.render(self.habla, True, config.COLOR_FONDO)
+        ancho = nombre.get_width() + 2 * MARGEN
+        x, y = self.rect.x, self.tope + 2
+        # Pestaña de neón con el lado derecho en diagonal.
+        pygame.draw.polygon(
+            superficie, config.COLOR_ACENTO,
+            [(x, y), (x + ancho, y), (x + ancho + 18, y + ALTO_PESTANA - 2), (x, y + ALTO_PESTANA - 2)],
         )
-        fondo = pygame.Surface(pestana.size, pygame.SRCALPHA)
-        fondo.fill((*config.COLOR_FONDO, 240))
-        superficie.blit(fondo, pestana)
-        pygame.draw.line(superficie, config.COLOR_ACENTO, pestana.topleft, pestana.topright, width=3)
-        superficie.blit(nombre, (pestana.x + MARGEN, pestana.y + 6))
+        superficie.blit(nombre, (x + MARGEN, y + 5))

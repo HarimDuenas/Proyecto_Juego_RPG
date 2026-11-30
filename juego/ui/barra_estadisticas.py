@@ -16,11 +16,18 @@ ETIQUETAS = {
 }
 
 
+SEGMENTOS = 20   # la barrita de cada estadística va en cuadritos, de 5 en 5
+
+
 class BarraEstadisticas:
     def __init__(self):
-        self.fuente = recursos.fuente(17)
-        self._fondo = pygame.Surface((config.ANCHO, ALTO), pygame.SRCALPHA)
-        self._fondo.fill((*config.COLOR_FONDO, 215))
+        self.fuente = recursos.fuente_titulo(14)
+        self.fuente_valor = recursos.fuente_titulo(17)
+        # Fondo que se desvanece hacia abajo, para no cortar la imagen.
+        self._fondo = pygame.Surface((config.ANCHO, ALTO + 14), pygame.SRCALPHA)
+        for y in range(ALTO + 14):
+            alfa = int(235 * (1 - y / (ALTO + 14)) ** 0.6)
+            pygame.draw.line(self._fondo, (*config.COLOR_FONDO, alfa), (0, y), (config.ANCHO, y))
 
     def dibujar(self, superficie, estadisticas):
         """estadisticas es el diccionario de EstadoPartida."""
@@ -30,14 +37,15 @@ class BarraEstadisticas:
         for indice, (nombre, etiqueta) in enumerate(ETIQUETAS.items()):
             valor = estadisticas[nombre]
             x = indice * ancho_tramo + 24
-
-            texto = self.fuente.render(f"{etiqueta}  {valor}", True, config.COLOR_TEXTO)
-            superficie.blit(texto, (x, 6))
-
-            # Barrita de 0 a 100 debajo del nombre.
             ancho_barra = ancho_tramo - 48
-            pista = pygame.Rect(x, 32, ancho_barra, 5)
-            pygame.draw.rect(superficie, (52, 68, 77), pista)
-            lleno = pista.copy()
-            lleno.width = round(ancho_barra * valor / config.ESTADISTICA_MAX)
-            pygame.draw.rect(superficie, config.COLOR_ACENTO, lleno)
+
+            texto = self.fuente.render(etiqueta.upper(), True, config.COLOR_TEXTO_SUAVE)
+            superficie.blit(texto, (x, 8))
+            numero = self.fuente_valor.render(str(valor), True, config.COLOR_ACENTO)
+            superficie.blit(numero, (x + ancho_barra - numero.get_width(), 5))
+
+            llenos = round(valor * SEGMENTOS / config.ESTADISTICA_MAX)
+            paso = ancho_barra / SEGMENTOS
+            for s in range(SEGMENTOS):
+                color = config.COLOR_ACENTO if s < llenos else config.COLOR_LINEA
+                pygame.draw.rect(superficie, color, (round(x + s * paso), 30, round(paso) - 2, 6))
