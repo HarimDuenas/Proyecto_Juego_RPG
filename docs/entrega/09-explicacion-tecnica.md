@@ -7,13 +7,13 @@ Este archivo explica cómo está programado el juego y dónde se ve cada cosa qu
 | Criterio | Dónde se comprueba |
 |---|---|
 | 1.2 Código fuente completo | Carpeta `juego/` (24 archivos, unas 2,660 líneas) y `main.py` |
-| 1.3 Rutas y finales | [02-arbol-de-decisiones.md](02-arbol-de-decisiones.md) y [03-finales.md](03-finales.md) |
+| 1.3 Rutas y finales | [02-arbol-de-decisiones.md](../02-arbol-de-decisiones.md) y [03-finales.md](../03-finales.md) |
 | 2.1 Introducción | La cinemática de `historia/cinematica.json` y el prólogo, `historia/prologo.json` |
 | 2.3 Claridad de opciones | `juego/ui/opciones.py`, líneas 49 y 91 a 94 |
 | 3.1 Decisiones | `py -m juego.validador`: 341 de 300 |
 | 3.2 Dos opciones o más | Ninguna decisión tiene menos de dos; se ve en cualquier capítulo de `historia/` |
 | 3.3 Consecuencias | Ejemplo de la ruta de Freysa, más abajo |
-| 3.4 Finales | 12 finales, en [03-finales.md](03-finales.md) |
+| 3.4 Finales | 12 finales, en [03-finales.md](../03-finales.md) |
 | 4.1 Variables de estado | `juego/estado.py`, líneas 13 a 16 |
 | 4.2 if / elif / else | `juego/estado.py`, líneas 76 a 88 |
 | 4.3 Selección múltiple | `juego/pantallas/menu.py`, líneas 24 a 31, y `juego/app.py`, líneas 202 a 213 |
@@ -189,7 +189,7 @@ El validador también revisa que ninguna decisión deje al jugador sin salida (`
 
 Las otras siete decisiones clave funcionan igual, cada una con su propia bandera.
 
-**Finales.** Son 12 y dependen de las banderas y las estadísticas que se juntan en toda la partida. La tabla con la condición de cada uno está en [03-finales.md](03-finales.md).
+**Finales.** Son 12 y dependen de las banderas y las estadísticas que se juntan en toda la partida. La tabla con la condición de cada uno está en [03-finales.md](../03-finales.md).
 
 ## Pruebas
 

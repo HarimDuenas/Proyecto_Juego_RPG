@@ -102,7 +102,7 @@ py -m pytest -q
 
 ## Documentación
 
-La explicación de cómo está programado, con el archivo y la línea de cada estructura que pide la lista de cotejo, está en [09-explicacion-tecnica.md](docs/09-explicacion-tecnica.md) y también en [PDF](docs/09-explicacion-tecnica.pdf).
+La explicación de cómo está programado, con el archivo y la línea de cada estructura que pide la lista de cotejo, está en [09-explicacion-tecnica.md](docs/entrega/09-explicacion-tecnica.md) y también en [PDF](docs/entrega/09-explicacion-tecnica.pdf).
 
 | Archivo | Qué trae |
 |---|---|
@@ -114,7 +114,7 @@ La explicación de cómo está programado, con el archivo y la línea de cada es
 | [06-plan-y-reparto.md](docs/06-plan-y-reparto.md) | Fases, quién hizo qué y cómo se escribe un capítulo |
 | [07-como-trabajamos-en-github.md](docs/07-como-trabajamos-en-github.md) | Ramas, commits y Pull Request paso a paso |
 | [08-logros.md](docs/08-logros.md) | Los 23 logros y cómo se gana cada uno. **Tiene spoilers** |
-| [09-explicacion-tecnica.md](docs/09-explicacion-tecnica.md) | Cómo está programado y dónde revisar cada criterio |
+| [09-explicacion-tecnica.md](docs/entrega/09-explicacion-tecnica.md) | Cómo está programado y dónde revisar cada criterio |
 
 ## Cómo está organizado
 
