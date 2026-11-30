@@ -95,9 +95,20 @@ La misma imagen se usa en la pantalla del final y, reducida, en la tarjeta de la
 | `boton` y `boton_activo` | 500 × 60 | Botón normal y con el cursor encima |
 | `icono_humanidad`, `icono_lealtad`, `icono_desviacion`, `icono_pistas`, `icono_rastro` | 48 × 48 | Un ícono por estadística |
 
-## Audio · `assets/audio/` · opcional
+## Audio · `assets/audio/`
 
-No está pedido. Si hay tiempo: música para el menú, lluvia de ambiente y un sonido al elegir opción. En formato OGG.
+No lo pide la lista de cotejo. Las músicas y los ambientes son de Pixabay, gratis y sin atribución, y están en OGG.
+
+| Archivo | Dónde suena |
+|---|---|
+| `musica_menu` | Menú y las pantallas que se abren desde él |
+| `musica_juego` | Toda la partida, del prólogo al capítulo 7, por debajo del ambiente. Sigue sonando en la pausa |
+| `musica_final` | Pantalla del final |
+| `lluvia` y `ambiente_*` | Un ambiente por lugar, según la tabla `AMBIENTES` de `juego/pantallas/juego.py` |
+
+La música del juego va tenue: su máximo es el 40 % del volumen de Música de Ajustes (`TOPE_MUSICA` en `juego/audio.py`), y ese control la sigue moviendo en proporción.
+
+Los sonidos de los botones y del logro, el zumbido de los cuartos blancos, la cocina de Sapper y la cúpula de Ana no son archivos: se generan con código en `juego/audio.py`.
 
 ## Cuenta
 
