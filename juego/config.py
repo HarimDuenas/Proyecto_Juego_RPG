@@ -17,6 +17,7 @@ TITULO = "Blade Runner 2049 · RPG"
 TITULO_ARRIBA = "Blade Runner"
 TITULO_GRANDE = "2049"
 SUBTITULO = "Un juego de decisiones"
+SUBTITULO_CINEMATICA = "Que comience..."
 
 # Carpetas del proyecto, calculadas desde la ubicación de este archivo para que
 # el juego funcione sin importar desde dónde se ejecute.

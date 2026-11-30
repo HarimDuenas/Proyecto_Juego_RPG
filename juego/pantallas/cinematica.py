@@ -56,7 +56,9 @@ class PantallaCinematica:
         self.imagenes = imagenes
         self.caja = CajaTexto()
         self.fuente_chica = recursos.fuente_titulo(14)
-        self.titulo = efectos.Titulo(centro_y=config.ALTO // 2 - 30, con_glitch=False)
+        self.titulo = efectos.Titulo(
+            centro_y=config.ALTO // 2 - 30, con_glitch=False, subtitulo=config.SUBTITULO_CINEMATICA
+        )
         self.lluvia = efectos.Lluvia(160)
         self.vineta = efectos.vineta()
         self.tiempo = 0.0
