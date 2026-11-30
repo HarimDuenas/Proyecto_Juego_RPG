@@ -102,7 +102,7 @@ py -m pytest -q
 
 ## Documentación
 
-La explicación de cómo está programado, con el archivo y la línea de cada estructura que pide la lista de cotejo, está en [09-explicacion-tecnica.md](docs/entrega/09-explicacion-tecnica.md) y también en [PDF](docs/entrega/09-explicacion-tecnica.pdf).
+Lo que se entrega para revisar está en [docs/entrega/](docs/entrega/): la explicación de cómo está programado, con el archivo y la línea de cada estructura que pide la lista de cotejo, en [Markdown](docs/entrega/09-explicacion-tecnica.md) y en [PDF](docs/entrega/09-explicacion-tecnica.pdf), y el [esquema de decisiones](docs/entrega/esquema-de-decisiones.html) con todas las rutas y finales.
 
 | Archivo | Qué trae |
 |---|---|
@@ -115,6 +115,7 @@ La explicación de cómo está programado, con el archivo y la línea de cada es
 | [07-como-trabajamos-en-github.md](docs/07-como-trabajamos-en-github.md) | Ramas, commits y Pull Request paso a paso |
 | [08-logros.md](docs/08-logros.md) | Los 23 logros y cómo se gana cada uno. **Tiene spoilers** |
 | [09-explicacion-tecnica.md](docs/entrega/09-explicacion-tecnica.md) | Cómo está programado y dónde revisar cada criterio |
+| [esquema-de-decisiones.html](docs/entrega/esquema-de-decisiones.html) | El esquema de rutas: se abre en el navegador y muestra cada decisión y a dónde lleva |
 
 ## Cómo está organizado
 
