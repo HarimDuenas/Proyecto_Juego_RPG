@@ -1,57 +1,114 @@
-# Juego RPG de Blade Runner 2049
+<p align="center">
+  <img src="assets/cinematica/intro_01.jpg" alt="Los Ángeles de noche, con lluvia y anuncios gigantes" width="100%">
+</p>
 
-Juego de decisiones hecho en Python con Pygame para la materia Programación en Python.
-Equipo: Enrique Dueñas y Edson Sánchez.
+<h1 align="center">Blade Runner 2049 · RPG</h1>
 
-El jugador es L, un blade runner replicante creado para este juego, y vive el caso de la película *Blade Runner 2049*. Sus decisiones lo llevan a uno de 12 finales y desbloquean logros.
+<p align="center">
+  Juego de decisiones hecho en Python con Pygame<br>
+  Programación en Python · Ing. en Sistemas Computacionales · UAA<br>
+  <b>Enrique Dueñas</b> y <b>Edson Sánchez</b>
+</p>
 
-## Estado
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white" alt="Python 3.14">
+  <img src="https://img.shields.io/badge/pygame--ce-2.5-F19A4C" alt="pygame-ce 2.5">
+  <img src="https://img.shields.io/badge/pruebas-188%20pasan-2EA043" alt="188 pruebas">
+</p>
 
-Ya funcionan el menú, las 3 ranuras de guardado, la pausa, los logros, la pantalla de Logros, la cinemática inicial, el prólogo, los capítulos 1 a 7 y los 12 finales. Donde todavía falta un fondo, el juego dibuja un recuadro gris; si falta el retrato de un personaje, no dibuja nada.
+El jugador es **L**, un blade runner replicante creado para este juego, y vive el caso de la película *Blade Runner 2049*: unos huesos enterrados bajo un árbol seco prueban que una replicante dio a luz, y a L le toca encontrar al hijo antes de que lo haga alguien más. Lo que decide en el camino cambia lo que pasa después y lo lleva a uno de 12 finales.
 
-Para instalar lo necesario y abrir el juego:
+| Decisiones | Finales | Logros | Capítulos |
+|:---:|:---:|:---:|:---:|
+| **341** | **12** | **23** | **Prólogo y 7** |
+
+## Cómo se ve
+
+<p align="center">
+  <img src="docs/capturas/decision.jpg" alt="Una decisión del capítulo 1 en la oficina de Joshi" width="100%">
+</p>
+
+Arriba van las cinco estadísticas de L, en medio las opciones numeradas y abajo el texto de la escena. Cada opción mueve las estadísticas y algunas dejan una marca que se revisa capítulos después.
+
+## Qué tiene
+
+- Una cinemática que presenta la historia la primera vez que se juega.
+- Un prólogo y 7 capítulos, con 20 escenarios pintados y retratos de los personajes.
+- Cinco estadísticas que se ven siempre: humanidad, lealtad, desviación, pistas y rastro.
+- 12 finales que dependen de todo lo que hizo el jugador, cada uno con su imagen.
+- 23 logros que no se ven hasta ganarlos.
+- 3 ranuras de guardado, con guardado automático al empezar cada capítulo.
+
+## Cómo jugarlo
+
+Se probó con Python 3.14 en Windows.
+
+1. Instalar lo necesario:
 
 ```
 py -m pip install -r requirements.txt
 ```
 
+2. Abrir el juego:
+
 ```
 py main.py
 ```
 
-La carpeta [docs/](docs/) trae la documentación de lo que se va a hacer. El profesor no la pide: es para que los dos sepamos qué se va a hacer y cómo.
+| Tecla | Qué hace |
+|---|---|
+| `1` a `4` | Elegir una opción |
+| Flechas y `Enter` | Moverse entre las opciones y elegir |
+| `Enter`, `Espacio` o clic | Pasar al siguiente texto |
+| `Esc` | Pausa: guardar, volver al menú o salir |
+| `F11` o `Alt` + `Enter` | Pantalla completa |
 
-## Qué leer y en qué orden
+## Cómo comprobar que todo está bien
+
+El validador revisa la historia completa, cuenta las decisiones por capítulo y debe terminar con «Sin errores»:
+
+```
+py -m juego.validador
+```
+
+Las pruebas automáticas están en `tests/` y deben pasar las 188:
+
+```
+py -m pytest -q
+```
+
+## Documentación
+
+La explicación de cómo está programado, con el archivo y la línea de cada estructura que pide la lista de cotejo, está en [09-explicacion-tecnica.md](docs/09-explicacion-tecnica.md) y también en [PDF](docs/09-explicacion-tecnica.pdf).
 
 | Archivo | Qué trae |
 |---|---|
 | [01-historia.md](docs/01-historia.md) | De qué trata el juego, los personajes y los capítulos |
 | [02-arbol-de-decisiones.md](docs/02-arbol-de-decisiones.md) | El árbol: decisiones clave, estadísticas y cómo se llega a cada final |
-| [03-finales.md](docs/03-finales.md) | Los 12 finales y la condición de cada uno. Tiene spoilers de todo |
+| [03-finales.md](docs/03-finales.md) | Los 12 finales y la condición de cada uno. **Tiene spoilers de todo** |
 | [04-pantallas.md](docs/04-pantallas.md) | Menú, ranuras, cargar partida, pantalla de Logros y cinemática inicial |
-| [05-assets.md](docs/05-assets.md) | Lista de imágenes que hay que generar, con nombre y tamaño |
-| [06-plan-y-reparto.md](docs/06-plan-y-reparto.md) | Fases con fechas, quién hace qué y cómo se escribe un capítulo |
-| [07-como-trabajamos-en-github.md](docs/07-como-trabajamos-en-github.md) | Ramas, commits y Pull Request paso a paso, y qué hacer cuando algo sale mal |
-| [08-logros.md](docs/08-logros.md) | Los 23 logros, cómo se gana cada uno y cómo se escriben. Tiene spoilers |
+| [05-assets.md](docs/05-assets.md) | Las imágenes del juego, con su nombre y tamaño |
+| [06-plan-y-reparto.md](docs/06-plan-y-reparto.md) | Fases, quién hizo qué y cómo se escribe un capítulo |
+| [07-como-trabajamos-en-github.md](docs/07-como-trabajamos-en-github.md) | Ramas, commits y Pull Request paso a paso |
+| [08-logros.md](docs/08-logros.md) | Los 23 logros y cómo se gana cada uno. **Tiene spoilers** |
+| [09-explicacion-tecnica.md](docs/09-explicacion-tecnica.md) | Cómo está programado y dónde revisar cada criterio |
 
-## Qué ya está decidido
+## Cómo está organizado
 
-- El juego sigue el caso de la película *Blade Runner 2049*, pero el protagonista es nuestro: L (Louis), que ocupa el lugar de K. El profesor aceptó usar una obra con derechos y cambiarla para tener varios finales.
-- El profesor pide 300 decisiones como mínimo en todo el juego, no por partida. Tiene 341.
-- Se hace con Pygame y todo se maneja por GitHub.
-- Los assets los genera Enrique.
-- El menú lleva Jugar, Cargar partida, Logros y Salir.
-- Hay 23 logros: los 12 finales y 11 más. El jugador no ve los que le faltan.
-- Hay 3 ranuras de guardado. La cinemática inicial sale después de elegir ranura y solo la primera vez que se juega.
-- La entrega es el lunes 30 de noviembre de 2026.
+```
+main.py            abre el juego
+juego/             el código: bucle principal, partida, guardado, logros y pantallas
+historia/          la historia en JSON, un archivo por capítulo
+assets/            cinemática, fondos, finales y retratos
+tests/             las pruebas automáticas
+herramientas/      el simulador de finales y el script que limpia los retratos
+docs/              la documentación
+```
 
-## Qué falta confirmar
+La historia no está escrita dentro del código: cada capítulo es un JSON con sus escenas y opciones, y el mismo código sirve para todos.
 
-Lo que está marcado como **por confirmar** o **propuesta** dentro de cada archivo se puede cambiar. Lo más importante:
+## Sobre la historia
 
-- El título del juego.
-- Los nombres y las condiciones de los 12 finales.
-- El reparto del trabajo entre los dos.
-- Las fechas de cada fase.
+El juego sigue el caso de *Blade Runner 2049* (Denis Villeneuve, 2017), pero el protagonista es nuestro: L, que ocupa el lugar de K. El profesor aceptó usar una obra con derechos y cambiarla para tener varios finales. Las imágenes se generaron con Gemini y ningún personaje está hecho para parecerse a los actores.
 
-Última actualización: 15 de noviembre de 2026.
+Última actualización: 30 de noviembre de 2026.
