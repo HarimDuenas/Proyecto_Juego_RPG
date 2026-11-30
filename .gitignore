@@ -11,3 +11,4 @@ guardado/
 # entregables con datos personales
 *.pdf
 *.docx
+!docs/09-explicacion-tecnica.pdf
