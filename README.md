@@ -38,6 +38,7 @@ Arriba van las cinco estadísticas de L, en medio las opciones numeradas y abajo
 - 12 finales que dependen de todo lo que hizo el jugador, cada uno con su imagen.
 - 23 logros que no se ven hasta ganarlos.
 - 3 ranuras de guardado, con guardado automático al empezar cada capítulo.
+- Un botón de instrucciones en el menú y en la pausa que explica cada estadística y los controles.
 
 ## Cómo jugarlo
 
@@ -61,6 +62,7 @@ py main.py
 | Flechas y `Enter` | Moverse entre las opciones y elegir |
 | `Enter`, `Espacio` o clic | Pasar al siguiente texto |
 | `Esc` | Pausa: guardar, volver al menú o salir |
+| `I` o el botón `?` | Instrucciones: qué significa cada estadística |
 | `F11` o `Alt` + `Enter` | Pantalla completa |
 
 ## Cómo comprobar que todo está bien
