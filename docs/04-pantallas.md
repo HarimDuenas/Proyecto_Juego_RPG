@@ -17,6 +17,10 @@ flowchart TD
     PAU -->|"Continuar"| J
     PAU -->|"Guardar"| J
     PAU -->|"Salir al menú"| M
+    M -->|"Botón ?"| INS["Instrucciones"]
+    PAU -->|"Botón ?"| INS
+    INS -->|"Esc"| M
+    INS -->|"Esc"| PAU
     J -->|"Llega a un final"| PF["Pantalla del final"]
     PF --> M
 ```
@@ -58,6 +62,14 @@ Es la pantalla de la historia, tipo novela visual:
 Se abre con Esc y se cierra con Esc otra vez. Tiene Continuar, Guardar, Pantalla completa y Salir al menú. Guardar escribe en la ranura que se eligió al empezar la partida.
 
 Salir al menú no guarda solo: lo que no se haya guardado se pierde, y la pausa lo avisa.
+
+## Instrucciones
+
+Explica qué significa cada una de las cinco estadísticas de la barra de arriba y los controles. Mucha gente no sabía para qué servían esos números.
+
+Se abre con un botón redondo con un «?» arriba a la derecha, que está en el menú y en la pausa, o con la tecla **I**. El botón es una esfera que da un salto de vez en cuando y suelta dos ondas al caer, para que se note que se puede presionar. Se cierra con Esc, Enter o un clic y regresa a donde se abrió.
+
+Los textos están en `juego/pantallas/instrucciones.py` y no adelantan nada de la historia. Si se agrega una estadística, una prueba falla hasta que se le escriba su explicación.
 
 ## Ranuras y cargar partida
 

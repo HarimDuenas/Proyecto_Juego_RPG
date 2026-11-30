@@ -8,6 +8,7 @@ import pygame
 
 from juego import config, recursos
 from juego.ui import efectos
+from juego.ui.boton_ayuda import BotonAyuda
 from juego.ui.opciones import ListaOpciones
 
 CONTINUAR, GUARDAR, AJUSTES, SALIR_AL_MENU = range(4)
@@ -20,10 +21,14 @@ class PantallaPausa:
         self.opciones = ListaOpciones((0, 250, config.ANCHO, 280), ancho=460, numerar=False, estilo="texto")
         self.opciones.poner(["Continuar", "Guardar", "Ajustes", "Salir al menú"])
         self.mensaje = ""
+        self.boton_ayuda = BotonAyuda()
 
     def manejar_evento(self, evento):
         if evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
             self.app.continuar()
+            return
+        if self.boton_ayuda.manejar_evento(evento):
+            self.app.mostrar_instrucciones(True)   # True: al volver, regresa a la pausa
             return
         elegida = self.opciones.manejar_evento(evento)
         if elegida == CONTINUAR:
@@ -37,7 +42,7 @@ class PantallaPausa:
             self.app.mostrar_menu()
 
     def actualizar(self, dt):
-        pass
+        self.boton_ayuda.actualizar(dt)
 
     def dibujar(self, superficie):
         # Debajo se ve la partida, oscurecida.
@@ -49,6 +54,7 @@ class PantallaPausa:
 
         efectos.encabezado(superficie, "Pausa", 150)
         self.opciones.dibujar(superficie)
+        self.boton_ayuda.dibujar(superficie)
 
         pie = (self.mensaje or "Lo que no se guarde se pierde al salir al menú.").upper()
         texto = efectos.texto_espaciado(pie, self.fuente_chica, config.COLOR_TEXTO_SUAVE, 2)

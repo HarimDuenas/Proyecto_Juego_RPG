@@ -4,6 +4,7 @@ from juego import guardado
 from juego.estado import EstadoPartida
 from juego.pantallas import menu
 from juego.pantallas.menu import PantallaMenu
+from juego.ui import boton_ayuda
 
 ENTER = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN)
 ABAJO = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_DOWN)
@@ -59,3 +60,16 @@ def test_ajustes_abre_la_pantalla_de_ajustes(ventana, app_de_prueba):
     pantalla.manejar_evento(ABAJO)
     pantalla.manejar_evento(ENTER)
     assert app_de_prueba.llamadas == [("mostrar_ajustes",)]
+
+
+def test_el_boton_de_ayuda_abre_las_instrucciones(ventana, app_de_prueba):
+    pantalla = PantallaMenu(app_de_prueba)
+    pantalla.manejar_evento(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=boton_ayuda.CENTRO))
+    pantalla.manejar_evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_i))
+    assert app_de_prueba.llamadas == [("mostrar_instrucciones",)] * 2
+
+
+def test_un_clic_lejos_del_boton_no_abre_las_instrucciones(ventana, app_de_prueba):
+    pantalla = PantallaMenu(app_de_prueba)
+    pantalla.manejar_evento(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(1100, 52)))
+    assert app_de_prueba.llamadas == []
