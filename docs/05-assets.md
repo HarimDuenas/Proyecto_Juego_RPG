@@ -8,7 +8,7 @@ Los genera Enrique. Esta es la lista de lo que hace falta, con el nombre exacto 
 - Los nombres van en minúsculas, sin acentos ni espacios, con guion bajo.
 - Los personajes y las piezas de interfaz van en **PNG con fondo transparente**. Los fondos pueden ir en PNG o JPG.
 - Todo se guarda en `assets/`, en la subcarpeta que dice cada tabla.
-- **Si falta una imagen el juego no se cae.** Dibuja un recuadro gris con el nombre del archivo que esperaba. Así se puede programar y probar sin esperar los assets, y se ve de un vistazo cuáles faltan.
+- **Si falta una imagen el juego no se cae.** Dibuja un recuadro gris con el nombre del archivo que esperaba. Así se puede programar y probar sin esperar los assets, y se ve de un vistazo cuáles faltan. La excepción son los retratos de los personajes: si falta uno, la escena se dibuja sin él.
 
 Para que todo se vea del mismo juego conviene generar todas las imágenes con la misma descripción de estilo y la misma paleta. La película usa tres: gris y blanco en las granjas y la nieve, neón rosa y azul con lluvia en la ciudad, y naranja con polvo en Las Vegas.
 

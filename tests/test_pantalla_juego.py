@@ -164,6 +164,18 @@ def test_se_dibuja_aunque_falten_las_imagenes(ventana, tmp_path):
     pantalla.dibujar(ventana)
 
 
+def test_no_se_dibuja_el_personaje_si_falta_su_imagen(ventana, tmp_path):
+    datos = copy.deepcopy(CAPITULO_DE_PRUEBA)
+    escribir_capitulo(tmp_path, "prologo", datos)
+    _pantalla_de(cargar_historia(tmp_path)).dibujar(ventana)
+    sin_personaje = pygame.image.tobytes(ventana, "RGB")
+
+    datos["escenas"][0]["personaje"] = "nadie_neutral"
+    escribir_capitulo(tmp_path, "prologo", datos)
+    _pantalla_de(cargar_historia(tmp_path)).dibujar(ventana)
+    assert pygame.image.tobytes(ventana, "RGB") == sin_personaje
+
+
 def test_los_logros_se_revisan_despues_de_cada_paso(pantalla):
     assert pantalla.app.revisiones == []
     pantalla.manejar_evento(ENTER)                   # solo completa el texto
