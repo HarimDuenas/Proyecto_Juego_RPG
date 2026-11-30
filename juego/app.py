@@ -169,7 +169,7 @@ class Aplicacion:
 
     def _jugar(self, ranura, estado):
         self.ranura = ranura
-        audio.detener_musica()
+        audio.musica("musica_juego")
         self.partida = PantallaJuego(self, estado)
         self.pantalla = self.partida
 

@@ -59,3 +59,18 @@ def test_el_volumen_del_ambiente_se_mantiene_al_cambiar_de_lugar(ventana):
     assert round(audio._ambiente[2].get_volume(), 1) == 0.1
     audio.ambiente(None)
     audio.poner_volumen("ambiente", 0.5)
+
+
+def test_la_musica_del_juego_llega_a_40_por_ciento_y_la_mueve_ajustes(ventana):
+    audio.iniciar({"musica": 1.0})
+    if not audio._activo:
+        pytest.skip("Esta computadora no tiene sonido.")
+    audio.musica("musica_juego")
+    assert round(pygame.mixer.music.get_volume(), 2) == 0.4
+    audio.poner_volumen("musica", 0.5)
+    assert round(pygame.mixer.music.get_volume(), 2) == 0.2
+
+    audio.musica("musica_menu")
+    assert round(pygame.mixer.music.get_volume(), 2) == 0.5
+    audio.detener_musica()
+    audio.poner_volumen("musica", 0.6)

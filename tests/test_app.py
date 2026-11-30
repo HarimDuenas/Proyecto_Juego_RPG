@@ -6,7 +6,7 @@ Usan la historia de verdad (historia/) y una carpeta de guardado temporal.
 import pygame
 import pytest
 
-from juego import ajustes, config, guardado
+from juego import ajustes, audio, config, guardado
 from juego.app import Aplicacion
 from juego.estado import EstadoPartida
 from juego.pantallas.cinematica import PantallaCinematica
@@ -143,6 +143,15 @@ def test_las_instrucciones_regresan_a_donde_se_abrieron(app):
     app._dibujar()
     _presionar(app, pygame.K_ESCAPE)
     assert isinstance(app.pantalla, PantallaPausa)
+
+
+def test_la_partida_tiene_su_musica_y_el_menu_la_suya(app):
+    if not audio._activo:
+        pytest.skip("Esta computadora no tiene sonido.")
+    app.empezar_partida(1)
+    assert audio._musica == "musica_juego"
+    app.mostrar_menu()
+    assert audio._musica == "musica_menu"
 
 
 def test_cargar_una_ranura_danada_no_truena(app, carpeta_guardado):

@@ -24,6 +24,10 @@ EFECTOS = {
 # Volumen de cada tipo de sonido, de 0 a 1. Lo cambia la pantalla de Ajustes.
 volumenes = {"musica": 0.6, "ambiente": 0.5, "efectos": 1.0}
 
+# El máximo de cada música, como parte del volumen de Música de Ajustes. La del
+# juego va tenue para no tapar el ambiente ni distraer del texto.
+TOPE_MUSICA = {"musica_juego": 0.4}
+
 # Algunos ambientes son otro con distinto volumen: (archivo o generado, qué tan fuerte).
 VARIANTES = {"viento_suave": ("ambiente_viento", 0.4)}
 
@@ -80,7 +84,7 @@ def poner_volumen(tipo, valor):
     if not _activo:
         return
     if tipo == "musica":
-        pygame.mixer.music.set_volume(volumenes["musica"])
+        pygame.mixer.music.set_volume(volumenes["musica"] * TOPE_MUSICA.get(_musica, 1.0))
     elif tipo == "ambiente" and _ambiente:
         _ambiente[2].set_volume(volumenes["ambiente"] * _factor(_ambiente[0]))
 
@@ -109,7 +113,7 @@ def musica(nombre):
         return
     _musica = nombre
     pygame.mixer.music.load(str(ruta))
-    pygame.mixer.music.set_volume(volumenes["musica"])
+    pygame.mixer.music.set_volume(volumenes["musica"] * TOPE_MUSICA.get(nombre, 1.0))
     pygame.mixer.music.play(-1, fade_ms=FUNDIDO_MS)
 
 
