@@ -10,9 +10,12 @@ historia/logros.json y el texto es el de la escena final. Si todavía no hay
 imagen, recursos.imagen() devuelve un recuadro gris y el juego no se cae.
 """
 
+import math
+
 import pygame
 
 from juego import config, recursos
+from juego.ui import efectos
 from juego.pantallas.logros import IMAGENES_DE_FINAL
 from juego.ui.opciones import TECLAS_ACEPTAR
 from juego.ui.texto import partir_en_lineas
@@ -20,6 +23,8 @@ from juego.ui.texto import partir_en_lineas
 ALTO_BANDA = 300       # la franja de abajo, donde va el nombre y el texto
 MARGEN = 72            # a los lados de la franja
 COLOR_VELO = (8, 15, 20)
+COLOR_FINAL = config.AMBAR   # el mismo de los finales en la pantalla de Logros
+TAMANO_IMAGEN = (1344, 756)  # un poco más grande que la ventana, para que flote
 
 
 class PantallaFinal:
@@ -32,7 +37,8 @@ class PantallaFinal:
         self.nombre_imagen = IMAGENES_DE_FINAL.get(self.final, "final_bloqueado")
         self.nombre = _nombre_del_final(app, self.final)
 
-        self.fuente_chica = recursos.fuente(18)
+        self.fuente_chica = recursos.fuente_titulo(14)
+        self.tiempo = 0.0
         self._banda = self._armar_banda()
 
     # --- Lo que se dibuja una sola vez ------------------------------------
@@ -46,14 +52,12 @@ class PantallaFinal:
             color = (*COLOR_VELO, round(240 * cuanto))
             pygame.draw.line(banda, color, (0, renglon), (config.ANCHO, renglon))
 
-        nombre = recursos.fuente(58, negrita=True).render(
-            self.nombre, True, config.COLOR_ACENTO
-        )
+        nombre = recursos.fuente_titulo(60).render(self.nombre, True, COLOR_FINAL)
         banda.blit(nombre, (MARGEN, 42))
 
         linea_y = 42 + nombre.get_height() + 8
         pygame.draw.line(
-            banda, config.COLOR_ACENTO, (MARGEN, linea_y), (MARGEN + 130, linea_y), 3
+            banda, COLOR_FINAL, (MARGEN, linea_y), (MARGEN + 130, linea_y), 3
         )
 
         fuente_texto = recursos.fuente(24)
@@ -74,20 +78,22 @@ class PantallaFinal:
             self.app.mostrar_menu()
 
     def actualizar(self, dt):
-        pass
+        self.tiempo += dt
 
     def dibujar(self, superficie):
         superficie.fill(config.COLOR_FONDO)
-        imagen = recursos.imagen("finales", self.nombre_imagen, (config.ANCHO, config.ALTO))
-        superficie.blit(imagen, (0, 0))
+        # La imagen flota despacio y el texto aparece después, con un fundido.
+        imagen = recursos.imagen("finales", self.nombre_imagen, TAMANO_IMAGEN)
+        superficie.blit(imagen, (-32 + 24 * math.sin(self.tiempo * 0.1), -36))
 
         velo = pygame.Surface((config.ANCHO, config.ALTO), pygame.SRCALPHA)
         velo.fill((*COLOR_VELO, 70))
         superficie.blit(velo, (0, 0))
 
+        self._banda.set_alpha(round(255 * efectos.suavizar((self.tiempo - 0.4) / 1.0)))
         superficie.blit(self._banda, (0, config.ALTO - ALTO_BANDA))
 
-        ayuda = self.fuente_chica.render("Enter o clic para volver al menú", True, config.COLOR_TEXTO_SUAVE)
+        ayuda = efectos.texto_espaciado("ENTER O CLIC PARA VOLVER AL MENÚ", self.fuente_chica, config.COLOR_TEXTO_SUAVE, 3)
         superficie.blit(ayuda, ayuda.get_rect(topright=(config.ANCHO - 24, 20)))
 
 
