@@ -716,7 +716,7 @@
           "ir_a": "c5_d22"
         },
         {
-          "texto": "Decirle que lo encontró en un horno",
+          "texto": "Decirle que lo encontró en una caldera",
           "efectos": { "humanidad": 1 },
           "ir_a": "c5_d22"
         }

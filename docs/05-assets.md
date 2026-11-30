@@ -30,7 +30,7 @@ Los personajes no tienen que parecerse a los actores. Conviene que tengan diseñ
 | `wallace_sala` | Sala de Wallace, con agua y luz dorada | Cap. 7 |
 | `basurero` | Basurero de las afueras | Cap. 3 |
 | `orfanato_interior` | Nave del orfanato, con los niños trabajando | Cap. 3 |
-| `orfanato_horno` | Los hornos viejos, donde está el caballo | Cap. 3 |
+| `orfanato_horno` | El cuarto de calderas viejas, donde está el caballo | Cap. 3 |
 | `cupula_stelline` | La cúpula donde trabaja Ana Stelline | Cap. 4, 7 |
 | `vegas_desierto` | Las Vegas en ruinas, con polvo naranja | Cap. 5, 6 |
 | `vegas_hotel` | Bar del hotel abandonado | Cap. 5, 6 |
