@@ -142,15 +142,15 @@ def test_avisa_si_un_logro_esta_mal_escrito(tmp_path, cambio, parte_del_mensaje)
 
 
 def test_el_progreso_empieza_en_cero():
-    assert progreso.leer() == {"logros": [], "cinematica_vista": False}
+    assert progreso.leer() == {"logros": []}
 
 
 def test_el_progreso_se_guarda_y_se_vuelve_a_leer():
-    progreso.guardar({"logros": ["obediente"], "cinematica_vista": True})
-    assert progreso.leer() == {"logros": ["obediente"], "cinematica_vista": True}
+    progreso.guardar({"logros": ["obediente"]})
+    assert progreso.leer() == {"logros": ["obediente"]}
 
 
 def test_un_progreso_danado_empieza_en_cero(carpeta_guardado):
     carpeta_guardado.mkdir()
     (carpeta_guardado / "progreso.json").write_text("{roto", encoding="utf-8")
-    assert progreso.leer() == {"logros": [], "cinematica_vista": False}
+    assert progreso.leer() == {"logros": []}

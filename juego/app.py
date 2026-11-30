@@ -138,9 +138,9 @@ class Aplicacion:
     def empezar_partida(self, ranura):
         """Empieza una partida nueva y la deja guardada en su ranura desde ya.
 
-        La primera vez que se juega pasa antes por la cinemática.
+        Cada partida nueva pasa antes por la cinemática.
         """
-        if self.cinematica and not self.progreso["cinematica_vista"]:
+        if self.cinematica:
             self.ranura = ranura
             self.pantalla = PantallaCinematica(self, self.cinematica)
             audio.detener_musica()
@@ -149,10 +149,9 @@ class Aplicacion:
         self.guardar_partida()
 
     def terminar_cinematica(self):
-        """Anota que ya se vio, para que no vuelva a salir, y empieza la partida."""
-        self.progreso["cinematica_vista"] = True
-        progreso.guardar(self.progreso)
-        self.empezar_partida(self.ranura)
+        """Empieza la partida que esperaba a que terminara la cinemática."""
+        self._jugar(self.ranura, EstadoPartida(self.historia))
+        self.guardar_partida()
 
     def cargar_partida(self, ranura):
         try:
