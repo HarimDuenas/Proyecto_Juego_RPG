@@ -5,6 +5,10 @@ __pycache__/
 .idea/
 .vscode/
 
+# lo que genera PyInstaller al armar el .exe
+build/
+dist/
+
 # partidas y progreso de cada jugador
 guardado/
 
