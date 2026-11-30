@@ -1,9 +1,8 @@
 """El aviso que sale cuando se desbloquea un logro.
 
 Es un panel oscuro con las esquinas cortadas, como el resto de la interfaz:
-una insignia, el nombre del logro, su frase y cuántos lleva el jugador. Los
-finales van en ámbar y los demás logros en cian, igual que en la pantalla de
-Logros. Mientras está en pantalla el juego se detiene. Se cierra con Enter,
+una insignia, el nombre del logro, su frase y cuántos lleva el jugador, todo
+en morado neón. Mientras está en pantalla el juego se detiene. Se cierra con Enter,
 con clic o solo.
 """
 
@@ -20,6 +19,7 @@ ENTRADA = 0.35        # lo que tarda en aparecer
 
 TAMANO = (620, 230)
 MARGEN = 32
+COLOR_AVISO = (190, 110, 255)   # morado neón
 
 
 class FichaLogro:
@@ -28,7 +28,8 @@ class FichaLogro:
         self.logro = logro
         self.tiempo = 0.0
         self.cerrada = False
-        self.color = config.AMBAR if logro.es_de_final else config.COLOR_ACENTO
+        # Morado neón, como los anuncios de la ciudad.
+        self.color = COLOR_AVISO
         self._tarjeta = self._armar_tarjeta(logro, numero, total)
         self._fuente_pie = recursos.fuente_titulo(14)
 
