@@ -9,7 +9,8 @@ import json
 
 from juego import config
 
-POR_DEFECTO = {"pantalla_completa": False}
+# Los volúmenes van de 0 a 1: música, ambiente de cada lugar y sonidos de la interfaz.
+POR_DEFECTO = {"pantalla_completa": False, "musica": 0.6, "ambiente": 0.5, "efectos": 1.0}
 
 
 def _ruta():

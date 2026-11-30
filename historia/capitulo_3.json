@@ -1503,12 +1503,14 @@
     {
       "id": "c3_v01",
       "fondo": "basurero",
+      "sonido": "ambiente_fabrica",
       "texto": "Sales del orfanato. Afuera está oscureciendo y el humo de la chimenea sube derecho, sin viento.",
       "ir_a": "c3_v02"
     },
     {
       "id": "c3_v02",
       "fondo": "basurero",
+      "sonido": "ambiente_fabrica",
       "texto": "Caminas de regreso al vehículo. Esta vez nadie te sale al paso.",
       "opciones": [
         {
@@ -1526,18 +1528,21 @@
     {
       "id": "c3_v03a",
       "fondo": "basurero",
+      "sonido": "ambiente_fabrica",
       "texto": "Es madera de verdad. Hace treinta años ya casi no había árboles. Quien lo talló gastó una fortuna en un juguete.",
       "ir_a": "c3_v04"
     },
     {
       "id": "c3_v03b",
       "fondo": "basurero",
+      "sonido": "ambiente_fabrica",
       "texto": "Lo sientes de todos modos, contra las costillas, a cada paso.",
       "ir_a": "c3_v04"
     },
     {
       "id": "c3_v04",
       "fondo": "basurero",
+      "sonido": "ambiente_fabrica",
       "texto": "El vehículo prende al tercer intento. Tienes una hora de vuelo.",
       "opciones": [
         {
@@ -1560,18 +1565,21 @@
     {
       "id": "c3_v05a",
       "fondo": "basurero",
+      "sonido": "ambiente_fabrica",
       "texto": "Dos registros iguales. Una niña que muere sin acta. Si el niño eres tú, ¿quién era ella?",
       "ir_a": "c3_v06"
     },
     {
       "id": "c3_v05b",
       "fondo": "basurero",
+      "sonido": "ambiente_fabrica",
       "texto": "Orfanato, registro incompleto, sin más pistas. Eso se puede escribir. Lo otro no.",
       "ir_a": "c3_v06"
     },
     {
       "id": "c3_v05c",
       "fondo": "basurero",
+      "sonido": "ambiente_fabrica",
       "texto": "Las gotas corren hacia atrás por el vidrio. Todas llegan al mismo lugar.",
       "ir_a": "c3_v06"
     },

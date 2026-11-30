@@ -207,12 +207,14 @@
     {
       "id": "c6_a15",
       "fondo": "vegas_desierto",
+      "sonido": "lluvia",
       "texto": "El desierto queda atrás. La lluvia empieza cerca de la ciudad y no para en todo el camino.",
       "ir_a": "c6_a16"
     },
     {
       "id": "c6_a16",
       "fondo": "vegas_desierto",
+      "sonido": "lluvia",
       "texto": "Faltan dos horas de camino. El motor hace ruido y la carretera no tiene luces.",
       "opciones": [
         {

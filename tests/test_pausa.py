@@ -33,15 +33,11 @@ def test_guardar_avisa_en_que_ranura_quedo(ventana, app_de_prueba):
     pantalla.dibujar(ventana)
 
 
-def test_pantalla_completa_cambia_el_modo_y_el_texto_del_boton(ventana, app_de_prueba):
+def test_ajustes_abre_la_pantalla_de_ajustes_desde_la_pausa(ventana, app_de_prueba):
     pantalla = PantallaPausa(app_de_prueba)
-    assert _textos(pantalla)[2] == "Pantalla completa: no"
+    assert _textos(pantalla)[2] == "Ajustes"
     _bajar_y_elegir(pantalla, 2)
-    assert app_de_prueba.pantalla_completa
-    assert _textos(pantalla)[2] == "Pantalla completa: sí"
-    # La selección se queda en ese botón para poder regresar con otro Enter.
-    pantalla.manejar_evento(ENTER)
-    assert not app_de_prueba.pantalla_completa
+    assert app_de_prueba.llamadas == [("mostrar_ajustes", True)]
 
 
 def test_salir_al_menu(ventana, app_de_prueba):

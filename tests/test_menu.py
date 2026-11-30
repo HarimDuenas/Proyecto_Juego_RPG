@@ -45,8 +45,17 @@ def test_logros_abre_la_pantalla_de_logros(ventana, app_de_prueba):
 
 def test_salir_cierra_el_juego(ventana, app_de_prueba):
     pantalla = PantallaMenu(app_de_prueba)
-    # Sin partidas, de Jugar se salta Cargar; el segundo abajo llega a Salir.
+    # Sin partidas, de Jugar se salta Cargar; el tercer abajo llega a Salir.
+    pantalla.manejar_evento(ABAJO)
     pantalla.manejar_evento(ABAJO)
     pantalla.manejar_evento(ABAJO)
     pantalla.manejar_evento(ENTER)
     assert app_de_prueba.llamadas == [("salir",)]
+
+
+def test_ajustes_abre_la_pantalla_de_ajustes(ventana, app_de_prueba):
+    pantalla = PantallaMenu(app_de_prueba)
+    pantalla.manejar_evento(ABAJO)
+    pantalla.manejar_evento(ABAJO)
+    pantalla.manejar_evento(ENTER)
+    assert app_de_prueba.llamadas == [("mostrar_ajustes",)]
