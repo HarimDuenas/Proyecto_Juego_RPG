@@ -6,9 +6,8 @@
 flowchart TD
     M["Menú principal"]
     M -->|"Jugar"| RAN["Elegir ranura"]
-    RAN -->|"Primera vez que se juega"| CIN["Cinemática inicial"]
-    RAN -->|"Ya se vio la cinemática"| J["Juego"]
-    CIN --> J
+    RAN --> CIN["Cinemática inicial"]
+    CIN --> J["Juego"]
     M -->|"Cargar partida"| CAR["Cargar partida"]
     CAR --> J
     M -->|"Logros"| FIN["Logros"]
@@ -35,9 +34,9 @@ Se maneja con el ratón y también con flechas y Enter.
 
 ## Cinemática inicial
 
-Sale después de elegir la ranura de la partida nueva y antes del prólogo, **solo la primera vez que se juega**. En las partidas nuevas que vengan después ya no sale y se pasa directo al prólogo. Presenta la ciudad y a los personajes.
+Sale después de elegir la ranura de la partida nueva y antes del prólogo, **en cada partida nueva**, sin importar la ranura. Presenta la ciudad y a los personajes y termina con el título y «Que comience...». Con Enter o Esc se salta.
 
-Que ya se vio queda anotado en el mismo archivo donde se guardan los logros (`guardado/progreso.json`), no en la ranura. Por eso borrar una partida no la hace salir otra vez.
+Cargar una partida guardada no pasa por la cinemática.
 
 Se hace con imágenes fijas, no con video: unas 6 ilustraciones que entran con un fundido y un movimiento lento, cada una con una o dos líneas de texto. Pygame no reproduce video por sí solo y meter una librería extra para eso complica la instalación en la otra máquina.
 

@@ -15,7 +15,7 @@ def _ruta():
 
 def leer():
     """Devuelve el progreso. Si no hay archivo o está dañado, empieza en cero."""
-    progreso = {"logros": [], "cinematica_vista": False}
+    progreso = {"logros": []}
     try:
         guardado = json.loads(_ruta().read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
@@ -24,8 +24,6 @@ def leer():
         return progreso
     if isinstance(guardado.get("logros"), list):
         progreso["logros"] = [l for l in guardado["logros"] if isinstance(l, str)]
-    if isinstance(guardado.get("cinematica_vista"), bool):
-        progreso["cinematica_vista"] = guardado["cinematica_vista"]
     return progreso
 
 

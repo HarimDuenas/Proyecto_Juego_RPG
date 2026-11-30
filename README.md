@@ -32,7 +32,7 @@ Arriba van las cinco estadísticas de L, en medio las opciones numeradas y abajo
 
 ## Qué tiene
 
-- Una cinemática que presenta la historia la primera vez que se juega.
+- Una cinemática que presenta la historia al empezar cada partida nueva.
 - Un prólogo y 7 capítulos, con 20 escenarios pintados y retratos de los personajes.
 - Cinco estadísticas que se ven siempre: humanidad, lealtad, desviación, pistas y rastro.
 - 12 finales que dependen de todo lo que hizo el jugador, cada uno con su imagen.
