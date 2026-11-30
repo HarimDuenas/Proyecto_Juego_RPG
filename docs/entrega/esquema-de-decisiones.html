@@ -1,121 +1,131 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><title>Esquema de rutas del RPG</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/elkjs@0.9.3/lib/elk.bundled.js"></script>
 <style>
-/* Layout: barra de control arriba, lienzo del grafo a todo lo ancho, panel de detalle a la derecha (abajo en teléfono). */
+/* Layout: barra de control arriba, lienzo del grafo a todo lo ancho, panel de detalle a la derecha (abajo en teléfono).
+   Colores y letras del juego (juego/config.py y juego/recursos.py). */
 :root {
-  --bg: #eef0f3;
-  --surface: #ffffff;
-  --fg: #1b2230;
-  --muted: #5b6577;
-  --line: #c9cfd9;
-  --accent: #c2621a;          /* ámbar de Las Vegas */
-  --accent-soft: #fbe9db;
-  --auto: #6b4fa0;
-  --auto-soft: #efe9f8;
-  --final: #8e2a2a;
-  --final-fg: #ffffff;
-  --exit: #2f6b55;
-  --exit-soft: #e1f0e9;
-  --start: #1f3f66;
-  --edge: #7d8698;
-  --grid: #e2e6ec;
-  --font-display: "Space Grotesk", "Segoe UI", Arial, sans-serif;
-  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #12161d; --surface: #1b212b; --fg: #e6e9ef; --muted: #9aa4b5; --line: #343d4c;
-    --accent: #f0954a; --accent-soft: #3a2a1d; --auto: #b49ae6; --auto-soft: #2b2540;
-    --final: #c24848; --final-fg: #ffffff; --exit: #6cc39f; --exit-soft: #1d3329;
-    --start: #7fa8de; --edge: #8b95a8; --grid: #1a2029; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #12161d; --surface: #1b212b; --fg: #e6e9ef; --muted: #9aa4b5; --line: #343d4c;
-  --accent: #f0954a; --accent-soft: #3a2a1d; --auto: #b49ae6; --auto-soft: #2b2540;
-  --final: #c24848; --final-fg: #ffffff; --exit: #6cc39f; --exit-soft: #1d3329;
-  --start: #7fa8de; --edge: #8b95a8; --grid: #1a2029; color-scheme: dark;
+  --bg: #0f1a21;              /* COLOR_FONDO */
+  --surface: #13212a;
+  --fg: #dde7ea;              /* COLOR_TEXTO */
+  --muted: #93a5ae;           /* COLOR_TEXTO_SUAVE */
+  --line: #34444d;            /* COLOR_LINEA */
+  --cian: #40e4ff;            /* COLOR_ACENTO */
+  --magenta: #ff40aa;         /* COLOR_ACENTO_2 */
+  --accent: #ffb048;          /* AMBAR: decisiones */
+  --accent-soft: rgba(255, 176, 72, .10);
+  --auto: #b084ff;            /* VIOLETA: el juego decide */
+  --auto-soft: rgba(176, 132, 255, .10);
+  --final: #ff5656;           /* ROJO: finales */
+  --final-soft: rgba(255, 86, 86, .16);
+  --final-fg: #ffd6d6;
+  --exit: #5ae4aa;            /* VERDE: sigue en otro capítulo */
+  --exit-soft: rgba(90, 228, 170, .10);
+  --start: #40e4ff;
+  --start-soft: rgba(64, 228, 255, .12);
+  --edge: #6f8590;
+  --grid: rgba(147, 165, 174, .12);
+  --font-display: Bahnschrift, "Segoe UI", Tahoma, sans-serif;
+  --font-body: Tahoma, Verdana, "Segoe UI", sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+  --corte: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  color-scheme: dark;
 }
 html, body { height: 100%; }
 [hidden] { display: none !important; }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; }
 .app { height: 100%; display: flex; flex-direction: column; }
 header.top {
-  padding-block: 14px 10px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: flex; flex-direction: column; gap: 10px;
-  border-bottom: 1px solid var(--line); background: var(--surface);
+  padding-block: 16px 12px;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 12px;
+  background: var(--surface); position: relative;
+  border-bottom: 1px solid var(--line);
 }
-.titlebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
-h1 { font-family: var(--font-display); font-size: 1.35rem; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
-.stats { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.stats b { color: var(--fg); font-weight: 600; }
+/* La línea de abajo del encabezado, como la del título en el juego: cian que se apaga hacia los lados. */
+header.top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cian) 50%, transparent);
+}
+.titlebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; margin: 0;
+  text-transform: uppercase; letter-spacing: .22em; text-wrap: balance;
+}
+.stats { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stats b { color: var(--cian); font-weight: 600; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tabs { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
 .tab, .btn {
-  font: 500 13px var(--font-body); color: var(--fg); background: transparent;
-  border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer;
+  font: 500 13px var(--font-display); letter-spacing: .06em; color: var(--fg);
+  background: rgba(15, 26, 33, .6); border: 1px solid var(--line); border-radius: 0;
+  padding: 6px 12px; cursor: pointer; clip-path: var(--corte);
 }
-.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.tab:hover:not([aria-selected="true"]), .btn:hover { border-color: var(--accent); }
-.tab:focus-visible, .btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab { text-transform: uppercase; }
+.tab[aria-selected="true"] { background: var(--cian); border-color: var(--cian); color: var(--bg); font-weight: 600; }
+.tab:hover:not([aria-selected="true"]), .btn:hover { border-color: var(--cian); color: var(--cian); }
+.tab:focus-visible, .btn:focus-visible, input:focus-visible { outline: 2px solid var(--cian); outline-offset: 2px; }
 .btn[disabled] { opacity: .45; cursor: default; }
 .sep { flex: 1 1 auto; }
-.group { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-.group .label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 2px; }
+.group { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.group .label { font: 11px var(--font-display); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-right: 2px; }
 input#buscar {
-  font: 13px var(--font-mono); width: 11.5rem; padding: 6px 8px; border-radius: 6px;
-  border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+  font: 13px var(--font-mono); width: 11.5rem; padding: 6px 9px; border-radius: 0;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg); clip-path: var(--corte);
 }
+input#buscar::placeholder { color: var(--muted); }
 .main { flex: 1 1 auto; display: flex; min-height: 0; position: relative; }
 .lienzo { flex: 1 1 auto; position: relative; overflow: hidden; min-width: 0; touch-action: none; cursor: grab;
   background-color: var(--bg);
   background-image: radial-gradient(var(--grid) 1px, transparent 1px); background-size: 22px 22px; }
+/* Las orillas del lienzo se oscurecen, como la viñeta de las pantallas del juego. */
+.lienzo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(5, 10, 14, .55) 100%); }
 .lienzo.arrastrando { cursor: grabbing; }
 .lienzo svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.estado { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 15px; pointer-events: none; }
+.estado { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font: 15px var(--font-display); letter-spacing: .08em; pointer-events: none; }
 .verificacion {
-  position: absolute; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+  position: absolute; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 1;
+  background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--cian); padding: 8px 12px;
   font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; max-width: calc(100% - 24px);
+  clip-path: var(--corte);
 }
 .verificacion b { color: var(--fg); }
 .verificacion .ok { color: var(--exit); font-weight: 600; }
-.leyenda { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
+.leyenda { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); }
 .leyenda span { display: inline-flex; align-items: center; gap: 6px; }
-.sw { width: 14px; height: 10px; border-radius: 3px; display: inline-block; border: 1.5px solid; }
+.sw { width: 14px; height: 10px; border-radius: 2px; display: inline-block; border: 1.5px solid; }
 .sw.dec { background: var(--accent-soft); border-color: var(--accent); }
 .sw.aut { background: var(--auto-soft); border-color: var(--auto); border-style: dashed; }
-.sw.fin { background: var(--final); border-color: var(--final); border-radius: 8px; }
+.sw.fin { background: var(--final-soft); border-color: var(--final); border-radius: 8px; }
 .sw.sal { background: var(--exit-soft); border-color: var(--exit); }
 aside.panel {
   width: 340px; flex: 0 0 auto; border-left: 1px solid var(--line); background: var(--surface);
-  overflow-y: auto; padding: 16px; padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-y: auto; padding: 18px; padding-right: max(18px, env(safe-area-inset-right, 0px));
   display: flex; flex-direction: column; gap: 12px; min-width: 0;
 }
-.panel h2 { font-family: var(--font-display); font-size: 1.05rem; margin: 0; }
+.panel h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin: 0;
+  text-transform: uppercase; letter-spacing: .18em; color: var(--cian);
+}
 .panel .meta { font: 12px var(--font-mono); color: var(--muted); }
-.panel .texto { line-height: 1.55; margin: 0; }
-.panel .habla { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
-.panel ol { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 8px; }
+.panel .texto { line-height: 1.6; margin: 0; }
+.panel .habla { font: 12px var(--font-display); text-transform: uppercase; letter-spacing: .14em; color: var(--magenta); }
+.panel ol { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 9px; }
 .panel li { line-height: 1.45; }
+.panel li::marker { color: var(--accent); font-family: var(--font-mono); }
 .panel .req { display: block; font: 11.5px var(--font-mono); color: var(--auto); }
-.panel .dest { display: inline-block; margin-top: 2px; font: 12px var(--font-mono); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.panel .vacio { color: var(--muted); line-height: 1.5; }
+.panel .dest { display: inline-block; margin-top: 2px; font: 12px var(--font-mono); color: var(--cian); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.panel .vacio { color: var(--muted); line-height: 1.55; }
 .panel .cerrar { align-self: flex-end; }
 .aviso { font-size: 12px; color: var(--muted); }
 /* nodos del grafo */
 .n-dec rect.caja { fill: var(--accent-soft); stroke: var(--accent); }
 .n-aut rect.caja { fill: var(--auto-soft); stroke: var(--auto); stroke-dasharray: 5 3; }
-.n-fin rect.caja { fill: var(--final); stroke: var(--final); }
+.n-fin rect.caja { fill: var(--final-soft); stroke: var(--final); }
 .n-sal rect.caja { fill: var(--exit-soft); stroke: var(--exit); }
-.n-ini rect.caja { fill: var(--start); stroke: var(--start); }
+.n-ini rect.caja { fill: var(--start-soft); stroke: var(--start); }
 rect.caja { stroke-width: 1.5; }
 .nodo { cursor: pointer; }
 .nodo text { fill: var(--fg); font-family: var(--font-body); }
@@ -124,24 +134,29 @@ rect.caja { stroke-width: 1.5; }
 .nodo .to { font-size: 12px; fill: var(--muted); }
 .nodo .tnum { font-family: var(--font-mono); font-size: 11px; fill: var(--accent); font-weight: 600; }
 .n-aut .tnum { fill: var(--auto); }
-.n-fin text, .n-ini text { fill: var(--final-fg); font-weight: 600; font-size: 13px; }
+.n-fin text { fill: var(--final-fg); font-weight: 600; font-size: 13px; }
+.n-ini text { fill: var(--start); font-weight: 600; font-size: 13px; }
 .n-sal text { fill: var(--exit); font-weight: 600; font-size: 13px; }
+.nodo:hover rect.caja { stroke-width: 2.2; }
 .arista path { fill: none; stroke: var(--edge); stroke-width: 1.4; }
 .arista.auto path { stroke: var(--auto); stroke-dasharray: 6 4; }
 .arista rect { fill: var(--bg); stroke: var(--line); }
 .arista text { font: 600 11px var(--font-mono); fill: var(--muted); }
 .flecha { fill: var(--edge); }
 .flecha-auto { fill: var(--auto); }
-svg.foco .nodo, svg.foco .arista { opacity: .18; }
+svg.foco .nodo, svg.foco .arista { opacity: .16; }
 svg.foco .nodo.on, svg.foco .arista.on { opacity: 1; }
-svg.foco .arista.on path { stroke: var(--accent); stroke-width: 2.2; }
-.nodo.sel rect.caja { stroke-width: 3; }
+svg.foco .arista.on path { stroke: var(--cian); stroke-width: 2.2; }
+svg.foco .arista.on text { fill: var(--cian); }
+.nodo.sel rect.caja { stroke: var(--cian); stroke-width: 3; }
+.panel::-webkit-scrollbar { width: 8px; }
+.panel::-webkit-scrollbar-thumb { background: var(--line); }
 @media (max-width: 760px) {
   .main { flex-direction: column; }
   aside.panel { width: auto; border-left: 0; border-top: 1px solid var(--line); max-height: 42%; }
-  .verificacion { position: static; margin: 0; border-radius: 0; border-width: 1px 0 0; max-width: none; }
+  .verificacion { position: static; margin: 0; max-width: none; clip-path: none; }
 }
-@media (prefers-reduced-motion: no-preference) { .tab, .btn { transition: border-color .15s, background .15s; } }
+@media (prefers-reduced-motion: no-preference) { .tab, .btn { transition: border-color .15s, background .15s, color .15s; } }
 </style>
 
 <div class="app">
@@ -191,9 +206,9 @@ svg.foco .arista.on path { stroke: var(--accent); stroke-width: 2.2; }
 (function () {
   "use strict";
   const W_DEC = 268, PAD = 12, LH_Q = 17, LH_O = 18, MAX_Q = 3;
-  const FUENTE_Q = '500 13px Inter, "Segoe UI", Arial, sans-serif';
-  const FUENTE_O = '12px Inter, "Segoe UI", Arial, sans-serif';
-  const FUENTE_T = '600 13px Inter, "Segoe UI", Arial, sans-serif';
+  const FUENTE_Q = '500 13px Tahoma, Verdana, "Segoe UI", sans-serif';
+  const FUENTE_O = '12px Tahoma, Verdana, "Segoe UI", sans-serif';
+  const FUENTE_T = '600 13px Tahoma, Verdana, "Segoe UI", sans-serif';
   const elk = new ELK();
   const $ = (id) => document.getElementById(id);
   const svg = $("svg"), lienzo = $("lienzo");
@@ -548,21 +563,21 @@ svg.foco .arista.on path { stroke: var(--accent); stroke-width: 2.2; }
 
   // ---------- exportar ----------
   const COLORES_EXPORT = `
-    .n-dec rect.caja{fill:#fbe9db;stroke:#c2621a}.n-aut rect.caja{fill:#efe9f8;stroke:#6b4fa0;stroke-dasharray:5 3}
-    .n-fin rect.caja{fill:#8e2a2a;stroke:#8e2a2a}.n-sal rect.caja{fill:#e1f0e9;stroke:#2f6b55}.n-ini rect.caja{fill:#1f3f66;stroke:#1f3f66}
-    rect.caja{stroke-width:1.5}text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b2230}
-    .tid,.tnum,.arista text{font-family:"JetBrains Mono",Consolas,"Courier New",monospace}
-    .tid{font-size:11px;fill:#5b6577}.tq{font-size:13px;font-weight:500}.to{font-size:12px;fill:#5b6577}
-    .tnum{font-size:11px;fill:#c2621a;font-weight:600}.n-aut .tnum{fill:#6b4fa0}
-    .n-fin text,.n-ini text{fill:#fff;font-weight:600;font-size:13px}.n-sal text{fill:#2f6b55;font-weight:600;font-size:13px}
-    .arista path{fill:none;stroke:#7d8698;stroke-width:1.4}.arista.auto path{stroke:#6b4fa0;stroke-dasharray:6 4}
-    .arista rect{fill:#eef0f3;stroke:#c9cfd9}.arista text{font-size:11px;font-weight:600;fill:#5b6577}
-    .flecha{fill:#7d8698}.flecha-auto{fill:#6b4fa0}`;
+    .n-dec rect.caja{fill:rgba(255,176,72,.10);stroke:#ffb048}.n-aut rect.caja{fill:rgba(176,132,255,.10);stroke:#b084ff;stroke-dasharray:5 3}
+    .n-fin rect.caja{fill:rgba(255,86,86,.16);stroke:#ff5656}.n-sal rect.caja{fill:rgba(90,228,170,.10);stroke:#5ae4aa}.n-ini rect.caja{fill:rgba(64,228,255,.12);stroke:#40e4ff}
+    rect.caja{stroke-width:1.5}text{font-family:Tahoma,Verdana,"Segoe UI",sans-serif;fill:#dde7ea}
+    .tid,.tnum,.arista text{font-family:Consolas,"Courier New",monospace}
+    .tid{font-size:11px;fill:#93a5ae}.tq{font-size:13px;font-weight:500}.to{font-size:12px;fill:#93a5ae}
+    .tnum{font-size:11px;fill:#ffb048;font-weight:600}.n-aut .tnum{fill:#b084ff}
+    .n-fin text{fill:#ffd6d6;font-weight:600;font-size:13px}.n-ini text{fill:#40e4ff;font-weight:600;font-size:13px}.n-sal text{fill:#5ae4aa;font-weight:600;font-size:13px}
+    .arista path{fill:none;stroke:#6f8590;stroke-width:1.4}.arista.auto path{stroke:#b084ff;stroke-dasharray:6 4}
+    .arista rect{fill:#0f1a21;stroke:#34444d}.arista text{font-size:11px;font-weight:600;fill:#93a5ae}
+    .flecha{fill:#6f8590}.flecha-auto{fill:#b084ff}`;
   function svgSuelto(g, titulo) {
     const extra = 56;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.ceil(g.ancho)} ${Math.ceil(g.alto + extra)}" width="${Math.ceil(g.ancho)}" height="${Math.ceil(g.alto + extra)}" role="img" aria-label="${esc(titulo)}">` +
-      `<style>${COLORES_EXPORT}</style><rect width="100%" height="100%" fill="#ffffff"/>` +
-      `<text x="30" y="36" style="font-family:'Space Grotesk','Segoe UI',Arial,sans-serif;font-size:22px;font-weight:700">${esc(titulo)}</text>` +
+      `<style>${COLORES_EXPORT}</style><rect width="100%" height="100%" fill="#0f1a21"/>` +
+      `<text x="30" y="36" style="font-family:Bahnschrift,'Segoe UI',sans-serif;font-size:22px;font-weight:600;letter-spacing:.12em">${esc(titulo)}</text>` +
       `<g transform="translate(0,${extra})">${marcado(g)}</g></svg>`;
   }
   function tituloDe(clave) {
@@ -620,11 +635,11 @@ svg.foco .arista.on path { stroke: var(--accent); stroke-width: 2.2; }
       }
       const indice = claves.map((k) => `<a href="#${k}">${esc(k === "completo" ? "Juego completo" : DATOS.capitulos.find((c) => c.id === k).titulo)}</a>`).join("");
       const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
-        `<title>Esquema de rutas · Blade Runner 2049 RPG</title><style>body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:#eef0f3;color:#1b2230}` +
-        `header{padding:20px 24px;background:#fff;border-bottom:1px solid #c9cfd9;position:sticky;top:0}h1{margin:0 0 6px;font-size:22px}` +
-        `nav{display:flex;flex-wrap:wrap;gap:6px 14px}nav a{color:#c2621a}section{padding:20px 24px}h2{margin:0 0 4px}` +
-        `.marco{overflow:auto;background:#fff;border:1px solid #c9cfd9;border-radius:8px;margin-top:10px}.marco svg{display:block;max-width:none}` +
-        `.ley{font-size:13px;color:#5b6577;margin:6px 0}</style></head><body><header><h1>Esquema de rutas · Blade Runner 2049 RPG</h1>` +
+        `<title>Esquema de rutas · Blade Runner 2049 RPG</title><style>body{margin:0;font-family:Tahoma,Verdana,"Segoe UI",sans-serif;background:#0f1a21;color:#dde7ea}` +
+        `header{padding:20px 24px;background:#13212a;border-bottom:1px solid #40e4ff;position:sticky;top:0}h1{margin:0 0 6px;font-size:22px;font-family:Bahnschrift,'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.2em}` +
+        `nav{display:flex;flex-wrap:wrap;gap:6px 14px}nav a{color:#40e4ff}section{padding:20px 24px}h2{margin:0 0 4px}` +
+        `.marco{overflow:auto;background:#0f1a21;border:1px solid #34444d;border-radius:8px;margin-top:10px}.marco svg{display:block;max-width:none}` +
+        `.ley{font-size:13px;color:#93a5ae;margin:6px 0}</style></head><body><header><h1>Esquema de rutas · Blade Runner 2049 RPG</h1>` +
         `<p class="ley">${DATOS.totales.decisiones} decisiones · ${DATOS.totales.escenas} escenas · ${DATOS.totales.finales} finales. Caja ámbar: decisión del jugador, con sus opciones numeradas. Caja morada punteada: el juego elige el camino según la partida. Óvalo rojo: final. Caja verde: sigue en otro capítulo. "todas": cualquier opción lleva ahí. 🔒: la opción pide un requisito.</p>` +
         `<nav>${indice}</nav></header>${secciones.join("")}</body></html>`;
       await guardar("esquema-de-rutas.html", html);
