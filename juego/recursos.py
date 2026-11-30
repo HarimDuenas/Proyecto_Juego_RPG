@@ -41,6 +41,11 @@ def imagen(carpeta, nombre, tamano):
     return _imagenes[clave]
 
 
+def existe(carpeta, nombre):
+    """True si la imagen ya está en assets/, con cualquiera de las extensiones."""
+    return _buscar(carpeta, nombre) is not None
+
+
 def _cargar(carpeta, nombre, tamano):
     ruta = _buscar(carpeta, nombre)
     if ruta is None:

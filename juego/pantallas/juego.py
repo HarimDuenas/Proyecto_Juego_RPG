@@ -131,7 +131,8 @@ class PantallaJuego:
             fondo = recursos.imagen("fondos", escena.fondo, (config.ANCHO, config.ALTO))
             superficie.blit(fondo, (0, 0))
 
-        if escena.personaje:
+        # Si el retrato todavía no existe no se dibuja nada, para no tapar la escena.
+        if escena.personaje and recursos.existe("personajes", escena.personaje):
             personaje = recursos.imagen("personajes", escena.personaje, TAMANO_PERSONAJE)
             superficie.blit(
                 personaje, personaje.get_rect(midbottom=(config.ANCHO // 2, config.ALTO))
