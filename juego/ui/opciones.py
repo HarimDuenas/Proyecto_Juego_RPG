@@ -154,23 +154,25 @@ class ListaOpciones:
                 continue
             apagado = indice in self.apagadas
             elegido = indice == self.seleccion and not apagado
-            # Entra desde la izquierda mientras se hace visible.
-            caja = rect.move(round(-30 * (1 - avance)), 0)
-
+            # El botón se arma aparte para que el borde y el texto aparezcan juntos.
+            boton = pygame.Surface(rect.size, pygame.SRCALPHA)
+            caja = boton.get_rect()
             if elegido:
-                efectos.panel(superficie, caja, (30, 48, 58), round(240 * avance), config.COLOR_ACENTO, 2)
-                pygame.draw.rect(superficie, config.COLOR_ACENTO, (caja.x + 8, caja.y + 10, 4, caja.h - 20))
+                efectos.panel(boton, caja, (30, 48, 58), 240, config.COLOR_ACENTO, 2)
+                pygame.draw.rect(boton, config.COLOR_ACENTO, (8, 10, 4, caja.h - 20))
             else:
                 borde = config.COLOR_LINEA if apagado else (88, 106, 116)
-                efectos.panel(superficie, caja, None, round(215 * avance), borde, 1)
+                efectos.panel(boton, caja, None, 215, borde, 1)
             color = (88, 102, 110) if apagado else config.COLOR_TEXTO
 
-            y = caja.y + 12
+            y = 12
             for linea in lineas:
-                renglon = self.fuente.render(linea, True, color)
-                renglon.set_alpha(round(255 * avance))
-                superficie.blit(renglon, (caja.x + MARGEN + 4, y))
+                boton.blit(self.fuente.render(linea, True, color), (MARGEN + 4, y))
                 y += ALTO_RENGLON
+
+            # Entra desde la izquierda mientras se hace visible.
+            boton.set_alpha(round(255 * avance))
+            superficie.blit(boton, rect.move(round(-30 * (1 - avance)), 0))
 
     def _dibujar_texto(self, superficie):
         if not self.botones:
