@@ -14,6 +14,8 @@ EXTENSIONES = (".png", ".jpg", ".jpeg")
 # usa la suya. Tahoma viene en todo Windows. No se usa Segoe UI ni Arial porque
 # Pygame, al pedirlas por nombre, agarra sus variantes delgadas.
 FUENTES = "tahoma,verdana,dejavusans,freesans"
+# Para títulos y etiquetas. Bahnschrift viene en Windows 10 y 11.
+FUENTES_TITULO = "bahnschrift,tahoma,dejavusans"
 
 _imagenes = {}
 _fuentes = {}
@@ -26,6 +28,16 @@ def fuente(tamano, negrita=False):
         if not pygame.font.get_init():
             pygame.font.init()
         _fuentes[clave] = pygame.font.SysFont(FUENTES, tamano, bold=negrita)
+    return _fuentes[clave]
+
+
+def fuente_titulo(tamano):
+    """La fuente de los títulos, los menús y las etiquetas."""
+    clave = ("titulo", tamano)
+    if clave not in _fuentes:
+        if not pygame.font.get_init():
+            pygame.font.init()
+        _fuentes[clave] = pygame.font.SysFont(FUENTES_TITULO, tamano)
     return _fuentes[clave]
 
 

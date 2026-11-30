@@ -83,4 +83,6 @@ MAX_LETRAS_OPCION = 110
 COLOR_FONDO = (15, 26, 33)
 COLOR_TEXTO = (221, 231, 234)
 COLOR_TEXTO_SUAVE = (147, 165, 174)
-COLOR_ACENTO = (241, 154, 76)
+COLOR_ACENTO = (64, 228, 255)     # cian neón, como los anuncios de la ciudad
+COLOR_ACENTO_2 = (255, 64, 170)   # magenta neón, para detalles y el glitch
+COLOR_LINEA = (52, 68, 77)
