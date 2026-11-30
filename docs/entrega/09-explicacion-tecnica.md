@@ -28,7 +28,7 @@ El código está en `main.py` y en la carpeta `juego/`, y la historia en `histor
 | 2.1 Introducción | La cinemática de `historia/cinematica.json`, que sale en cada partida nueva, y el prólogo, `historia/prologo.json` |
 | 2.2 Coherencia | Cualquier ruta termina en uno de los 12 finales; el validador revisa que ninguna escena se quede sin salida |
 | 2.3 Claridad de opciones | `juego/ui/opciones.py`, líneas 65 y 127 a 130, y la pantalla de Instrucciones, `juego/pantallas/instrucciones.py` |
-| 2.4 Demostración | Esta explicación y el video de demostración |
+| 2.4 Demostración | Esta explicación y el video de demostración, en la carpeta `docs/` |
 | 3.1 Decisiones | `py -m juego.validador`: 341 de 300 |
 | 3.2 Dos opciones o más | Ninguna decisión tiene menos de dos; se ve en cualquier capítulo de `historia/` y en el esquema |
 | 3.3 Consecuencias | Ejemplo de la ruta de Freysa, más abajo |
@@ -39,8 +39,6 @@ El código está en `main.py` y en la carpeta `juego/`, y la historia en `histor
 | 4.4 Funciones | 245 funciones y métodos y 30 clases en `juego/` |
 | 4.5 Ciclos | `juego/app.py`, línea 219, y `juego/estado.py`, líneas 116 a 121 |
 | 4.6 Validación de datos | `juego/ui/opciones.py`, líneas 127 a 130, y `juego/guardado.py`, líneas 81 a 90 |
-
-> **[ Pendiente: agregar dónde queda el video de demostración del 2.4 ]**
 
 ## Cómo está organizado
 
