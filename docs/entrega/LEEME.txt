@@ -1,0 +1,18 @@
+Esquema de rutas - Baseline
+
+Abre esquema-de-decisiones.html con doble clic (Chrome, Edge o Firefox).
+Necesita internet la primera vez que se abre, para cargar el motor que acomoda el diagrama.
+
+- Arriba eliges el capítulo o "Juego completo" (las 341 decisiones en un solo diagrama).
+- Arrastra para moverte; rueda del mouse o botones - / + para el zoom; "Ajustar" para verlo entero.
+- Toca una caja para ver el texto completo de la escena y a dónde lleva cada opción.
+- En el cuadro "Ir a escena" escribe un id (por ejemplo c4_a12) y Enter.
+
+Cómo se lee:
+- Caja ámbar: decisión del jugador, con sus opciones numeradas.
+- Número sobre una flecha: la opción que lleva por ahí. "todas" = cualquier opción lleva ahí.
+- Caja morada punteada: el juego elige el camino solo según la partida.
+- Óvalo rojo: un final. Caja verde: sigue en otro capítulo.
+- Candado: la opción pide un requisito.
+
+Abajo a la izquierda sale la comprobación: líneas encimadas, líneas sobre cajas y cruces.
