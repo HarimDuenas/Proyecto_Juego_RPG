@@ -559,13 +559,13 @@
     {
       "id": "c1_o13",
       "fondo": "comisaria_oficina",
-      "texto": "Tienes un caballo de madera, chico, tallado a mano. Unos niños más grandes te lo quieren quitar. Corres por una nave llena de hornos apagados.",
+      "texto": "Tienes un caballo de madera, chico, tallado a mano. Unos niños más grandes te lo quieren quitar. Corres por una nave llena de calderas apagadas.",
       "ir_a": "c1_o14"
     },
     {
       "id": "c1_o14",
       "fondo": "comisaria_oficina",
-      "texto": "Lo escondes dentro de un horno, entre la ceniza. Te alcanzan y te pegan entre todos. No dices dónde está.",
+      "texto": "Lo escondes dentro de una caldera, entre la ceniza. Te alcanzan y te pegan entre todos. No dices dónde está.",
       "ir_a": "c1_o15"
     },
     {
