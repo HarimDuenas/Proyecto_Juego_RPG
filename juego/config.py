@@ -90,3 +90,37 @@ COLOR_TEXTO_SUAVE = (147, 165, 174)
 COLOR_ACENTO = (64, 228, 255)     # cian neón, como los anuncios de la ciudad
 COLOR_ACENTO_2 = (255, 64, 170)   # magenta neón, para detalles y el glitch
 COLOR_LINEA = (52, 68, 77)
+
+# Más colores, cada uno con su uso, para que la interfaz no sea de un solo tono.
+AMBAR = (255, 176, 72)
+AZUL = (96, 150, 255)
+MAGENTA = (255, 64, 170)
+VERDE = (90, 228, 170)
+ROJO = (255, 86, 86)
+VIOLETA = (176, 132, 255)
+DORADO = (232, 196, 92)
+GRIS_CLARO = (196, 210, 216)
+
+# Cada estadística tiene su color en la barra de arriba.
+COLORES_ESTADISTICAS = {
+    "humanidad": AMBAR,
+    "lealtad": AZUL,
+    "desviacion": MAGENTA,
+    "pistas": VERDE,
+    "rastro": ROJO,
+}
+
+# La pestaña del nombre lleva el color de quien habla. Los demás van en gris claro.
+COLORES_PERSONAJES = {
+    "L": COLOR_ACENTO,
+    "Luv": ROJO,
+    "Joshi": AZUL,
+    "Joi": MAGENTA,
+    "Wallace": DORADO,
+    "Deckard": AMBAR,
+    "Ana": VIOLETA,
+    "Freysa": VERDE,
+    "Sapper Morton": VERDE,
+    "Mariette": MAGENTA,
+    "Mister Cotton": AMBAR,
+}

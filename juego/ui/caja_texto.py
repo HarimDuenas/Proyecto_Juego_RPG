@@ -102,9 +102,10 @@ class CajaTexto:
         nombre = self.fuente_nombre.render(self.habla, True, config.COLOR_FONDO)
         ancho = nombre.get_width() + 2 * MARGEN
         x, y = self.rect.x, self.tope + 2
-        # Pestaña de neón con el lado derecho en diagonal.
+        # Pestaña del color del personaje, con el lado derecho en diagonal.
+        color = config.COLORES_PERSONAJES.get(self.habla, config.GRIS_CLARO)
         pygame.draw.polygon(
-            superficie, config.COLOR_ACENTO,
+            superficie, color,
             [(x, y), (x + ancho, y), (x + ancho + 18, y + ALTO_PESTANA - 2), (x, y + ALTO_PESTANA - 2)],
         )
         superficie.blit(nombre, (x + MARGEN, y + 5))

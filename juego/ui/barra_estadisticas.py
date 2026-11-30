@@ -41,11 +41,12 @@ class BarraEstadisticas:
 
             texto = self.fuente.render(etiqueta.upper(), True, config.COLOR_TEXTO_SUAVE)
             superficie.blit(texto, (x, 8))
-            numero = self.fuente_valor.render(str(valor), True, config.COLOR_ACENTO)
+            color_propio = config.COLORES_ESTADISTICAS[nombre]
+            numero = self.fuente_valor.render(str(valor), True, color_propio)
             superficie.blit(numero, (x + ancho_barra - numero.get_width(), 5))
 
             llenos = round(valor * SEGMENTOS / config.ESTADISTICA_MAX)
             paso = ancho_barra / SEGMENTOS
             for s in range(SEGMENTOS):
-                color = config.COLOR_ACENTO if s < llenos else config.COLOR_LINEA
+                color = color_propio if s < llenos else config.COLOR_LINEA
                 pygame.draw.rect(superficie, color, (round(x + s * paso), 30, round(paso) - 2, 6))

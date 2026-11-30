@@ -9,9 +9,12 @@ Las tarjetas se arman una sola vez al abrir la pantalla, como la ficha de
 logro, para no dibujar el texto en cada cuadro.
 """
 
+import math
+
 import pygame
 
 from juego import config, recursos
+from juego.ui import efectos
 from juego.ui.texto import partir_en_lineas
 
 COLUMNAS = 6
@@ -27,11 +30,10 @@ ALTO_TARJETA = (
     config.ALTO - MARGEN_ARRIBA - MARGEN_ABAJO - SEPARACION * (FILAS - 1)
 ) // FILAS
 
-COLOR_TARJETA = (24, 38, 46)
-COLOR_TARJETA_APAGADA = (18, 30, 37)
-COLOR_BORDE = (52, 68, 77)
-COLOR_BLOQUEADO = (88, 102, 110)
-COLOR_VELO = (8, 15, 20)
+CORTE = 14
+COLOR_BORDE = (40, 56, 65)
+COLOR_BLOQUEADO = (74, 90, 99)
+COLOR_FINAL = config.AMBAR   # los finales van en ámbar; los demás logros, en cian
 
 # El nombre del archivo de cada final, tal como está en docs/05-assets.md.
 IMAGENES_DE_FINAL = {
@@ -53,105 +55,103 @@ IMAGENES_DE_FINAL = {
 class PantallaLogros:
     def __init__(self, app):
         self.app = app
-        self.fuente_titulo = recursos.fuente(40, negrita=True)
-        self.fuente_chica = recursos.fuente(18)
-        self.fuente_nombre = recursos.fuente(16, negrita=True)
+        self.fuente_titulo = recursos.fuente_titulo(40)
+        self.fuente_etiqueta = recursos.fuente_titulo(13)
+        self.fuente_chica = recursos.fuente_titulo(14)
         self.fuente_frase = recursos.fuente(13)
         self.fuente_final = recursos.fuente(12)
-        self.fuente_bloqueado = recursos.fuente(28, negrita=True)
+        self.fuente_bloqueado = recursos.fuente_titulo(22)
 
         ids = {logro.id for logro in app.logros}
         self.desbloqueados = set(app.logros_desbloqueados) & ids
         self.tarjetas = [self._armar_tarjeta(logro) for logro in app.logros]
+        self._armar_fondo()
+        self._inicio = pygame.time.get_ticks()
 
     @property
     def cuenta(self):
         """Cuántos logros lleva el jugador y cuántos hay."""
         return len(self.desbloqueados), len(self.app.logros)
 
+    def _armar_fondo(self):
+        # El departamento de L, desenfocado y oscuro, para que resalten las tarjetas.
+        fondo = recursos.imagen("fondos", "departamento_l", (config.ANCHO, config.ALTO))
+        self.fondo = efectos.desenfocar(fondo)
+        velo = pygame.Surface((config.ANCHO, config.ALTO), pygame.SRCALPHA)
+        velo.fill((*config.COLOR_FONDO, 205))
+        self.fondo.blit(velo, (0, 0))
+        self.fondo.blit(efectos.vineta(fuerza=160), (0, 0))
+
     # --- Las tarjetas ------------------------------------------------------
 
     def _armar_tarjeta(self, logro):
         if logro.id not in self.desbloqueados:
-            return self._tarjeta_bloqueada()
-        if logro.es_de_final:
-            return self._tarjeta_de_final(logro)
-        return self._tarjeta_normal(logro)
+            tarjeta = self._tarjeta_bloqueada()
+        elif logro.es_de_final:
+            tarjeta = self._tarjeta_de_final(logro)
+        else:
+            tarjeta = self._tarjeta_normal(logro)
+        # Las esquinas cortadas, como el resto de la interfaz.
+        mascara = pygame.Surface(tarjeta.get_size(), pygame.SRCALPHA)
+        pygame.draw.polygon(
+            mascara, (255, 255, 255, 255), efectos.puntos_cortados((0, 0, ANCHO_TARJETA, ALTO_TARJETA), CORTE)
+        )
+        tarjeta.blit(mascara, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
+        return tarjeta
 
     def _tarjeta_bloqueada(self):
-        tarjeta = self._tarjeta_vacia(COLOR_TARJETA_APAGADA)
+        tarjeta = pygame.Surface((ANCHO_TARJETA, ALTO_TARJETA), pygame.SRCALPHA)
+        tarjeta.fill((12, 21, 27, 225))
+        # Rayado diagonal tenue y un candado.
+        for x in range(-ALTO_TARJETA, ANCHO_TARJETA, 9):
+            pygame.draw.line(tarjeta, (28, 42, 50), (x, ALTO_TARJETA), (x + ALTO_TARJETA, 0))
+        centro_x, centro_y = ANCHO_TARJETA // 2, ALTO_TARJETA // 2 - 10
+        pygame.draw.rect(tarjeta, COLOR_BLOQUEADO, (centro_x - 12, centro_y - 2, 24, 19), border_radius=3)
+        pygame.draw.arc(tarjeta, COLOR_BLOQUEADO, (centro_x - 8, centro_y - 15, 16, 22), 0, math.pi, 3)
         texto = self.fuente_bloqueado.render("????", True, COLOR_BLOQUEADO)
-        tarjeta.blit(texto, texto.get_rect(center=tarjeta.get_rect().center))
+        tarjeta.blit(texto, texto.get_rect(center=(centro_x, centro_y + 38)))
         return tarjeta
 
     def _tarjeta_normal(self, logro):
-        tarjeta = self._tarjeta_vacia(COLOR_TARJETA)
-        self._poner_nombre(tarjeta, logro.nombre, MARGEN_TARJETA)
-        pygame.draw.line(
-            tarjeta,
-            COLOR_BORDE,
-            (MARGEN_TARJETA, 34),
-            (ANCHO_TARJETA - MARGEN_TARJETA, 34),
-        )
-        self._poner_frase(
-            tarjeta,
-            logro.descripcion,
-            self.fuente_frase,
-            y=42,
-            maximo=4,
-            alto=17,
-        )
+        tarjeta = pygame.Surface((ANCHO_TARJETA, ALTO_TARJETA), pygame.SRCALPHA)
+        tarjeta.fill((22, 38, 47, 235))
+        pygame.draw.rect(tarjeta, config.COLOR_ACENTO, (0, 0, ANCHO_TARJETA, 3))
+        # Insignia de rombo antes del nombre.
+        pygame.draw.polygon(tarjeta, config.COLOR_ACENTO, [(20, 11), (30, 21), (20, 31), (10, 21)])
+        pygame.draw.polygon(tarjeta, config.COLOR_FONDO, [(20, 16), (25, 21), (20, 26), (15, 21)])
+        self._poner_nombre(tarjeta, logro.nombre, 38, 13, config.COLOR_ACENTO, ANCHO_TARJETA - 46)
+        self._poner_frase(tarjeta, logro.descripcion, self.fuente_frase, y=42, maximo=4, alto=17)
         return tarjeta
 
     def _tarjeta_de_final(self, logro):
-        """La imagen del final de fondo, oscurecida para que se lea el texto."""
-        tarjeta = self._tarjeta_vacia(COLOR_TARJETA)
-        nombre_imagen = IMAGENES_DE_FINAL.get(logro.final, "final_bloqueado")
-        imagen = _imagen_de_final(nombre_imagen)
+        """La imagen del final de fondo, oscurecida abajo para que se lea el texto."""
+        tarjeta = pygame.Surface((ANCHO_TARJETA, ALTO_TARJETA), pygame.SRCALPHA)
+        tarjeta.fill((22, 38, 47, 235))
+        imagen = _imagen_de_final(IMAGENES_DE_FINAL.get(logro.final, "final_bloqueado"))
         if imagen is not None:
             tarjeta.blit(imagen, (0, 0))
-            velo = pygame.Surface((ANCHO_TARJETA, ALTO_TARJETA), pygame.SRCALPHA)
-            velo.fill((*COLOR_VELO, 120))
-            tarjeta.blit(velo, (0, 0))
+        # El degradado va en su propia capa: pygame.draw no mezcla, reemplaza los píxeles.
+        degradado = pygame.Surface((ANCHO_TARJETA, ALTO_TARJETA), pygame.SRCALPHA)
+        for y in range(ALTO_TARJETA):
+            alfa = int(235 * max(0, (y - 30) / (ALTO_TARJETA - 30)) ** 0.8)
+            pygame.draw.line(degradado, (*config.COLOR_FONDO, alfa), (0, y), (ANCHO_TARJETA, y))
+        tarjeta.blit(degradado, (0, 0))
 
-            # Banda de abajo para que el nombre y la frase no se pierdan en la imagen.
-            banda = pygame.Surface((ANCHO_TARJETA, 80), pygame.SRCALPHA)
-            banda.fill((*COLOR_VELO, 205))
-            tarjeta.blit(banda, (0, ALTO_TARJETA - 80))
-
-        if imagen is not None:
-            self._poner_nombre(tarjeta, logro.nombre, ALTO_TARJETA - 76)
-            self._poner_frase(
-                tarjeta,
-                logro.descripcion,
-                self.fuente_final,
-                y=ALTO_TARJETA - 58,
-                maximo=3,
-                alto=15,
-            )
-        else:
-            # Todavía no hay imagen: se ve como una tarjeta normal.
-            self._poner_nombre(tarjeta, logro.nombre, MARGEN_TARJETA)
-            self._poner_frase(
-                tarjeta,
-                logro.descripcion,
-                self.fuente_frase,
-                y=42,
-                maximo=4,
-                alto=17,
-            )
-        pygame.draw.rect(tarjeta, config.COLOR_ACENTO, tarjeta.get_rect(), width=1)
+        etiqueta = self.fuente_etiqueta.render("FINAL", True, config.COLOR_FONDO)
+        ancho = etiqueta.get_width() + 18
+        pygame.draw.polygon(tarjeta, COLOR_FINAL, [(0, 0), (ancho, 0), (ancho - 8, 18), (0, 18)])
+        tarjeta.blit(etiqueta, (6, 1))
+        self._poner_nombre(tarjeta, logro.nombre, MARGEN_TARJETA, ALTO_TARJETA - 70, COLOR_FINAL, ANCHO_TARJETA - 20)
+        self._poner_frase(tarjeta, logro.descripcion, self.fuente_final, y=ALTO_TARJETA - 50, maximo=3, alto=15)
         return tarjeta
 
-    def _tarjeta_vacia(self, color):
-        tarjeta = pygame.Surface((ANCHO_TARJETA, ALTO_TARJETA), pygame.SRCALPHA)
-        tarjeta.fill(color)
-        pygame.draw.rect(tarjeta, COLOR_BORDE, tarjeta.get_rect(), width=1)
-        return tarjeta
-
-    def _poner_nombre(self, tarjeta, nombre, y):
-        texto = self.fuente_nombre.render(nombre, True, config.COLOR_ACENTO)
-        tarjeta.blit(texto, (MARGEN_TARJETA, y))
+    def _poner_nombre(self, tarjeta, nombre, x, y, color, ancho):
+        # Si el nombre es largo, la letra se achica hasta que quepa.
+        for tamano in (15, 14, 13, 12):
+            fuente = recursos.fuente(tamano, negrita=True)
+            if fuente.size(nombre)[0] <= ancho:
+                break
+        tarjeta.blit(fuente.render(nombre, True, color), (x, y))
 
     def _poner_frase(self, tarjeta, frase, fuente, y, maximo, alto):
         for renglon in _renglones(frase, fuente, ANCHO_TARJETA - 2 * MARGEN_TARJETA, maximo):
@@ -169,20 +169,58 @@ class PantallaLogros:
         pass
 
     def dibujar(self, superficie):
-        superficie.fill(config.COLOR_FONDO)
+        superficie.blit(self.fondo, (0, 0))
+        self._dibujar_encabezado(superficie)
+        segundos = (pygame.time.get_ticks() - self._inicio) / 1000
 
-        hechos, total = self.cuenta
-        titulo = self.fuente_titulo.render(f"Logros {hechos} / {total}", True, config.COLOR_ACENTO)
-        superficie.blit(titulo, titulo.get_rect(center=(config.ANCHO // 2, 62)))
-
-        for indice, tarjeta in enumerate(self.tarjetas):
+        for indice, (logro, tarjeta) in enumerate(zip(self.app.logros, self.tarjetas)):
+            # Aparecen una tras otra, subiendo un poco.
+            avance = efectos.suavizar((segundos - indice * 0.03) / 0.3)
+            if avance <= 0:
+                continue
             fila, columna = divmod(indice, COLUMNAS)
             x = MARGEN_LADOS + columna * (ANCHO_TARJETA + SEPARACION)
-            y = MARGEN_ARRIBA + fila * (ALTO_TARJETA + SEPARACION)
+            y = MARGEN_ARRIBA + fila * (ALTO_TARJETA + SEPARACION) + round(14 * (1 - avance))
+            tarjeta.set_alpha(round(255 * avance))
             superficie.blit(tarjeta, (x, y))
 
-        ayuda = self.fuente_chica.render("Esc para volver", True, config.COLOR_TEXTO_SUAVE)
-        superficie.blit(ayuda, ayuda.get_rect(center=(config.ANCHO // 2, config.ALTO - 34)))
+            if logro.id not in self.desbloqueados:
+                borde, grueso = COLOR_BORDE, 1
+            elif logro.es_de_final:
+                borde, grueso = COLOR_FINAL, 2
+            else:
+                borde, grueso = config.COLOR_ACENTO, 1
+            pygame.draw.polygon(
+                superficie, borde, efectos.puntos_cortados((x, y, ANCHO_TARJETA - 1, ALTO_TARJETA - 1), CORTE), grueso
+            )
+
+        ayuda = efectos.texto_espaciado("ESC PARA VOLVER", self.fuente_chica, config.COLOR_TEXTO_SUAVE, 3)
+        superficie.blit(ayuda, ayuda.get_rect(center=(config.ANCHO // 2, config.ALTO - 30)))
+
+    def _dibujar_encabezado(self, superficie):
+        hechos, total = self.cuenta
+        titulo = efectos.texto_espaciado("LOGROS", self.fuente_titulo, config.COLOR_TEXTO, 10)
+        superficie.blit(titulo, (MARGEN_LADOS, 28))
+        numero = self.fuente_titulo.render(str(hechos), True, config.COLOR_ACENTO)
+        x = MARGEN_LADOS + titulo.get_width() + 28
+        superficie.blit(numero, (x, 28))
+        de = recursos.fuente_titulo(22).render(f"/ {total}", True, config.COLOR_TEXTO_SUAVE)
+        superficie.blit(de, (x + numero.get_width() + 8, 44))
+
+        # Barra de avance en cuadritos: primero los finales, en ámbar, y luego los demás.
+        de_final = [logro for logro in self.app.logros if logro.es_de_final]
+        finales = sum(1 for logro in de_final if logro.id in self.desbloqueados)
+        x0 = config.ANCHO - MARGEN_LADOS - total * 14
+        for indice in range(total):
+            if indice < finales:
+                color = COLOR_FINAL
+            elif indice < hechos:
+                color = config.COLOR_ACENTO
+            else:
+                color = config.COLOR_LINEA
+            pygame.draw.rect(superficie, color, (x0 + indice * 14, 40, 10, 8))
+        texto = f"FINALES {finales} / {len(de_final)}      OTROS {hechos - finales} / {total - len(de_final)}"
+        superficie.blit(self.fuente_etiqueta.render(texto, True, config.COLOR_TEXTO_SUAVE), (x0, 58))
 
 
 def _imagen_de_final(nombre):
