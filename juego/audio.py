@@ -82,7 +82,7 @@ def poner_volumen(tipo, valor):
     if tipo == "musica":
         pygame.mixer.music.set_volume(volumenes["musica"])
     elif tipo == "ambiente" and _ambiente:
-        _ambiente[1].set_volume(volumenes["ambiente"] * _factor(_ambiente[0]))
+        _ambiente[2].set_volume(volumenes["ambiente"] * _factor(_ambiente[0]))
 
 
 # --- Música y ambiente -------------------------------------------------------
@@ -90,7 +90,7 @@ def poner_volumen(tipo, valor):
 FUNDIDO_MS = 1200          # cuánto tarda en entrar o salir la música y el ambiente
 
 _musica = None             # el nombre de la que suena ahora
-_ambiente = None           # (nombre, canal) del sonido de fondo que suena ahora
+_ambiente = None           # (nombre, canal, sonido) del fondo que suena ahora
 _sonidos = {}              # los ambientes ya cargados, para no leerlos otra vez
 
 
@@ -152,10 +152,12 @@ def ambiente(nombre):
     sonido = _sonido_de_ambiente(nombre) if nombre else None
     if sonido is None:
         return
+    # El volumen va en el sonido y no en el canal: el fundido de entrada lleva el
+    # canal al máximo y borraría el volumen que eligió el jugador.
+    sonido.set_volume(volumenes["ambiente"] * _factor(nombre))
     canal = sonido.play(-1, fade_ms=FUNDIDO_MS)
     if canal:
-        canal.set_volume(volumenes["ambiente"] * _factor(nombre))
-        _ambiente = (nombre, canal)
+        _ambiente = (nombre, canal, sonido)
 
 
 def _zumbido():

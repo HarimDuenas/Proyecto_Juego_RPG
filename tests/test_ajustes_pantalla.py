@@ -1,6 +1,7 @@
 """Pruebas de la pantalla de Ajustes."""
 
 import pygame
+import pytest
 
 from juego import audio
 from juego.pantallas import ajustes as pantalla_ajustes
@@ -47,3 +48,14 @@ def test_el_volumen_no_se_sale_de_0_a_1():
 def test_se_dibuja_desde_el_menu_y_desde_la_pausa(ventana, app_de_prueba):
     PantallaAjustes(app_de_prueba).dibujar(ventana)
     PantallaAjustes(app_de_prueba, desde_la_pausa=True).dibujar(ventana)
+
+
+def test_el_volumen_del_ambiente_se_mantiene_al_cambiar_de_lugar(ventana):
+    audio.iniciar({"ambiente": 0.1})
+    if not audio._activo:
+        pytest.skip("Esta computadora no tiene sonido.")
+    audio.ambiente("lluvia")
+    audio.ambiente("ambiente_mar")
+    assert round(audio._ambiente[2].get_volume(), 1) == 0.1
+    audio.ambiente(None)
+    audio.poner_volumen("ambiente", 0.5)
