@@ -12,7 +12,7 @@ def test_con_python_las_partidas_se_guardan_en_el_proyecto():
 
 def test_en_el_exe_las_partidas_se_guardan_junto_al_exe(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "frozen", True, raising=False)
-    monkeypatch.setattr(sys, "executable", str(tmp_path / "BladeRunner2049.exe"))
+    monkeypatch.setattr(sys, "executable", str(tmp_path / "Baseline.exe"))
     try:
         importlib.reload(config)
         assert config.CARPETA_GUARDADO == tmp_path / "guardado"

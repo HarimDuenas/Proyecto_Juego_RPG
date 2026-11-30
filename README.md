@@ -2,7 +2,7 @@
   <img src="assets/cinematica/intro_01.jpg" alt="Los Ángeles de noche, con lluvia y anuncios gigantes" width="100%">
 </p>
 
-<h1 align="center">Blade Runner 2049 · RPG</h1>
+<h1 align="center">Baseline</h1>
 
 <p align="center">
   Juego de decisiones hecho en Python con Pygame<br>
@@ -44,7 +44,7 @@ Arriba van las cinco estadísticas de L, en medio las opciones numeradas y abajo
 
 ### Con el ejecutable, sin instalar Python
 
-1. Bajar `BladeRunner2049.exe` de la [última versión](https://github.com/HarimDuenas/Proyecto_Juego_RPG/releases/latest). También está en la carpeta [`ejecutable/`](ejecutable/) del repositorio.
+1. Bajar `Baseline.exe` de la [última versión](https://github.com/HarimDuenas/Proyecto_Juego_RPG/releases/latest). También está en la carpeta [`ejecutable/`](ejecutable/) del repositorio.
 2. Abrirlo con doble clic. Si Windows muestra «Windows protegió tu PC», elegir «Más información» y luego «Ejecutar de todas formas»; sale porque el ejecutable no está firmado.
 
 La primera vez tarda unos segundos en abrir. Las partidas y los logros se guardan en una carpeta `guardado` que se crea junto al ejecutable.
@@ -76,14 +76,14 @@ py main.py
 
 ### Armar el ejecutable
 
-Se arma con PyInstaller y la receta `BladeRunner2049.spec`. Tarda unos segundos y queda en `dist\BladeRunner2049.exe`:
+Se arma con PyInstaller y la receta `Baseline.spec`. Tarda unos segundos y queda en `dist\Baseline.exe`:
 
 ```
 py -m pip install pyinstaller
 ```
 
 ```
-py -m PyInstaller BladeRunner2049.spec
+py -m PyInstaller Baseline.spec
 ```
 
 ## Cómo comprobar que todo está bien
@@ -127,7 +127,7 @@ tests/             las pruebas automáticas
 herramientas/      el simulador de finales y el script que limpia los retratos
 docs/              la documentación
 ejecutable/        el juego ya armado como .exe
-BladeRunner2049.spec   la receta para armar el .exe
+Baseline.spec      la receta para armar el .exe
 ```
 
 La historia no está escrita dentro del código: cada capítulo es un JSON con sus escenas y opciones, y el mismo código sirve para todos.

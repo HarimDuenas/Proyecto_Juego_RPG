@@ -12,11 +12,11 @@ ANCHO = 1280
 ALTO = 720
 FPS = 60
 
-# El título definitivo está por confirmar (ver docs/01-historia.md).
-TITULO = "Blade Runner 2049 · RPG"
+# El nombre del juego (ver docs/01-historia.md).
+TITULO = "Baseline"
 # Cómo se reparte el título en la pantalla de inicio.
-TITULO_ARRIBA = "Blade Runner"
-TITULO_GRANDE = "2049"
+TITULO_ARRIBA = "Expediente LS4-7.2"
+TITULO_GRANDE = "BASELINE"
 SUBTITULO = "Un juego de decisiones"
 SUBTITULO_CINEMATICA = "Que comience..."
 

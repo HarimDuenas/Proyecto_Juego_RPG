@@ -1,6 +1,6 @@
 # Receta de PyInstaller para armar el juego como un solo .exe. Se arma con:
-#   .venv\Scripts\python -m PyInstaller BladeRunner2049.spec
-# y queda en dist\BladeRunner2049.exe. Las partidas se guardan junto al .exe.
+#   .venv\Scripts\python -m PyInstaller Baseline.spec
+# y queda en dist\Baseline.exe. Las partidas se guardan junto al .exe.
 
 a = Analysis(
     ["main.py"],
@@ -15,7 +15,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name="BladeRunner2049",
+    name="Baseline",
     console=False,   # sin la ventana negra de la consola
     upx=False,
 )

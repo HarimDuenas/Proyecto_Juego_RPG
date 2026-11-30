@@ -227,7 +227,7 @@ class Titulo:
         self.grande = texto_espaciado(config.TITULO_GRANDE, recursos.fuente_titulo(150), config.COLOR_TEXTO, 10)
         self.brillo = halo(self.grande, config.COLOR_ACENTO)
         self.sub = texto_espaciado(subtitulo.upper(),recursos.fuente_titulo(17), config.COLOR_ACENTO_2, 6)
-        self.lugar_arriba = self.arriba.get_rect(center=(centro, centro_y - 95))
+        self.lugar_arriba = self.arriba.get_rect(center=(centro, centro_y - 120))
         self.lugar_grande = self.grande.get_rect(center=(centro, centro_y))
         self.lugar_sub = self.sub.get_rect(center=(centro, centro_y + 117))
         self.linea_y = centro_y + 88
