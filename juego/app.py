@@ -17,6 +17,8 @@ from juego.pantallas.ranuras import PantallaRanuras
 from juego.ui.ficha_logro import FichaLogro
 from juego.ui.texto import partir_en_lineas
 
+DURACION_FUNDIDO = 0.35   # segundos que tarda una pantalla en dar paso a la otra
+
 
 class Aplicacion:
     """Abre la ventana y repite el ciclo: leer eventos, actualizar y dibujar.
@@ -48,6 +50,11 @@ class Aplicacion:
         self.logros = []                  # todos los que existen, en orden
         self.progreso = progreso.leer()   # los que ya desbloqueó
         self.fichas = []                  # avisos de logro que faltan por mostrar
+
+        # Al cambiar de pantalla, la anterior se desvanece encima de la nueva.
+        self._dibujada = None
+        self._foto = None
+        self._fundido = 0.0
 
         # Si la historia tiene un error, en vez de cerrarse el juego lo muestra
         # en la ventana para que se pueda corregir.
@@ -222,6 +229,8 @@ class Aplicacion:
         return bool(alt) and evento.key in (pygame.K_RETURN, pygame.K_KP_ENTER)
 
     def _actualizar(self, dt):
+        if self._fundido > 0:
+            self._fundido = max(0.0, self._fundido - dt / DURACION_FUNDIDO)
         if self.fichas:
             self.fichas[0].actualizar(dt)
             if self.fichas[0].cerrada:
@@ -230,10 +239,18 @@ class Aplicacion:
             self.pantalla.actualizar(dt)
 
     def _dibujar(self):
+        if self.pantalla is not self._dibujada:
+            if self._dibujada is not None:
+                self._foto = self.ventana.copy()
+                self._fundido = 1.0
+            self._dibujada = self.pantalla
         if self.pantalla:
             self.pantalla.dibujar(self.ventana)
         else:
             self._dibujar_aviso()
+        if self._fundido > 0 and self._foto:
+            self._foto.set_alpha(round(255 * self._fundido))
+            self.ventana.blit(self._foto, (0, 0))
         if self.fichas:
             self.fichas[0].dibujar(self.ventana)
 

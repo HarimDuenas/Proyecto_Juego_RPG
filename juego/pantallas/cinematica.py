@@ -12,6 +12,7 @@ import pygame
 
 from juego import config, recursos
 from juego.historia import ErrorDeHistoria
+from juego.ui import efectos
 from juego.ui.caja_texto import CajaTexto
 from juego.ui.opciones import TECLAS_ACEPTAR
 
@@ -20,6 +21,7 @@ ARCHIVO = "cinematica.json"
 SEGUNDOS_POR_IMAGEN = 9
 SEGUNDOS_TITULO = 4
 SEGUNDOS_FUNDIDO = 1
+ALTO_FRANJA = 34          # las franjas negras de cine, arriba y abajo
 
 # La imagen se pide un poco más grande que la ventana para que tenga por
 # dónde deslizarse.
@@ -53,8 +55,10 @@ class PantallaCinematica:
         self.app = app
         self.imagenes = imagenes
         self.caja = CajaTexto()
-        self.fuente_titulo = recursos.fuente(56, negrita=True)
-        self.fuente_chica = recursos.fuente(18)
+        self.fuente_chica = recursos.fuente_titulo(14)
+        self.titulo = efectos.Titulo(centro_y=config.ALTO // 2 - 30, con_glitch=False)
+        self.lluvia = efectos.Lluvia(160)
+        self.vineta = efectos.vineta()
         self.tiempo = 0.0
         self.terminada = False
         self._linea = None    # (imagen, línea) que está en la caja
@@ -102,6 +106,8 @@ class PantallaCinematica:
         if self.terminada:
             return
         self.tiempo += dt
+        self.lluvia.actualizar(dt)
+        self.titulo.actualizar(dt)
         if self.tiempo >= self.duracion:
             self._terminar()
             return
@@ -123,19 +129,28 @@ class PantallaCinematica:
         sobra_x = TAMANO_IMAGEN[0] - config.ANCHO
         sobra_y = TAMANO_IMAGEN[1] - config.ALTO
         superficie.blit(imagen, (-round(sobra_x * avance), -sobra_y // 2))
+        self.lluvia.dibujar(superficie)
+        superficie.blit(self.vineta, (0, 0))
+        self._dibujar_franjas(superficie)
         self.caja.dibujar(superficie)
 
-        pie = self.fuente_chica.render("Enter para saltar", True, config.COLOR_TEXTO_SUAVE)
-        superficie.blit(pie, pie.get_rect(topright=(config.ANCHO - 24, 20)))
+        pie = efectos.texto_espaciado("ENTER PARA SALTAR", self.fuente_chica, config.COLOR_TEXTO_SUAVE, 3)
+        superficie.blit(pie, pie.get_rect(topright=(config.ANCHO - 24, 12)))
 
         # Cada imagen entra y sale desde negro.
         restante = SEGUNDOS_POR_IMAGEN - dentro
         self._oscurecer(superficie, max(0, 1 - min(dentro, restante) / SEGUNDOS_FUNDIDO))
 
+    def _dibujar_franjas(self, superficie):
+        """Las franjas negras de cine entran al empezar la cinemática."""
+        alto = round(ALTO_FRANJA * efectos.suavizar(self.tiempo / 1.5))
+        superficie.fill((0, 0, 0), (0, 0, config.ANCHO, alto))
+        superficie.fill((0, 0, 0), (0, config.ALTO - alto, config.ANCHO, alto))
+
     def _dibujar_titulo(self, superficie):
-        """El título entra de golpe y se apaga con un fundido al final."""
-        titulo = self.fuente_titulo.render(config.TITULO, True, config.COLOR_ACENTO)
-        superficie.blit(titulo, titulo.get_rect(center=(config.ANCHO // 2, config.ALTO // 2)))
+        """El título aparece despacio y se apaga con un fundido al final."""
+        dentro = self.tiempo - len(self.imagenes) * SEGUNDOS_POR_IMAGEN
+        self.titulo.dibujar(superficie, efectos.suavizar(dentro / 1.2))
         restante = self.duracion - self.tiempo
         self._oscurecer(superficie, max(0, 1 - restante / SEGUNDOS_FUNDIDO))
 

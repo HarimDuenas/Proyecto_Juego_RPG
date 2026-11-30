@@ -8,6 +8,7 @@ import pygame
 
 from juego import config, guardado, recursos
 from juego.guardado import ErrorDeGuardado
+from juego.ui import efectos
 from juego.ui.opciones import ListaOpciones
 
 NUEVA = "nueva"
@@ -22,8 +23,14 @@ class PantallaRanuras:
     def __init__(self, app, modo):
         self.app = app
         self.modo = modo
-        self.fuente_titulo = recursos.fuente(40, negrita=True)
-        self.fuente_chica = recursos.fuente(18)
+        self.fuente_titulo = recursos.fuente_titulo(30)
+        self.fuente_chica = recursos.fuente_titulo(14)
+        # La ciudad de la portada, desenfocada y oscura.
+        self.fondo = efectos.desenfocar(recursos.imagen("cinematica", "intro_01", (config.ANCHO, config.ALTO)))
+        velo = pygame.Surface((config.ANCHO, config.ALTO), pygame.SRCALPHA)
+        velo.fill((*config.COLOR_FONDO, 200))
+        self.fondo.blit(velo, (0, 0))
+        self.fondo.blit(efectos.vineta(fuerza=160), (0, 0))
         self.opciones = ListaOpciones((0, 200, config.ANCHO, 440), ancho=720, numerar=False)
         self.por_reemplazar = None   # ranura que está esperando el «sí, reemplazar»
         self._mostrar_ranuras()
@@ -100,10 +107,10 @@ class PantallaRanuras:
         pass
 
     def dibujar(self, superficie):
-        superficie.fill(config.COLOR_FONDO)
-        titulo = self.fuente_titulo.render(self.titulo, True, config.COLOR_ACENTO)
+        superficie.blit(self.fondo, (0, 0))
+        titulo = efectos.texto_espaciado(self.titulo.upper(), self.fuente_titulo, config.COLOR_TEXTO, 4)
         superficie.blit(titulo, titulo.get_rect(center=(config.ANCHO // 2, 130)))
         self.opciones.dibujar(superficie)
 
-        ayuda = self.fuente_chica.render("Esc para volver", True, config.COLOR_TEXTO_SUAVE)
+        ayuda = efectos.texto_espaciado("ESC PARA VOLVER", self.fuente_chica, config.COLOR_TEXTO_SUAVE, 3)
         superficie.blit(ayuda, ayuda.get_rect(center=(config.ANCHO // 2, config.ALTO - 36)))

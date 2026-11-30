@@ -3,6 +3,7 @@
 import pygame
 
 from juego import config, recursos
+from juego.ui import efectos
 from juego.ui.opciones import ListaOpciones
 
 CONTINUAR, GUARDAR, PANTALLA_COMPLETA, SALIR_AL_MENU = range(4)
@@ -11,7 +12,7 @@ CONTINUAR, GUARDAR, PANTALLA_COMPLETA, SALIR_AL_MENU = range(4)
 class PantallaPausa:
     def __init__(self, app):
         self.app = app
-        self.fuente_titulo = recursos.fuente(44, negrita=True)
+        self.fuente_titulo = recursos.fuente_titulo(44)
         self.fuente_chica = recursos.fuente(20)
         self.opciones = ListaOpciones((0, 220, config.ANCHO, 380), ancho=460, numerar=False)
         self.mensaje = ""
@@ -51,7 +52,7 @@ class PantallaPausa:
         velo.fill((*config.COLOR_FONDO, 225))
         superficie.blit(velo, (0, 0))
 
-        titulo = self.fuente_titulo.render("Pausa", True, config.COLOR_ACENTO)
+        titulo = efectos.texto_espaciado("PAUSA", self.fuente_titulo, config.COLOR_TEXTO, 14)
         superficie.blit(titulo, titulo.get_rect(center=(config.ANCHO // 2, 150)))
         self.opciones.dibujar(superficie)
 

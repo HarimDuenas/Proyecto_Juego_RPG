@@ -2,17 +2,26 @@
 
 La usan las decisiones de la historia y también los menús. Se maneja con el
 ratón, con las flechas y Enter, o con los números 1 a 4.
+
+Hay dos estilos: "panel" (botones con esquinas cortadas, para las decisiones)
+y "texto" (solo letras con adornos a los lados, para el menú principal). Las
+animaciones se calculan con el reloj de Pygame, así que la lista no necesita
+que nadie le llame actualizar().
 """
 
 import pygame
 
 from juego import config, recursos
+from juego.ui import efectos
 from juego.ui.texto import partir_en_lineas
 
 ANCHO = 760
 MARGEN = 22
 ALTO_RENGLON = 30
 SEPARACION = 14
+ALTO_TEXTO = 52        # alto de cada opción en el estilo "texto"
+ENTRADA = 0.28         # segundos que tarda cada botón en aparecer
+RETRASO = 0.07         # cuánto espera cada botón después del anterior
 
 TECLAS_ARRIBA = (pygame.K_UP, pygame.K_w)
 TECLAS_ABAJO = (pygame.K_DOWN, pygame.K_s)
@@ -21,50 +30,68 @@ TECLAS_NUMERO = (pygame.K_1, pygame.K_2, pygame.K_3, pygame.K_4)
 
 
 class ListaOpciones:
-    def __init__(self, zona, ancho=ANCHO, numerar=True):
-        """zona es el rectángulo de la pantalla donde se centran los botones.
+    def __init__(self, zona, ancho=ANCHO, numerar=True, estilo="panel", abajo=False):
+        """zona es el rectángulo de la pantalla donde se acomodan los botones.
 
         Con numerar=True cada botón lleva su número adelante ("1. ...") y se
-        puede elegir con esa tecla. Los menús lo usan en False.
+        puede elegir con esa tecla. Los menús lo usan en False. Con abajo=True
+        los botones se pegan al borde de abajo de la zona en vez de centrarse.
         """
         self.zona = pygame.Rect(zona)
         self.ancho = ancho
         self.numerar = numerar
+        self.estilo = estilo
+        self.abajo = abajo
         self.fuente = recursos.fuente(23)
+        self.fuente_texto = recursos.fuente_titulo(28)
         self.botones = []      # pares (rectángulo, renglones de texto)
         self.apagadas = set()  # posiciones de los botones que no se pueden elegir
         self.seleccion = 0
+        self._inicio = 0       # cuándo aparecieron, en milisegundos
+        self._marca_y = None   # dónde van los adornos del estilo "texto"
 
     @property
     def visible(self):
         return bool(self.botones)
 
-    def poner(self, textos, apagadas=()):
+    def poner(self, textos, apagadas=(), retraso=0.0):
         """Arma un botón por cada texto.
 
         apagadas son las posiciones (desde 0) de los botones que se ven pero
         no se pueden elegir, como «Cargar partida» cuando no hay ninguna.
+        retraso son los segundos que esperan antes de empezar a aparecer.
         """
         if self.numerar:
             textos = [f"{numero}. {texto}" for numero, texto in enumerate(textos, start=1)]
-        renglones = [
-            partir_en_lineas(texto, self.fuente, self.ancho - 2 * MARGEN) for texto in textos
-        ]
-        altos = [24 + len(r) * ALTO_RENGLON for r in renglones]
-        alto_total = sum(altos) + SEPARACION * (len(altos) - 1)
+        if self.estilo == "texto":
+            renglones = [[texto] for texto in textos]
+            altos = [ALTO_TEXTO] * len(textos)
+            separacion = 0
+        else:
+            renglones = [
+                partir_en_lineas(texto, self.fuente, self.ancho - 2 * MARGEN) for texto in textos
+            ]
+            altos = [24 + len(r) * ALTO_RENGLON for r in renglones]
+            separacion = SEPARACION
+        alto_total = sum(altos) + separacion * (len(altos) - 1)
 
         self.botones = []
-        y = self.zona.centery - alto_total // 2
+        if self.abajo:
+            y = self.zona.bottom - alto_total - SEPARACION
+        else:
+            y = self.zona.centery - alto_total // 2
         for lineas, alto in zip(renglones, altos):
             rect = pygame.Rect(0, y, self.ancho, alto)
             rect.centerx = self.zona.centerx
             self.botones.append((rect, lineas))
-            y += alto + SEPARACION
+            y += alto + separacion
 
         self.apagadas = set(apagadas)
         self.seleccion = 0
         if self.seleccion in self.apagadas:
             self._mover(1)
+        self._inicio = pygame.time.get_ticks() + round(retraso * 1000)
+        self._marca_y = None
 
     def quitar(self):
         self.botones = []
@@ -107,23 +134,80 @@ class ListaOpciones:
                 return indice
         return None
 
+    # --- Dibujo ---------------------------------------------------------------
+
+    def _avance(self, indice):
+        """De 0 a 1: qué tanto ha entrado ya el botón."""
+        segundos = (pygame.time.get_ticks() - self._inicio) / 1000
+        return efectos.suavizar((segundos - indice * RETRASO) / ENTRADA)
+
     def dibujar(self, superficie):
+        if self.estilo == "texto":
+            self._dibujar_texto(superficie)
+        else:
+            self._dibujar_paneles(superficie)
+
+    def _dibujar_paneles(self, superficie):
         for indice, (rect, lineas) in enumerate(self.botones):
+            avance = self._avance(indice)
+            if avance <= 0:
+                continue
             apagado = indice in self.apagadas
             elegido = indice == self.seleccion and not apagado
+            # Entra desde la izquierda mientras se hace visible.
+            caja = rect.move(round(-30 * (1 - avance)), 0)
 
-            fondo = pygame.Surface(rect.size, pygame.SRCALPHA)
-            fondo.fill((34, 52, 63, 240) if elegido else (*config.COLOR_FONDO, 225))
-            superficie.blit(fondo, rect)
-            if apagado:
-                borde, color = (52, 68, 77), (88, 102, 110)
+            if elegido:
+                efectos.panel(superficie, caja, (30, 48, 58), round(240 * avance), config.COLOR_ACENTO, 2)
+                pygame.draw.rect(superficie, config.COLOR_ACENTO, (caja.x + 8, caja.y + 10, 4, caja.h - 20))
             else:
-                borde = config.COLOR_ACENTO if elegido else config.COLOR_TEXTO_SUAVE
-                color = config.COLOR_TEXTO
-            pygame.draw.rect(superficie, borde, rect, width=2 if elegido else 1)
+                borde = config.COLOR_LINEA if apagado else (88, 106, 116)
+                efectos.panel(superficie, caja, None, round(215 * avance), borde, 1)
+            color = (88, 102, 110) if apagado else config.COLOR_TEXTO
 
-            y = rect.y + 12
+            y = caja.y + 12
             for linea in lineas:
                 renglon = self.fuente.render(linea, True, color)
-                superficie.blit(renglon, (rect.x + MARGEN, y))
+                renglon.set_alpha(round(255 * avance))
+                superficie.blit(renglon, (caja.x + MARGEN + 4, y))
                 y += ALTO_RENGLON
+
+    def _dibujar_texto(self, superficie):
+        if not self.botones:
+            return
+        destino = self.botones[self.seleccion][0].centery
+        # Los adornos se deslizan hacia la opción elegida.
+        if self._marca_y is None:
+            self._marca_y = destino
+        self._marca_y += (destino - self._marca_y) * 0.25
+
+        for indice, (rect, lineas) in enumerate(self.botones):
+            avance = self._avance(indice)
+            if avance <= 0:
+                continue
+            apagado = indice in self.apagadas
+            elegido = indice == self.seleccion and not apagado
+            if apagado:
+                color = (70, 84, 92)
+            else:
+                color = config.COLOR_TEXTO if elegido else config.COLOR_TEXTO_SUAVE
+            letras = efectos.texto_espaciado(lineas[0].upper(), self.fuente_texto, color, 4)
+            letras.set_alpha(round(255 * avance))
+            lugar = letras.get_rect(center=(rect.centerx, rect.centery + round(12 * (1 - avance))))
+            if elegido:
+                superficie.blit(efectos.halo(letras, config.COLOR_ACENTO, 5, round(130 * avance)), lugar)
+            superficie.blit(letras, lugar)
+            if elegido:
+                self._dibujar_adornos(superficie, lugar, avance)
+
+    def _dibujar_adornos(self, superficie, letras, avance):
+        y = round(self._marca_y)
+        largo = round(46 * avance)
+        for lado in (-1, 1):
+            x = letras.left - 22 if lado < 0 else letras.right + 22
+            pygame.draw.line(superficie, config.COLOR_ACENTO, (x, y), (x + lado * largo, y), 2)
+            pygame.draw.polygon(
+                superficie,
+                config.COLOR_ACENTO,
+                [(x, y - 6), (x - lado * 7, y), (x, y + 6), (x + lado * 7, y)],
+            )
