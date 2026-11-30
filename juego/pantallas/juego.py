@@ -7,7 +7,7 @@ opciones aparecen y cómo cambian las estadísticas lo decide EstadoPartida.
 
 import pygame
 
-from juego import config, recursos
+from juego import audio, config, recursos
 from juego.ui import efectos
 from juego.ui.barra_estadisticas import ALTO as ALTO_BARRA
 from juego.ui.barra_estadisticas import BarraEstadisticas
@@ -20,6 +20,9 @@ TAMANO_PERSONAJE = (420, 630)
 
 FUNDIDO_FONDO = 0.6       # segundos que tarda un lugar en dar paso al siguiente
 ENTRADA_PERSONAJE = 0.45  # segundos que tarda un retrato en aparecer
+
+# Lugares donde se oye la lluvia de fondo.
+FONDOS_CON_LLUVIA = {"calle_anuncios", "muro_del_mar", "comisaria_oficina", "departamento_l"}
 
 
 class PantallaJuego:
@@ -71,6 +74,7 @@ class PantallaJuego:
             self._fondo_anterior = self._fondo if self._fondo else None
             self._fondo = escena.fondo
             self._cambio_fondo = self.tiempo
+            audio.lluvia(escena.fondo in FONDOS_CON_LLUVIA)
         if escena.personaje != self._personaje:
             self._personaje = escena.personaje
             self._cambio_personaje = self.tiempo

@@ -99,6 +99,9 @@ class Aplicacion:
         self.partida = None
         self.ranura = None
         self.pantalla = PantallaMenu(self)
+        # En el menú suenan la música y la lluvia de la ciudad.
+        audio.musica("musica_menu")
+        audio.lluvia(True)
 
     def mostrar_ranuras(self):
         """Elegir en qué ranura se guarda una partida nueva."""
@@ -115,6 +118,7 @@ class Aplicacion:
     def mostrar_final(self, estado):
         """Muestra el final al que llegó la partida: imagen, nombre y texto."""
         self.pantalla = PantallaFinal(self, estado)
+        audio.lluvia(False)
 
     def empezar_partida(self, ranura):
         """Empieza una partida nueva y la deja guardada en su ranura desde ya.
@@ -124,6 +128,7 @@ class Aplicacion:
         if self.cinematica and not self.progreso["cinematica_vista"]:
             self.ranura = ranura
             self.pantalla = PantallaCinematica(self, self.cinematica)
+            audio.detener_musica()
             return
         self._jugar(ranura, EstadoPartida(self.historia))
         self.guardar_partida()
@@ -145,6 +150,7 @@ class Aplicacion:
 
     def _jugar(self, ranura, estado):
         self.ranura = ranura
+        audio.detener_musica()
         self.partida = PantallaJuego(self, estado)
         self.pantalla = self.partida
 
