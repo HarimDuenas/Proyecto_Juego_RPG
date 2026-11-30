@@ -10,6 +10,7 @@ from juego.pantallas import ranuras
 from juego.pantallas.ajustes import PantallaAjustes
 from juego.pantallas.cinematica import PantallaCinematica, cargar_cinematica
 from juego.pantallas.final import PantallaFinal
+from juego.pantallas.instrucciones import PantallaInstrucciones
 from juego.pantallas.juego import PantallaJuego
 from juego.pantallas.logros import PantallaLogros
 from juego.pantallas.menu import PantallaMenu
@@ -118,6 +119,10 @@ class Aplicacion:
     def mostrar_ajustes(self, desde_la_pausa=False):
         """Pantalla completa y volúmenes. Se abre desde el menú o desde la pausa."""
         self.pantalla = PantallaAjustes(self, desde_la_pausa)
+
+    def mostrar_instrucciones(self, desde_la_pausa=False):
+        """Qué significa cada estadística y los controles. Se abre desde el menú o desde la pausa."""
+        self.pantalla = PantallaInstrucciones(self, desde_la_pausa)
 
     def cambiar_volumen(self, tipo, valor):
         """Cambia un volumen, se oye al momento y se recuerda para la próxima vez."""
