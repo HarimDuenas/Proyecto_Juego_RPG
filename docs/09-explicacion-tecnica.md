@@ -193,8 +193,8 @@ Las otras siete decisiones clave funcionan igual, cada una con su propia bandera
 
 ## Pruebas
 
-El proyecto tiene 188 pruebas automáticas con `pytest`, en la carpeta `tests/`. Revisan la historia, el guardado, los logros y cada pantalla. Se corren con:
+El proyecto tiene 188 pruebas automáticas con `pytest`, en la carpeta `tests/`. Revisan la historia, el guardado, los logros y cada pantalla. Se corren con este comando, después de instalar lo de `requirements.txt`, que ya incluye `pytest`:
 
 ```
-.venv\Scripts\python -m pytest -q
+py -m pytest -q
 ```
