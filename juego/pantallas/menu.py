@@ -35,9 +35,8 @@ class PantallaMenu:
         self.tiempo = 0.0
         self.lluvia = efectos.Lluvia()
         self.particulas = efectos.Particulas()
-        self.glitch = efectos.Glitch()
+        self.titulo = efectos.Titulo()
         self._armar_fondo()
-        self._armar_titulo()
 
     def _armar_fondo(self):
         # Un poco más grande que la pantalla, para que pueda moverse despacio.
@@ -50,27 +49,8 @@ class PantallaMenu:
         self.fondo.blit(oscuro, (0, 0))
         self.vineta = efectos.vineta()
 
-    def _armar_titulo(self):
-        centro = config.ANCHO // 2
-        self.arriba = efectos.texto_espaciado(
-            config.TITULO_ARRIBA.upper(), recursos.fuente_titulo(30), config.COLOR_TEXTO_SUAVE, 18
-        )
-        self.grande = efectos.texto_espaciado(
-            config.TITULO_GRANDE, recursos.fuente_titulo(150), config.COLOR_TEXTO, 10
-        )
-        self.brillo = efectos.halo(self.grande, config.COLOR_ACENTO)
-        self.sub = efectos.texto_espaciado(
-            config.SUBTITULO.upper(), recursos.fuente_titulo(17), config.COLOR_ACENTO_2, 6
-        )
-        self.lugar_arriba = self.arriba.get_rect(center=(centro, 150))
-        self.lugar_grande = self.grande.get_rect(center=(centro, 245))
-        self.lugar_sub = self.sub.get_rect(center=(centro, 362))
-
     def manejar_evento(self, evento):
-        antes = self.opciones.seleccion
         elegida = self.opciones.manejar_evento(evento)
-        if self.opciones.seleccion != antes:
-            self.glitch.disparar()
         if elegida == JUGAR:
             self.app.mostrar_ranuras()
         elif elegida == CARGAR:
@@ -84,7 +64,7 @@ class PantallaMenu:
         self.tiempo += dt
         self.lluvia.actualizar(dt)
         self.particulas.actualizar(dt)
-        self.glitch.actualizar(dt)
+        self.titulo.actualizar(dt)
 
     def _aparicion(self, desde_hasta):
         desde, hasta = desde_hasta
@@ -101,7 +81,7 @@ class PantallaMenu:
         self.particulas.dibujar(superficie)
         superficie.blit(self.vineta, (0, 0))
 
-        self._dibujar_titulo(superficie, self._aparicion(APARECE_TITULO))
+        self.titulo.dibujar(superficie, self._aparicion(APARECE_TITULO))
         self.opciones.dibujar(superficie)
 
         ayuda = efectos.texto_espaciado(
@@ -109,29 +89,3 @@ class PantallaMenu:
             self.fuente_chica, config.COLOR_TEXTO_SUAVE, 2,
         )
         superficie.blit(ayuda, ayuda.get_rect(center=(config.ANCHO // 2, config.ALTO - 30)))
-
-    def _dibujar_titulo(self, superficie, avance):
-        if avance <= 0:
-            return
-        alfa = round(255 * avance)
-        for pieza in (self.arriba, self.grande, self.sub):
-            pieza.set_alpha(alfa)
-        # El brillo late despacio.
-        self.brillo.set_alpha(round(alfa * (0.7 + 0.3 * math.sin(self.tiempo * 2))))
-
-        superficie.blit(self.arriba, self.lugar_arriba)
-        superficie.blit(self.brillo, self.lugar_grande)
-        self.glitch.dibujar(superficie, self.grande, self.lugar_grande)
-        superficie.blit(self.sub, self.lugar_sub)
-
-        # Línea bajo el título que se desvanece hacia los lados, con un rombo al centro.
-        centro, y = config.ANCHO // 2, 333
-        for paso in range(0, 240, 2):
-            fuerza = (1 - paso / 240) ** 1.4 * avance
-            color = [round(c * fuerza + f * (1 - fuerza)) for c, f in zip(config.COLOR_ACENTO, config.COLOR_FONDO)]
-            for lado in (-1, 1):
-                superficie.fill(color, (centro + lado * (paso + 12), y, 2, 1))
-        pygame.draw.polygon(
-            superficie, config.COLOR_ACENTO,
-            [(centro, y - 7), (centro + 7, y), (centro, y + 7), (centro - 7, y)],
-        )

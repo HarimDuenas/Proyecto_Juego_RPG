@@ -8,7 +8,7 @@ import random
 
 import pygame
 
-from juego import config
+from juego import config, recursos
 
 
 def suavizar(t):
@@ -205,3 +205,61 @@ class Glitch:
             y = random.randint(0, h - alto)
             franja = sup.subsurface((0, y, w, alto))
             superficie.blit(franja, (rect.x + random.randint(-14, 14), rect.y + y))
+
+
+# --- El título del juego ----------------------------------------------------
+
+class Titulo:
+    """El título de la portada: arriba en letras separadas, el grande con brillo y el subtítulo.
+
+    Lo usan el menú y el final de la cinemática, para que se vean iguales. El glitch
+    solo lo lleva el del menú.
+    """
+
+    def __init__(self, centro_y=245, con_glitch=True):
+        centro = config.ANCHO // 2
+        self.arriba = texto_espaciado(
+            config.TITULO_ARRIBA.upper(), recursos.fuente_titulo(30), config.COLOR_TEXTO_SUAVE, 18
+        )
+        self.grande = texto_espaciado(config.TITULO_GRANDE, recursos.fuente_titulo(150), config.COLOR_TEXTO, 10)
+        self.brillo = halo(self.grande, config.COLOR_ACENTO)
+        self.sub = texto_espaciado(config.SUBTITULO.upper(), recursos.fuente_titulo(17), config.COLOR_ACENTO_2, 6)
+        self.lugar_arriba = self.arriba.get_rect(center=(centro, centro_y - 95))
+        self.lugar_grande = self.grande.get_rect(center=(centro, centro_y))
+        self.lugar_sub = self.sub.get_rect(center=(centro, centro_y + 117))
+        self.linea_y = centro_y + 88
+        self.glitch = Glitch() if con_glitch else None
+        self.tiempo = 0.0
+
+    def actualizar(self, dt):
+        self.tiempo += dt
+        if self.glitch:
+            self.glitch.actualizar(dt)
+
+    def dibujar(self, superficie, avance=1.0):
+        if avance <= 0:
+            return
+        alfa = round(255 * avance)
+        for pieza in (self.arriba, self.grande, self.sub):
+            pieza.set_alpha(alfa)
+        # El brillo late despacio.
+        self.brillo.set_alpha(round(alfa * (0.7 + 0.3 * math.sin(self.tiempo * 2))))
+
+        superficie.blit(self.arriba, self.lugar_arriba)
+        superficie.blit(self.brillo, self.lugar_grande)
+        if self.glitch:
+            self.glitch.dibujar(superficie, self.grande, self.lugar_grande)
+        else:
+            superficie.blit(self.grande, self.lugar_grande)
+        superficie.blit(self.sub, self.lugar_sub)
+
+        # Línea que se desvanece hacia los lados, con un rombo al centro.
+        centro, y = config.ANCHO // 2, self.linea_y
+        for paso in range(0, 240, 2):
+            fuerza = (1 - paso / 240) ** 1.4 * avance
+            color = [round(c * fuerza + f * (1 - fuerza)) for c, f in zip(config.COLOR_ACENTO, config.COLOR_FONDO)]
+            for lado in (-1, 1):
+                superficie.fill(color, (centro + lado * (paso + 12), y, 2, 1))
+        pygame.draw.polygon(
+            superficie, config.COLOR_ACENTO, [(centro, y - 7), (centro + 7, y), (centro, y + 7), (centro - 7, y)]
+        )
