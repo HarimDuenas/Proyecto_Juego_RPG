@@ -11,6 +11,7 @@ from juego.app import Aplicacion
 from juego.estado import EstadoPartida
 from juego.pantallas.cinematica import PantallaCinematica
 from juego.pantallas.final import PantallaFinal
+from juego.pantallas.instrucciones import PantallaInstrucciones
 from juego.pantallas.juego import PantallaJuego
 from juego.pantallas.menu import PantallaMenu
 from juego.pantallas.pausa import PantallaPausa
@@ -127,6 +128,21 @@ def test_continuar_regresa_a_la_misma_partida(app):
     partida = app.partida
     _presionar(app, pygame.K_ESCAPE, pygame.K_ESCAPE)
     assert app.pantalla is partida
+
+
+def test_las_instrucciones_regresan_a_donde_se_abrieron(app):
+    _presionar(app, pygame.K_i)
+    assert isinstance(app.pantalla, PantallaInstrucciones)
+    app._dibujar()
+    _presionar(app, pygame.K_ESCAPE)
+    assert isinstance(app.pantalla, PantallaMenu)
+
+    app.empezar_partida(1)
+    _presionar(app, pygame.K_ESCAPE, pygame.K_i)
+    assert isinstance(app.pantalla, PantallaInstrucciones)
+    app._dibujar()
+    _presionar(app, pygame.K_ESCAPE)
+    assert isinstance(app.pantalla, PantallaPausa)
 
 
 def test_cargar_una_ranura_danada_no_truena(app, carpeta_guardado):

@@ -1,6 +1,7 @@
 import pygame
 
 from juego.pantallas.pausa import PantallaPausa
+from juego.ui import boton_ayuda
 
 ENTER = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN)
 ABAJO = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_DOWN)
@@ -44,3 +45,10 @@ def test_salir_al_menu(ventana, app_de_prueba):
     pantalla = PantallaPausa(app_de_prueba)
     _bajar_y_elegir(pantalla, 3)
     assert app_de_prueba.llamadas == [("mostrar_menu",)]
+
+
+def test_el_boton_de_ayuda_abre_las_instrucciones_desde_la_pausa(ventana, app_de_prueba):
+    pantalla = PantallaPausa(app_de_prueba)
+    pantalla.manejar_evento(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=boton_ayuda.CENTRO))
+    pantalla.manejar_evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_i))
+    assert app_de_prueba.llamadas == [("mostrar_instrucciones", True)] * 2

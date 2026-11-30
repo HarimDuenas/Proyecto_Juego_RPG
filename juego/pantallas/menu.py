@@ -10,6 +10,7 @@ import pygame
 
 from juego import config, guardado, recursos
 from juego.ui import efectos
+from juego.ui.boton_ayuda import BotonAyuda
 from juego.ui.opciones import ListaOpciones
 
 JUGAR, CARGAR, LOGROS, AJUSTES, SALIR = range(5)
@@ -37,6 +38,7 @@ class PantallaMenu:
         self.lluvia = efectos.Lluvia()
         self.particulas = efectos.Particulas()
         self.titulo = efectos.Titulo()
+        self.boton_ayuda = BotonAyuda()
         self._armar_fondo()
 
     def _armar_fondo(self):
@@ -51,6 +53,9 @@ class PantallaMenu:
         self.vineta = efectos.vineta()
 
     def manejar_evento(self, evento):
+        if self.boton_ayuda.manejar_evento(evento):
+            self.app.mostrar_instrucciones()
+            return
         elegida = self.opciones.manejar_evento(evento)
         if elegida == JUGAR:
             self.app.mostrar_ranuras()
@@ -68,6 +73,7 @@ class PantallaMenu:
         self.lluvia.actualizar(dt)
         self.particulas.actualizar(dt)
         self.titulo.actualizar(dt)
+        self.boton_ayuda.actualizar(dt)
 
     def _aparicion(self, desde_hasta):
         desde, hasta = desde_hasta
@@ -86,6 +92,7 @@ class PantallaMenu:
 
         self.titulo.dibujar(superficie, self._aparicion(APARECE_TITULO))
         self.opciones.dibujar(superficie)
+        self.boton_ayuda.dibujar(superficie, self._aparicion(APARECE_TITULO))
 
         ayuda = efectos.texto_espaciado(
             "FLECHAS Y ENTER, O EL RATÓN   ·   F11 PANTALLA COMPLETA",
