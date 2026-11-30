@@ -2,11 +2,12 @@
 
 import pygame
 
-from juego import ajustes, config, guardado, logros, progreso, recursos
+from juego import ajustes, audio, config, guardado, logros, progreso, recursos
 from juego.estado import EstadoPartida
 from juego.guardado import ErrorDeGuardado
 from juego.historia import ErrorDeHistoria, cargar_historia
 from juego.pantallas import ranuras
+from juego.pantallas.ajustes import PantallaAjustes
 from juego.pantallas.cinematica import PantallaCinematica, cargar_cinematica
 from juego.pantallas.final import PantallaFinal
 from juego.pantallas.juego import PantallaJuego
@@ -39,6 +40,7 @@ class Aplicacion:
         self.ajustes = ajustes.leer()
         self.pantalla_completa = self.ajustes["pantalla_completa"]
         self.ventana = self._abrir_ventana()
+        audio.iniciar(self.ajustes)
         self.reloj = pygame.time.Clock()
         self.corriendo = True
 
@@ -50,6 +52,7 @@ class Aplicacion:
         self.logros = []                  # todos los que existen, en orden
         self.progreso = progreso.leer()   # los que ya desbloqueó
         self.fichas = []                  # avisos de logro que faltan por mostrar
+        self._menu_visto = False
 
         # Al cambiar de pantalla, la anterior se desvanece encima de la nueva.
         self._dibujada = None
@@ -97,7 +100,12 @@ class Aplicacion:
     def mostrar_menu(self):
         self.partida = None
         self.ranura = None
-        self.pantalla = PantallaMenu(self)
+        # La aparición desde negro solo se ve la primera vez que se abre el menú.
+        self.pantalla = PantallaMenu(self, entrada=not self._menu_visto)
+        self._menu_visto = True
+        # En el menú suenan la música y la lluvia de la ciudad.
+        audio.musica("musica_menu")
+        audio.ambiente("lluvia")
 
     def mostrar_ranuras(self):
         """Elegir en qué ranura se guarda una partida nueva."""
@@ -107,6 +115,16 @@ class Aplicacion:
         """Elegir qué partida guardada se quiere seguir."""
         self.pantalla = PantallaRanuras(self, ranuras.CARGAR)
 
+    def mostrar_ajustes(self, desde_la_pausa=False):
+        """Pantalla completa y volúmenes. Se abre desde el menú o desde la pausa."""
+        self.pantalla = PantallaAjustes(self, desde_la_pausa)
+
+    def cambiar_volumen(self, tipo, valor):
+        """Cambia un volumen, se oye al momento y se recuerda para la próxima vez."""
+        audio.poner_volumen(tipo, valor)
+        self.ajustes[tipo] = audio.volumenes[tipo]
+        ajustes.guardar(self.ajustes)
+
     def mostrar_logros(self):
         """Abre la pantalla con los 23 logros y los que ya tiene el jugador."""
         self.pantalla = PantallaLogros(self)
@@ -114,6 +132,8 @@ class Aplicacion:
     def mostrar_final(self, estado):
         """Muestra el final al que llegó la partida: imagen, nombre y texto."""
         self.pantalla = PantallaFinal(self, estado)
+        audio.ambiente(None)
+        audio.musica("musica_final")
 
     def empezar_partida(self, ranura):
         """Empieza una partida nueva y la deja guardada en su ranura desde ya.
@@ -123,6 +143,7 @@ class Aplicacion:
         if self.cinematica and not self.progreso["cinematica_vista"]:
             self.ranura = ranura
             self.pantalla = PantallaCinematica(self, self.cinematica)
+            audio.detener_musica()
             return
         self._jugar(ranura, EstadoPartida(self.historia))
         self.guardar_partida()
@@ -144,6 +165,7 @@ class Aplicacion:
 
     def _jugar(self, ranura, estado):
         self.ranura = ranura
+        audio.detener_musica()
         self.partida = PantallaJuego(self, estado)
         self.pantalla = self.partida
 

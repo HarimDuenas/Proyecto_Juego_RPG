@@ -43,13 +43,16 @@ def panel(superficie, rect, relleno=None, alfa=225, borde=None, grueso=1, corte=
 
 def texto_espaciado(texto, fuente, color, separacion):
     """Renderiza el texto con espacio extra entre letras, como en los títulos."""
-    letras = [fuente.render(letra, True, color) for letra in texto]
-    ancho = sum(l.get_width() for l in letras) + separacion * (len(letras) - 1)
-    sup = pygame.Surface((max(1, ancho), fuente.get_height()), pygame.SRCALPHA)
-    x = 0
-    for letra in letras:
-        sup.blit(letra, (x, 0))
-        x += letra.get_width() + separacion
+    # Se dibuja la palabra completa y luego se separan sus letras. Dibujarlas una por
+    # una no sirve: Pygame baja la Ú y la Ó cuando van solas.
+    completo = fuente.render(texto, True, color)
+    alto = completo.get_height()
+    bordes = [min(fuente.size(texto[:i])[0], completo.get_width()) for i in range(len(texto) + 1)]
+    ancho = bordes[-1] + separacion * (len(texto) - 1)
+    sup = pygame.Surface((max(1, ancho), alto), pygame.SRCALPHA)
+    for i in range(len(texto)):
+        pedazo = completo.subsurface((bordes[i], 0, bordes[i + 1] - bordes[i], alto))
+        sup.blit(pedazo, (bordes[i] + i * separacion, 0))
     return sup
 
 
@@ -263,3 +266,21 @@ class Titulo:
         pygame.draw.polygon(
             superficie, config.COLOR_ACENTO, [(centro, y - 7), (centro + 7, y), (centro, y + 7), (centro - 7, y)]
         )
+
+
+def encabezado(superficie, texto, centro_y, tamano=44):
+    """El título de una pantalla al estilo de la portada: letras separadas y una línea con un rombo."""
+    letras = texto_espaciado(texto.upper(), recursos.fuente_titulo(tamano), config.COLOR_TEXTO, 14)
+    lugar = letras.get_rect(center=(config.ANCHO // 2, centro_y))
+    superficie.blit(halo(letras, config.COLOR_ACENTO, 5, 90), lugar)
+    superficie.blit(letras, lugar)
+
+    centro, y = config.ANCHO // 2, lugar.bottom + 18
+    for paso in range(0, 200, 2):
+        fuerza = (1 - paso / 200) ** 1.4
+        color = [round(c * fuerza + f * (1 - fuerza)) for c, f in zip(config.COLOR_ACENTO, config.COLOR_FONDO)]
+        for lado in (-1, 1):
+            superficie.fill(color, (centro + lado * (paso + 12), y, 2, 1))
+    pygame.draw.polygon(
+        superficie, config.COLOR_ACENTO, [(centro, y - 6), (centro + 6, y), (centro, y + 6), (centro - 6, y)]
+    )

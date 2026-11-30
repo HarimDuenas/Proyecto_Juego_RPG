@@ -7,7 +7,7 @@ opciones aparecen y cómo cambian las estadísticas lo decide EstadoPartida.
 
 import pygame
 
-from juego import config, recursos
+from juego import audio, config, recursos
 from juego.ui import efectos
 from juego.ui.barra_estadisticas import ALTO as ALTO_BARRA
 from juego.ui.barra_estadisticas import BarraEstadisticas
@@ -20,6 +20,31 @@ TAMANO_PERSONAJE = (420, 630)
 
 FUNDIDO_FONDO = 0.6       # segundos que tarda un lugar en dar paso al siguiente
 ENTRADA_PERSONAJE = 0.45  # segundos que tarda un retrato en aparecer
+
+# El sonido de fondo de cada lugar. Una escena puede traer su propio "sonido" en el JSON,
+# que manda sobre este. Los que no son archivos de assets/audio/ se generan en audio.py.
+AMBIENTES = {
+    "comisaria_oficina": "lluvia",
+    "departamento_l": "lluvia",
+    "calle_anuncios": "ambiente_ciudad",
+    "muro_del_mar": "ambiente_mar",
+    "granja_exterior": "ambiente_viento",
+    "granja_interior": "casa",
+    "arbol_seco": "ambiente_viento",
+    "arbol_seco_hoyo": "ambiente_viento",
+    "basurero": "ambiente_viento",
+    "vegas_desierto": "ambiente_viento",
+    "escalinata_nieve": "viento_suave",
+    "wallace_archivos": "ambiente_agua",
+    "wallace_sala": "ambiente_agua",
+    "orfanato_interior": "ambiente_fabrica",
+    "orfanato_horno": "ambiente_agua",
+    "guarida_movimiento": "ambiente_gente",
+    "vegas_hotel": "ambiente_radio",
+    "morgue": "zumbido",
+    "comisaria_linea_base": "zumbido",
+    "cupula_stelline": "cupula",
+}
 
 
 class PantallaJuego:
@@ -71,6 +96,7 @@ class PantallaJuego:
             self._fondo_anterior = self._fondo if self._fondo else None
             self._fondo = escena.fondo
             self._cambio_fondo = self.tiempo
+        audio.ambiente(escena.sonido or AMBIENTES.get(escena.fondo))
         if escena.personaje != self._personaje:
             self._personaje = escena.personaje
             self._cambio_personaje = self.tiempo

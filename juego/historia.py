@@ -67,6 +67,7 @@ class Escena:
     ir_a: str | None = None
     final: str | None = None
     saltos: tuple = ()        # los caminos de 'si', en el orden en que se revisan
+    sonido: str | None = None # sonido de ambiente propio; si no tiene, se usa el del fondo
 
     @property
     def es_decision(self):
@@ -180,6 +181,7 @@ def _leer_escena(datos, capitulo, archivo):
         opciones=opciones,
         ir_a=datos.get("ir_a"),
         final=datos.get("final"),
+        sonido=datos.get("sonido"),
     )
 
 

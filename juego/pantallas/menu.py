@@ -1,4 +1,4 @@
-"""El menú principal: Jugar, Cargar partida, Logros y Salir.
+"""El menú principal: Jugar, Cargar partida, Logros, Ajustes y Salir.
 
 Es la portada del juego: la ciudad de la cinemática con lluvia, partículas de
 neón y el título con glitch. Al abrirse, todo aparece desde negro.
@@ -12,8 +12,8 @@ from juego import config, guardado, recursos
 from juego.ui import efectos
 from juego.ui.opciones import ListaOpciones
 
-JUGAR, CARGAR, LOGROS, SALIR = range(4)
-TEXTOS = ["Jugar", "Cargar partida", "Logros", "Salir"]
+JUGAR, CARGAR, LOGROS, AJUSTES, SALIR = range(5)
+TEXTOS = ["Jugar", "Cargar partida", "Logros", "Ajustes", "Salir"]
 
 # Segundos en que aparece cada parte al abrir el menú.
 APARECE_FONDO = (0.0, 1.0)
@@ -22,17 +22,18 @@ APARECE_MENU = 1.1
 
 
 class PantallaMenu:
-    def __init__(self, app):
+    def __init__(self, app, entrada=True):
+        """Con entrada=False no se repite la aparición desde negro (al volver de otra pantalla)."""
         self.app = app
         self.fuente_chica = recursos.fuente_titulo(14)
-        self.opciones = ListaOpciones((0, 400, config.ANCHO, 230), ancho=420, numerar=False, estilo="texto")
+        self.opciones = ListaOpciones((0, 392, config.ANCHO, 270), ancho=420, numerar=False, estilo="texto")
 
         apagadas = set()
         if not guardado.hay_partidas():
             apagadas.add(CARGAR)
-        self.opciones.poner(TEXTOS, apagadas, retraso=APARECE_MENU)
+        self.opciones.poner(TEXTOS, apagadas, retraso=APARECE_MENU if entrada else 0)
 
-        self.tiempo = 0.0
+        self.tiempo = 0.0 if entrada else APARECE_TITULO[1]
         self.lluvia = efectos.Lluvia()
         self.particulas = efectos.Particulas()
         self.titulo = efectos.Titulo()
@@ -57,6 +58,8 @@ class PantallaMenu:
             self.app.mostrar_cargar()
         elif elegida == LOGROS:
             self.app.mostrar_logros()
+        elif elegida == AJUSTES:
+            self.app.mostrar_ajustes()
         elif elegida == SALIR:
             self.app.salir()
 
