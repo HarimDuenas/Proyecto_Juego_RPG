@@ -42,6 +42,15 @@ Arriba van las cinco estadísticas de L, en medio las opciones numeradas y abajo
 
 ## Cómo jugarlo
 
+### Con el ejecutable, sin instalar Python
+
+1. Bajar `BladeRunner2049.exe` de la [última versión](https://github.com/HarimDuenas/Proyecto_Juego_RPG/releases/latest). También está en la carpeta [`ejecutable/`](ejecutable/) del repositorio.
+2. Abrirlo con doble clic. Si Windows muestra «Windows protegió tu PC», elegir «Más información» y luego «Ejecutar de todas formas»; sale porque el ejecutable no está firmado.
+
+La primera vez tarda unos segundos en abrir. Las partidas y los logros se guardan en una carpeta `guardado` que se crea junto al ejecutable.
+
+### Con Python
+
 Se probó con Python 3.14 en Windows.
 
 1. Instalar lo necesario:
@@ -64,6 +73,18 @@ py main.py
 | `Esc` | Pausa: guardar, volver al menú o salir |
 | `I` o el botón `?` | Instrucciones: qué significa cada estadística |
 | `F11` o `Alt` + `Enter` | Pantalla completa |
+
+### Armar el ejecutable
+
+Se arma con PyInstaller y la receta `BladeRunner2049.spec`. Tarda unos segundos y queda en `dist\BladeRunner2049.exe`:
+
+```
+py -m pip install pyinstaller
+```
+
+```
+py -m PyInstaller BladeRunner2049.spec
+```
 
 ## Cómo comprobar que todo está bien
 
@@ -105,6 +126,8 @@ assets/            cinemática, fondos, finales y retratos
 tests/             las pruebas automáticas
 herramientas/      el simulador de finales y el script que limpia los retratos
 docs/              la documentación
+ejecutable/        el juego ya armado como .exe
+BladeRunner2049.spec   la receta para armar el .exe
 ```
 
 La historia no está escrita dentro del código: cada capítulo es un JSON con sus escenas y opciones, y el mismo código sirve para todos.
