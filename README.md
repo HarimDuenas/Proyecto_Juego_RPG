@@ -44,7 +44,7 @@ Arriba van las cinco estadísticas de L, en medio las opciones numeradas y abajo
 
 ### Con el ejecutable, sin instalar Python
 
-1. Bajar `Baseline.exe` de la [última versión](https://github.com/HarimDuenas/Proyecto_Juego_RPG/releases/latest). También está en la carpeta [`ejecutable/`](ejecutable/) del repositorio.
+1. Bajar `BASELINE.exe` de la [última versión](https://github.com/HarimDuenas/Proyecto_Juego_RPG/releases/latest). También está en la carpeta [`ejecutable/`](ejecutable/) del repositorio.
 2. Abrirlo con doble clic. Si Windows muestra «Windows protegió tu PC», elegir «Más información» y luego «Ejecutar de todas formas»; sale porque el ejecutable no está firmado.
 
 La primera vez tarda unos segundos en abrir. Las partidas y los logros se guardan en una carpeta `guardado` que se crea junto al ejecutable.
@@ -76,7 +76,7 @@ py main.py
 
 ### Armar el ejecutable
 
-Se arma con PyInstaller y la receta `Baseline.spec`. Tarda unos segundos y queda en `dist\Baseline.exe`:
+Se arma con PyInstaller y la receta `Baseline.spec`. Tarda unos segundos y queda en `dist\BASELINE.exe`:
 
 ```
 py -m pip install pyinstaller

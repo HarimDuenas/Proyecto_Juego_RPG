@@ -1,6 +1,6 @@
 # Receta de PyInstaller para armar el juego como un solo .exe. Se arma con:
 #   .venv\Scripts\python -m PyInstaller Baseline.spec
-# y queda en dist\Baseline.exe. Las partidas se guardan junto al .exe.
+# y queda en dist\BASELINE.exe. Las partidas se guardan junto al .exe.
 
 a = Analysis(
     ["main.py"],
@@ -15,7 +15,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name="Baseline",
+    name="BASELINE",
     console=False,   # sin la ventana negra de la consola
     upx=False,
 )
