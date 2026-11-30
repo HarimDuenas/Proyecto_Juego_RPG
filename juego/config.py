@@ -13,6 +13,10 @@ FPS = 60
 
 # El título definitivo está por confirmar (ver docs/01-historia.md).
 TITULO = "Blade Runner 2049 · RPG"
+# Cómo se reparte el título en la pantalla de inicio.
+TITULO_ARRIBA = "Blade Runner"
+TITULO_GRANDE = "2049"
+SUBTITULO = "Un juego de decisiones"
 
 # Carpetas del proyecto, calculadas desde la ubicación de este archivo para que
 # el juego funcione sin importar desde dónde se ejecute.
